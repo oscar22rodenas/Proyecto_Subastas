@@ -1,93 +1,95 @@
 # projecte_1_subastas
 
+## Nom del Projecte
+**Casa de Subhastes Elegants**
+
+## Membres del Grup
+- [Pau Aranda Minguet]
+- [Óscar Ródenas Luján]
+- [Fernando Viedma Maza]
+
+## Fonts Externes
+- [Documentació Addicional](enllaç_a_documentacio_addicional)
+## Introducció
+
+Per facilitar-te l'inici amb GitLab, aquí tens una llista de passos recomanats següents.
+
+Ets un professional? Només edita aquest README.md i fes-lo teu. Vols fer-ho fàcil? [Utilitza la plantilla del final](#editing-this-readme)!
+
+## Afegir fitxers
+
+- [ ] [Crea](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) o [puja](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) fitxers
+- [ ] [Afegeix fitxers utilitzant la línia de comandes](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) o puja un repositori Git existent amb la següent comanda:
 
 
-## Getting started
+## Integrar-te amb les teves eines
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+- [ ] [Configura integracions del projecte](https://gitlab.com/parmi_project/projecte_1_subastas/-/settings/integrations)
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## Col·laborar amb el teu equip
 
-## Add your files
+- [ ] [Convida membres de l'equip i col·laboradors](https://docs.gitlab.com/ee/user/project/members/)
+- [ ] [Crea una nova sol·licitud de fusió](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
+- [ ] [Tanca automàticament problemes des de sol·licituds de fusió](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
+- [ ] [Habilita aprovacions de sol·licituds de fusió](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
+- [ ] [Configura auto-fusió](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+## Proves i Desplegament
 
-```
-cd existing_repo
-git remote add origin https://gitlab.com/parmi_project/projecte_1_subastas.git
-git branch -M main
-git push -uf origin main
-```
+Utilitza la integració contínua integrada a GitLab.
 
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://gitlab.com/parmi_project/projecte_1_subastas/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+- [ ] [Comença amb GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
+- [ ] [Analitza el teu codi per vulnerabilitats conegudes amb l'Anàlisi de Seguretat d'Aplicacions Estàtiques (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
+- [ ] [Desplega a Kubernetes, Amazon EC2 o Amazon ECS utilitzant Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
+- [ ] [Utilitza desplegaments basats en sol·licituds per a una millor gestió de Kubernetes](https://docs.gitlab.com/ee/user/clusters/agent/)
+- [ ] [Configura entorns protegits](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
 
 ***
 
-# Editing this README
+# Editant aquest README
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+Quan estiguis llest per fer aquest README teu, només cal que editis aquest fitxer i utilitzis la plantilla útil a continuació (o et sents lliure d'estructurar-lo com vulguis - això és només un punt de partida!). Gràcies a [makeareadme.com](https://www.makeareadme.com/) per aquesta plantilla.
 
-## Suggestions for a good README
+## Suggeriments per a un bon README
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+Cada projecte és diferent, així que considera quines d'aquestes seccions s'apliquen al teu. Les seccions utilitzades en la plantilla són suggeriments per a la majoria dels projectes de codi obert. També tingues en compte que, mentre que un README pot ser massa llarg i detallat, massa llarg és millor que massa curt. Si creus que el teu README és massa llarg, considera utilitzar una altra forma de documentació en lloc de tallar informació.
 
-## Name
-Choose a self-explaining name for your project.
+## Nom
+Tria un nom autoexplicatiu per al teu projecte.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+## Descripció
+Fes saber a la gent què pot fer el teu projecte específicament. Proporciona context i afegeix un enllaç a qualsevol referència que els visitants podrien no conèixer. També es pot afegir una llista de Característiques o una subsecció de Context. Si hi ha alternatives al teu projecte, aquest és un bon lloc per llistar els factors diferenciadors.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+## Distincions
+En alguns READMEs, pots veure petites imatges que transmeten metadades, com ara si totes les proves estan passant per al projecte. Pots utilitzar Shields per afegir-ne algunes al teu README. Molts serveis també tenen instruccions per afegir un distintiu.
 
 ## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Depenent del que estiguis fent, pot ser una bona idea incloure captures de pantalla o fins i tot un vídeo (veuràs sovint GIFs en lloc d'actuals vídeos). Eines com ttygif poden ajudar, però mira Asciinema per a un mètode més sofisticat.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+## Instal·lació
+Dins d'un ecosistema particular, pot haver-hi una manera comuna d'instal·lar coses, com ara utilitzant Yarn, NuGet o Homebrew. No obstant això, considera la possibilitat que qui llegeix el teu README sigui un novell i vulgui més orientació. Llistar passos específics ajuda a eliminar ambigüitats i a fer que la gent utilitzi el teu projecte el més aviat possible. Si només s'executa en un context específic com una versió particular del llenguatge de programació o sistema operatiu o té dependències que s'han d'instal·lar manualment, també afegeix una subsecció de Requisits.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+## Ús
+Utilitza exemples liberalment, i mostra l'output esperat si pots. És útil tenir en línia l'exemple més petit d'ús que puguis demostrar, mentre que proporciones enllaços a exemples més sofisticats si són massa llargs per incloure'ls raonablement en el README.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## Suport
+Digueu a la gent on poden obtenir ajuda. Pot ser qualsevol combinació d'un rastrejador de problemes, una sala de xat, una adreça de correu electrònic, etc.
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+## Full de Ruta
+Si tens idees per a les properes versions, és una bona idea llistar-les al README.
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+## Contribucions
+Estableix si estàs obert a contribucions i quins són els teus requisits per acceptar-les.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+Per a les persones que volen fer canvis al teu projecte, és útil tenir documentació sobre com començar. Potser hi ha un script que haurien d'executar o algunes variables d'entorn que han de configurar. Fes aquests passos explícits. Aquestes instruccions també podrien ser útils per al teu futur jo.
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+També pots documentar ordres per revisar el codi o executar proves. Aquests passos ajuden a garantir una alta qualitat del codi i a reduir la probabilitat que els canvis trencin accidentalment alguna cosa. Tenir instruccions per executar proves és especialment útil si requereix configuració externa, com iniciar un servidor Selenium per a proves en un navegador.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+## Autors i reconeixement
+Mostra la teva apreciació a aquells que han contribuït al projecte.
 
-## License
-For open source projects, say how it is licensed.
+## Llicència
+Per a projectes de codi obert, digues com està llicenciada.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## Estat del Projecte
+Si has esgotat l'energia o el temps per al teu projecte, posa una nota a la part superior del README dient que el desenvolupament s'ha alentit o s'ha aturat completament. Algú podria optar per fer un fork del teu projecte o oferir-se a entrar com a mantenidor o propietari, permetent que el teu projecte continuï. També pots fer una petició explícita per a mantenidors.
