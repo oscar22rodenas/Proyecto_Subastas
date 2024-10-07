@@ -5,54 +5,54 @@
     font-size: 32px;
     font-family: 'Roboto', sans-serif;
     font-weight: bold;
-    color: #2c3e50;
+    color: #2c3e50; /* Blau fosc */
 }
 
 .titol-secundari {
     font-size: 24px;
     font-family: 'Roboto', sans-serif;
     font-weight: normal;
-    color: #2c3e50;
+    color: #2c3e50; /* Blau fosc */
 }
 
 .titol-tercer {
     font-size: 18px;
     font-family: 'EB Garamond', serif;
     font-weight: normal;
-    color: #2c3e50;
+    color: #2c3e50; /* Blau fosc */
 }
 
 .cos-principal {
     font-size: 16px;
     font-family: 'EB Garamond', serif;
     font-weight: normal;
-    color: #ecf0f1;
+    color: #2c3e50; /* Gris fosc */
 }
 
 .cos-secundari {
     font-size: 14px;
     font-family: 'EB Garamond', serif;
     font-weight: normal;
-    color: #666666;
+    color: #666666; /* Gris clar */
 }
 
 .cites-testimonis {
     font-size: 16px;
     font-family: 'Roboto', sans-serif;
     font-style: italic;
-    color: #666666;
+    color: #666666; /* Gris clar */
 }
 
 .paraules-resaltades {
     font-size: 16px;
     font-family: 'EB Garamond', serif;
     font-weight: bold;
-    color: #FF4000;
+    color: #0c9e3d; /* Verd */
 }
 
 .text-menor {
     font-size: 12px;
     font-family: 'EB Garamond', serif;
     font-weight: normal;
-    color: #999999;
+    color: #999999; /* Gris clar */
 }
