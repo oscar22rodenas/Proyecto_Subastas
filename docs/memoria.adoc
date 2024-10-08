@@ -1,6 +1,36 @@
-= Títol del Document
+= Memòria del Projecte
+Autor: *Deal Cash*
+Data: 8 d'Octubre, 2024
+:toc: left
+:sectnums:
 
 == 1. INTRODUCCIÓ
+
+=== Membres de l’equip de treball
+- **Pau Aranda**
+- **Óscar Ródenas**
+- **Fernando Viedma**
+
+=== Objectiu de l’aplicació
+L'objectiu del projecte és proporcionar una plataforma en línia per a la compra i venda d’articles a través de subhastes físiques de petit format. La plataforma permet als subhastadors organitzar sessions, als usuaris registrats gestionar els seus productes i als no registrats explorar les subhastes, manifestar interès i seguir l’activitat dels productes.
+
+=== Necessitats i requeriments
+
+==== Requeriments funcionals
+- Creació i gestió de sessions de subhastes per part del subhastador.
+- Visualització de subhastes i productes per a usuaris no registrats.
+- Permetre als usuaris registrats gestionar productes i seguir subhastes.
+- Administració de pagaments pendents pel subhastador.
+
+==== Requeriments no funcionals
+- Seguretat per a les transaccions dels usuaris registrats i no registrats.
+- Interfície d’usuari intuïtiva per a la gestió de subhastes i productes.
+- Escalabilitat per manejar múltiples sessions de subhastes simultànies.
+
+=== Target
+La plataforma està dirigida a:
+- **Usuaris registrats**: Persones que participen activament en subhastes, comprant o venent articles.
+- **Usuaris no registrats**: Persones que volen explorar les subhastes sense participar directament, observant els productes i la demanda.
 
 == 2. DISSENY DE BASE DE DADES
 
