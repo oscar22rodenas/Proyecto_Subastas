@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos</title>
+    <link rel="stylesheet" href="../css/styles.css"> <!-- Asegúrate de enlazar tu archivo CSS aquí -->
+    <link rel="stylesheet" href="../css/styles2.css">
+    <link rel="icon" type="image/x-icon" href="../imgs/favicon.ico">
+</head>
+<body>
+
+    <div class="navbar">
+        <ul class="navbar-menu">
+            <img class="logo-productes" src="../imgs/logo_deal_cash.png" alt="Logo">
+            <li><a href="../index.html">Pàgina Principal</a></li>
+            <li><a href="productes.html">Productes</a></li>
+            <li><a href="#">Exemple</a></li>
+            <li><a href="#">Exemple</a></li>
+            <li><a href="#">Exemple</a></li>
+            <li><a href="#">Exemple</a></li>
+            <li><a href="#">Iniciar Sesión</a></li>
+            <li><a href="#">Registrar</a></li>
+        </ul>
+    </div>
+
+    <div class="products-section">
+        <h1 class="title-principal">Productes</h1>
+        
+        <!-- Barra de búsqueda -->
+        <input type="text" id="searchBar" placeholder="Buscar productos..." onkeyup="filterProducts()">
+        
+        <!-- Filtre de preus -->
+        <div class="filters">
+            <label for="priceFilter">Filtrar per preu:</label>
+            <select id="priceFilter" onchange="filterProducts()">
+                <option value="">Seleccione un paràmetre</option>
+                <option value="0-50">0 - 50</option>
+                <option value="51-100">51 - 100</option>
+                <option value="101-200">101 - 200</option>
+            </select>
+        </div>
+
+        <h2 class="titol-secundari">Els nostres productes</h2>
+        
+        <div class="product-grid" id="productGrid">
+            <div class="product" data-price="30">
+                <div class="product-image-placeholder"></div>
+                <h3 class="titol-tercer">Producte 1</h3>
+                <p class="cos-principal">Descripció del producte 1.</p>
+                <p class="preus-producte">Preu: 30</p>
+            </div>
+            <div class="product" data-price="80">
+                <div class="product-image-placeholder"></div>
+                <h3 class="titol-tercer">Producte 2</h3>
+                <p class="cos-principal">Descripció del producte 2.</p>
+                <p class="preus-producte">Preu: 80</p>
+            </div>
+            <div class="product" data-price="150">
+                <div class="product-image-placeholder"></div>
+                <h3 class="titol-tercer">Producte 3</h3>
+                <p class="cos-principal">Descripció del producte 3.</p>
+                <p class="preus-producte">Preu: 150</p>
+            </div>
+
+        </div>
+    </div>
+    <footer class="footer">
+        <div class="footer-section">
+            <ul>
+                <li>Privacitat</li>
+                <li>Termes d'us</li>
+                <li>Preferencia de Cookies</li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <ul>
+                <li>Óscar Ródenas Luján</li>
+                <li>Fernando Viedma Maza</li>
+                <li>Pau Aranda Minguet</li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <img class="footer-logo" src="../imgs/logo_deal_cash.png" alt="Footer logo">
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script> 
+</body>
+</html>

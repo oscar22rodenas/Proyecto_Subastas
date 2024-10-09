@@ -13,14 +13,16 @@ Som un grup d'alumnes de 2DAW que hem desenvolupat el projecte **DealCash**. Aqu
 
 En aquest README, trobaràs informació rellevant sobre el nostre projecte, com ara els passos per a la col·laboració i la configuració inicial.
 
-== Proves i Desplegament (Modificar)
-Utilitza la integració contínua integrada a GitLab.
+== Proves i Desplegament
 
-- [ ] https://docs.gitlab.com/ee/ci/quick_start/index.html[Comença amb GitLab CI/CD]
-- [ ] https://docs.gitlab.com/ee/user/application_security/sast/[Analitza el teu codi per vulnerabilitats conegudes amb l'Anàlisi de Seguretat d'Aplicacions Estàtiques (SAST)]
-- [ ] https://docs.gitlab.com/ee/topics/autodevops/requirements.html[Desplega a Kubernetes, Amazon EC2 o Amazon ECS utilitzant Auto Deploy]
-- [ ] https://docs.gitlab.com/ee/user/clusters/agent/[Utilitza desplegaments basats en sol·licituds per a una millor gestió de Kubernetes]
-- [ ] https://docs.gitlab.com/ee/ci/environments/protected_environments.html[Configura entorns protegits]
+Aquí s'indicaràn les màquines que estarem utilitzant, i algunes dades necesàries per poder fer el desplegament.
+
+Màquina per fer el desplegament de Producció  
+    Nom: Client Projecte 2DAWT - Alumnat (ISARD)
+    IP: 192.168.50.172
+Màquina per fer el desplegament de Desenvolupament
+    Nom: Client Projecte 2DAWT - Alumnat (ISARD)
+    IP: 192.168.50.171
 
 == Autors i Reconeixement
 Apreciem el suport de tots els nostres companys i professors durant el desenvolupament d'aquest projecte.
