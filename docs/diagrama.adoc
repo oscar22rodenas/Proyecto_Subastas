@@ -28,3 +28,4 @@ entity "Producte" as Producte{
 Producte }o..|| Usuari
 
 @enduml
+----
