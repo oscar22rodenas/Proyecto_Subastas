@@ -1,0 +1,30 @@
+[plantuml, database-er-diagram]
+----
+@startuml
+entity "Usuari" as Usuari{
+  * Id : SMALLINT(4) AUTO_INCREMENT PRIMARY KEY
+  --
+  * Nom : VARCHAR(50) NOT NULL
+  * Cognom : VARCHAR(50) NOT NULL
+  * Correu : VARCHAR(100) NOT NULL UNIQUE
+  * Contrasenya : VARCHAR(50) NOT NULL
+  * Data_Registre : DATETIME NOT NULL
+}
+
+entity "Producte" as Producte{
+  * id : SMALLINT(4) AUTO_INCREMENT PRIMARY KEY
+  --
+  * nom : VARCHAR(100) NOT NULL
+  * descripcio : VARCHAR(500)
+  * Foto : VARCHAR(200)
+  * preu : DOUBLE NOT NULL
+  * estat : ENUM('Pendent', 'Validat', 'Rebutjat', 'Assignat', 'Venut')
+  * Usuari_Id : SMALLINT(4) FOREIGN KEY
+  * Rol_Usuari : ENUM('Comprador', 'Venedor') NOT NULL
+  --
+  on Usuari_Id fa referencia a Usuari
+}
+
+Producte }o..|| Usuari
+
+@enduml
