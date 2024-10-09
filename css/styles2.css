@@ -26,6 +26,12 @@ body {
     margin-right: 20px;
 }
 
+.logo-productes {
+    width: 100px;
+    height: auto;
+    margin-right: 20px;
+}
+
 nav a {
     color: white;
     margin: 0 10px;
@@ -165,3 +171,4 @@ nav a {
 nav a:hover, .product-button:hover {
     background-color: #218838; /* Un verde más oscuro para hover */
 }
+
