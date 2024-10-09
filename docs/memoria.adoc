@@ -34,6 +34,7 @@ La plataforma està dirigida a:
 
 == 2. DISSENY DE BASE DE DADES
 
+
 == 3. SKETCHING D'INTERFÍCIES
 
 == 4. GUIA D'ESTIL
