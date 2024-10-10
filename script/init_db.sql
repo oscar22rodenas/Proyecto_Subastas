@@ -79,3 +79,32 @@ SET descripcio_curta = 'Bicicleta de muntanya robusta',
     descripcio_llarga = 'Bicicleta de muntanya amb quadre d’alumini, suspensió davantera, frens de disc hidràulics.'
 WHERE id_producte = 3;
 
+INSERT INTO producte (nom, descripcio_curta, descripcio_llarga, foto, preu, estat, usuari_id, rol_usuari)
+VALUES ('Televisor LED', 
+        'Televisor 50 polzades 4K',
+        'Televisor LED 4K de 50 polzades, amb HDR10, Smart TV i connectivitat WiFi i Bluetooth.',
+        'foto4.jpg', 
+        600.00, 
+        'validat', 
+        1, 
+        'venedor');
+
+INSERT INTO producte (nom, descripcio_curta, descripcio_llarga, foto, preu, estat, usuari_id, rol_usuari)
+VALUES ('Portàtil Gaming', 
+        'Portàtil amb gràfica NVIDIA',
+        'Portàtil de gaming amb processador Intel i9, targeta gràfica NVIDIA RTX 3060, 32GB de RAM, 1TB SSD.',
+        'foto5.jpg', 
+        1500.00, 
+        'pendent', 
+        2, 
+        'venedor');
+
+INSERT INTO producte (nom, descripcio_curta, descripcio_llarga, foto, preu, estat, usuari_id, rol_usuari)
+VALUES ('Rellotge intel·ligent', 
+        'Rellotge amb monitor de ritme cardíac',
+        'Rellotge intel·ligent amb monitor de ritme cardíac, GPS integrat i pantalla tàctil AMOLED.',
+        'foto6.jpg', 
+        250.00, 
+        'validat', 
+        3, 
+        'venedor');
