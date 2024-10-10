@@ -108,3 +108,4 @@ VALUES ('Rellotge intel·ligent',
         'validat', 
         3, 
         'venedor');
+        
