@@ -58,3 +58,24 @@ ALTER TABLE producte
 CHANGE descripcio descripcio_llarga VARCHAR(1000) NOT NULL,
 ADD descripcio_curta VARCHAR(255) NOT NULL,
 ADD observacio_subhastador VARCHAR(255);
+
+INSERT INTO usuari (nom, cognom, correu, contrasenya, data_registre, nom_usuari)
+VALUES ('venedor', '1', 'venedor1@copernic.com', 'venedor1', NOW(), 'venedor1'),
+       ('venedor', '2', 'venedor2@copernic.com', 'venedor2', NOW(), 'venedor2'),
+       ('subhastador', 'Martínez', 'subhastador@copernic.com', 'subhastador', NOW(), 'subhastador');
+
+UPDATE producte
+SET descripcio_curta = 'Ordinador portàtil 15 polzades',
+    descripcio_llarga = 'Ordinador portàtil amb processador Intel i7, 16GB de RAM, 512GB SSD, pantalla de 15 polzades.'
+WHERE id_producte = 1;
+
+UPDATE producte
+SET descripcio_curta = 'Telèfon mòbil nou',
+    descripcio_llarga = 'Smartphone de 64GB, nou a estrenar, amb càmera de 12MP, pantalla AMOLED de 6.5 polzades.'
+WHERE id_producte = 2;
+
+UPDATE producte
+SET descripcio_curta = 'Bicicleta de muntanya robusta',
+    descripcio_llarga = 'Bicicleta de muntanya amb quadre d’alumini, suspensió davantera, frens de disc hidràulics.'
+WHERE id_producte = 3;
+
