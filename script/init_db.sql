@@ -43,3 +43,18 @@ INSERT INTO producte (nom, descripcio, foto, preu, estat, usuari_id, rol_usuari)
 VALUES ('Ordinador portàtil', 'Ordinador de 15 polzades, Intel i7', 'producte1.jpg', 850.00, 'pendent', 1, 'venedor'),
        ('Telèfon mòbil', 'Smartphone de 64GB, nou a estrenar', 'producte2.jpg', 350.00, 'pendent', 2, 'venedor'),
        ('Bicicleta de muntanya', 'Bicicleta robusta per a terrenys difícils', 'producte3.jpg', 450.00, 'pendent', 3, 'venedor');
+
+DELETE FROM usuari
+WHERE usuari_id = 1;
+DELETE FROM usuari
+WHERE usuari_id = 2;
+DELETE FROM usuari
+WHERE usuari_id = 3;
+
+ALTER TABLE usuari
+ADD nom_usuari VARCHAR(50) NOT NULL UNIQUE;
+
+ALTER TABLE producte
+CHANGE descripcio descripcio_llarga VARCHAR(1000) NOT NULL,
+ADD descripcio_curta VARCHAR(255) NOT NULL,
+ADD observacio_subhastador VARCHAR(255);
