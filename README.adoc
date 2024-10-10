@@ -17,10 +17,11 @@ En aquest README, trobaràs informació rellevant sobre el nostre projecte, com 
 
 Aquí s'indicaràn les màquines que estarem utilitzant, i algunes dades necesàries per poder fer el desplegament.
 
-Màquina per fer el desplegament de Producció  
+== Màquina per fer el desplegament de Producció  
     Nom: Client Projecte 2DAWT - Alumnat (ISARD)
     IP: 192.168.50.172
-Màquina per fer el desplegament de Desenvolupament
+
+== Màquina per fer el desplegament de Desenvolupament
     Nom: Client Projecte 2DAWT - Alumnat (ISARD)
     IP: 192.168.50.171
 
