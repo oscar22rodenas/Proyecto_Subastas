@@ -1,0 +1,266 @@
+body {
+    font-family: sans-serif;
+    background-color: #f7f7f7;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.super-div {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    width: 100%;
+}
+
+.formulari {
+    width: 100%;
+}
+
+h2 {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+label {
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input[type="text"],
+textarea,
+input[type="file"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.image-preview {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.image-preview img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    padding: 5px;
+    display: block;
+    margin: 0 auto;
+}
+
+.submit-btn {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    background-color: #eee;
+    transition: background-color 0.2s;
+}
+
+.submit-btn:hover {
+    background-color: #ddd;
+}
+
+/** HEADER y FOOTER **/
+/* General Styles */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    background-color: #f2f2f2;
+}
+
+/* Header */
+.header-home {
+    background-color: #2a3744;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 200px;
+    height: auto;
+    margin-right: 20px;
+}
+
+.logo-productes {
+    width: 100px;
+    height: auto;
+    margin-right: 20px;
+}
+
+nav a {
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.auth-container {
+    display: flex;
+    align-items: center;
+}
+
+.sign-in {
+    color: white;
+    margin-right: 15px;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.sign-up {
+    background-color: #00aaff;
+    border: none;
+    padding: 10px 15px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+/* Main Section */
+.main-content {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.hero-image {
+    width: 100px;
+    height: 100px;
+    background-color: #cccccc;
+    margin-bottom: 20px;
+}
+
+.hero-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 36px;
+    color: #333;
+}
+
+.description {
+    max-width: 800px;
+    margin: 20px auto;
+    color: #666;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* Section Content */
+.section-content {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 40px 0;
+    padding: 0 20px;
+}
+
+.section-content img {
+    width: 300px;
+    height: 300px;
+    background-color: #e0e0e0;
+}
+
+.section-content h2 {
+    font-size: 28px;
+    font-family: 'EB Garamond', serif;
+    color: #444;
+}
+
+.product-button {
+    background-color: #00aaff;
+    border: none;
+    padding: 10px 15px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+    border-radius: 4px;
+}
+
+/* Footer */
+.footer {
+    background-color: #2a3744;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin: 10px 0;
+    color: white;
+}
+
+.footer-logo {
+    width: 200px;
+    height: auto;
+}
+
+/* Estilo de botón verde redondeado */
+.product-button {
+    background-color: #28a745;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none; 
+    border-radius: 20px; 
+    font-size: 16px;
+    font-family: 'Roboto', sans-serif;
+    display: inline-block; 
+    margin: 0 10px;
+    border: none;
+    cursor: pointer;
+}
+
+/* Hover para mejorar la experiencia del usuario */
+nav a:hover, .product-button:hover {
+    background-color: #218838; /* Un verde más oscuro para hover */
+}
+
