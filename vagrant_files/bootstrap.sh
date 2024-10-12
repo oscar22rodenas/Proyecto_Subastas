@@ -10,7 +10,7 @@ FLUSH PRIVILEGES;
 EOF
 
 # Importar el script deal_cash.sql (Asegúrate de que la ruta sea correcta)
-mariadb < init_db.sql
+mariadb < /db/init_db.sql
 
 # Reiniciar el servicio de MariaDB
 systemctl restart mariadb
