@@ -1,6 +1,6 @@
 <?php
 $dsn = 'mysql:host=127.0.0.1;port=3307;dbname=deal_cash;charset=utf8';
-$username = 'vagrant';
+$username = 'grup8';
 $password = 'abc.123';
 
 try {

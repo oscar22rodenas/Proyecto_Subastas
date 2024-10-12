@@ -49,7 +49,7 @@
                 </div>
                 <div class="form-group">
                     <label for="preu">Preu</label>
-                    <input type="text" name="preu" id="preu" required>
+                    <input type="number" name="preu" id="preu" required min="0">
                 </div>
                 <div class="form-group">
                     <label for="observacions">Observacions</label>
@@ -63,38 +63,62 @@
             <?php
             // Procesar el formulario
             if ($_SERVER["REQUEST_METHOD"] == "POST") {
+                include 'db_connection.php';  // Conexión a la base de datos
+
                 $nom_producte = htmlspecialchars($_POST['nom_producte']);
                 $descripcio_curta = htmlspecialchars($_POST['descripcio_curta']);
                 $descripcio_llarga = htmlspecialchars($_POST['descripcio_llarga']);
-                $preu = htmlspecialchars($_POST['preu']);
+                $preu = filter_var($_POST['preu'], FILTER_VALIDATE_FLOAT);
                 $observacions = htmlspecialchars($_POST['observacions']);
 
-                // Procesar la imagen
-                if (isset($_FILES['imatge']) && $_FILES['imatge']['error'] == 0) {
-                    $imatge = $_FILES['imatge'];
-                    $target_dir = "uploads/";
-                    $target_file = $target_dir . basename($imatge["name"]);
-                    $imageFileType = strtolower(pathinfo($target_file, PATHINFO_EXTENSION));
+                // Validar el precio
+                if ($preu === false) {
+                    echo "<p style='color:red;'>El preu no és vàlid.</p>";
+                } else {
+                    // Procesar la imagen
+                    if (isset($_FILES['imatge']) && $_FILES['imatge']['error'] == 0) {
+                        $imatge = $_FILES['imatge'];
+                        $target_dir = "uploads/";
+                        $target_file = $target_dir . basename($imatge["name"]);
+                        $imageFileType = strtolower(pathinfo($target_file, PATHINFO_EXTENSION));
 
-                    // Comprobar si el archivo es una imagen
-                    $check = getimagesize($imatge["tmp_name"]);
-                    if ($check !== false) {
-                        // Intentar mover la imagen al directorio de destino
-                        if (move_uploaded_file($imatge["tmp_name"], $target_file)) {
-                            echo "<p>El producte '$nom_producte' ha estat publicat correctament!</p>";
-                            echo "<p><strong>Descripció Curta:</strong> $descripcio_curta</p>";
-                            echo "<p><strong>Descripció Llarga:</strong> $descripcio_llarga</p>";
-                            echo "<p><strong>Preu:</strong> $preu €</p>";
-                            echo "<p><strong>Observacions:</strong> $observacions</p>";
-                            echo "<p><strong>Imatge:</strong></p><img src='$target_file' alt='Imatge del producte' style='max-width: 200px;'>";
+                        // Comprobar si el archivo es una imagen
+                        $check = getimagesize($imatge["tmp_name"]);
+                        if ($check !== false) {
+                            // Verificar si el directorio existe
+                            if (!is_dir($target_dir)) {
+                                mkdir($target_dir, 0777, true);
+                            }
+
+                            // Intentar mover la imagen al directorio de destino
+                            if (move_uploaded_file($imatge["tmp_name"], $target_file)) {
+                                try {
+                                    // Insertar datos en la base de datos
+                                    $sql = "INSERT INTO producte (nom, descripcio_curta, descripcio_llarga, preu, observacions, imatge)
+                                            VALUES (:nom, :descripcio_curta, :descripcio_llarga, :preu, :observacions, :imatge)";
+                                    $stmt = $pdo->prepare($sql);
+                                    $stmt->execute([
+                                        ':nom' => $nom_producte,
+                                        ':descripcio_curta' => $descripcio_curta,
+                                        ':descripcio_llarga' => $descripcio_llarga,
+                                        ':preu' => $preu,
+                                        ':observacions' => $observacions,
+                                        ':imatge' => $target_file
+                                    ]);
+
+                                    echo "<p>El producte '$nom_producte' ha estat publicat correctament!</p>";
+                                } catch (PDOException $e) {
+                                    echo "<p style='color:red;'>Error en la base de dades: " . $e->getMessage() . "</p>";
+                                }
+                            } else {
+                                echo "<p style='color:red;'>Error al carregar la imatge.</p>";
+                            }
                         } else {
-                            echo "<p style='color:red;'>Error al carregar la imatge.</p>";
+                            echo "<p style='color:red;'>El fitxer seleccionat no és una imatge.</p>";
                         }
                     } else {
-                        echo "<p style='color:red;'>El fitxer seleccionat no és una imatge.</p>";
+                        echo "<p style='color:red;'>No s'ha seleccionat cap imatge.</p>";
                     }
-                } else {
-                    echo "<p style='color:red;'>No s'ha seleccionat cap imatge.</p>";
                 }
             }
             ?>

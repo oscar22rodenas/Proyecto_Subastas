@@ -1,86 +1,12 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
 Vagrant.configure("2") do |config|
-  # Usamos Debian como base
-  config.vm.box = "debian/bullseye64"
-
-  # Configuramos el hostname de la máquina
-  config.vm.hostname = "debian-db-server"
-
-  # Redirigir el puerto 3306 del guest al puerto 3307 del host
-  config.vm.network "forwarded_port", guest: 3306, host: 3307
-
-  # Configuración básica de la VM
-  config.vm.provider "virtualbox" do |vb|
-    vb.memory = "1024" # Ajustar según tus necesidades
-    vb.cpus = 2
-  end
-
-  # Instalación de MySQL/MariaDB
-  config.vm.provision "shell", inline: <<-SHELL
-    # Actualizamos la lista de paquetes
-    sudo apt-get update
-    
-    # Instalamos MariaDB
-    sudo apt-get install -y mariadb-server
-
-    # Iniciar el servicio de MariaDB
-    sudo systemctl start mariadb
-
-    # Esperar un momento para asegurarse de que MariaDB esté disponible
-    sleep 5
-
-    # Configuramos la base de datos y el usuario
-    sudo mysql -e "DROP DATABASE IF EXISTS deal_cash;"
-    sudo mysql -e "CREATE DATABASE IF NOT EXISTS deal_cash;"
-    sudo mysql -e "USE deal_cash;"
-    sudo mysql -e "
-    CREATE TABLE IF NOT EXISTS usuari (
-        id_usuari SMALLINT(4) AUTO_INCREMENT PRIMARY KEY,
-        nom VARCHAR(50) NOT NULL,
-        cognom VARCHAR(50) NOT NULL,
-        correu VARCHAR(100) NOT NULL UNIQUE,
-        contrasenya VARCHAR(50) NOT NULL,
-        data_registre DATETIME NOT NULL
-    );
-
-    CREATE TABLE IF NOT EXISTS producte (
-        id_producte SMALLINT(4) AUTO_INCREMENT PRIMARY KEY,
-        nom VARCHAR(100) NOT NULL,
-        descripcio VARCHAR(500),
-        foto VARCHAR(200),
-        preu DOUBLE NOT NULL,
-        estat ENUM('pendent', 'validat', 'rebutjat', 'assignat', 'venut'),
-        usuari_id SMALLINT(4),
-        rol_usuari ENUM('comprador', 'venedor') NOT NULL,
-        FOREIGN KEY (usuari_id) REFERENCES usuari(id_usuari)
-            ON DELETE SET NULL
-            ON UPDATE CASCADE
-    );
-
-    INSERT INTO usuari (nom, cognom, correu, contrasenya, data_registre)
-    VALUES ('Joan', 'Garcia', 'joan.garcia@copernic.com', 'abc.123', NOW());
-
-    INSERT INTO usuari (nom, cognom, correu, contrasenya, data_registre)
-    VALUES ('Maria', 'López', 'maria.lopez@copernic.com', 'abc.123', NOW());
-
-    INSERT INTO usuari (nom, cognom, correu, contrasenya, data_registre)
-    VALUES ('Anna', 'Martínez', 'anna.martinez@copernic.com', 'abc.123', NOW());
-
-    INSERT INTO producte (nom, descripcio, foto, preu, estat, usuari_id, rol_usuari)
-    VALUES ('Ordinador portàtil', 'Ordinador de 15 polzades, Intel i7', 'producte1.jpg', 850.00, 'pendent', 1, 'venedor');
-
-    INSERT INTO producte (nom, descripcio, foto, preu, estat, usuari_id, rol_usuari)
-    VALUES ('Telèfon mòbil', 'Smartphone de 64GB, nou a estrenar', 'producte2.jpg', 350.00, 'pendent', 2, 'venedor');
-
-    INSERT INTO producte (nom, descripcio, foto, preu, estat, usuari_id, rol_usuari)
-    VALUES ('Bicicleta de muntanya', 'Bicicleta robusta per a terrenys difícils', 'producte3.jpg', 450.00, 'pendent', 3, 'venedor');"
-
-    # Mensaje de cómo conectarse
-    echo "MariaDB se ha instalado y configurado."
-    echo "Puedes conectarte a la base de datos desde tu máquina host usando el siguiente comando:"
-    echo "mysql -u vagrant -p -h 127.0.0.1 -P 3307"
-    echo "Contraseña: abc.123"
-  SHELL
-
-  # Configuramos la carpeta compartida (opcional, si necesitas compartir tu código)
-  config.vm.synced_folder ".", "/vagrant", type: "virtualbox"
+  config.vm.box = "debian/bookworm64"
+  config.vm.hostname = "mariadbserver"
+  config.vm.define "mariadbserver"
+  config.vm.network "private_network", ip: "192.168.56.100", netmask: "255.255.248.0"
+  config.vm.network "forwarded_port", guest: 3306, host: 33061
+  config.vm.provision "shell", path: "bootstrap.sh"
+  config.vm.synced_folder "./mariadb/", "/db"
 end

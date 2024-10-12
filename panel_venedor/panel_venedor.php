@@ -22,7 +22,7 @@
                 <a href="/pages/productes.php">Productes</a>
             </nav>
             <div class="auth-container">
-                <a href="#" class="sign-in">Iniciar Sesió</a>
+                <a href="#" class="sign-in">Iniciar Sesión</a>
                 <button class="sign-up product-button">Regístrate</button>
             </div>
         </div>
@@ -32,44 +32,39 @@
 
     <main class="container">
         <?php
-        // Aquí se simulan los productos. En un entorno real, estos datos vendrían de una base de datos.
-        $productos = [
-            [
-                'nombre' => 'Producto 1',
-                'imagen' => 'https://via.placeholder.com/150',
-                'desc_corta' => 'Descripción corta del producto 1',
-                'desc_larga' => 'Descripción larga del producto 1. Aquí se puede incluir información adicional y detallada.',
-                'precio' => '50'
-            ],
-            [
-                'nombre' => 'Producto 2',
-                'imagen' => 'https://via.placeholder.com/150',
-                'desc_corta' => 'Descripción corta del producto 2',
-                'desc_larga' => 'Descripción larga del producto 2. Aquí se puede incluir información adicional y detallada.',
-                'precio' => '75'
-            ]
-        ];
+        // Incluir el archivo de conexión a la base de datos
+        include 'db_connection.php';
 
-        // Mostrar los productos
-        if (empty($productos)) {
-            echo '<div class="product-empty">
-                    <div class="add-product">
-                        <button class="add-button">+</button>
-                        <p>No hay productos aún. Añade un nuevo producto para empezar.</p>
-                    </div>
-                  </div>';
-        } else {
-            echo '<section class="product-list">';
-            foreach ($productos as $producto) {
-                echo '<div class="product-card">';
-                echo '<h2>' . htmlspecialchars($producto['nombre']) . '</h2>';
-                echo '<img src="' . htmlspecialchars($producto['imagen']) . '" alt="Imagen de ' . htmlspecialchars($producto['nombre']) . '">';
-                echo '<p class="short-desc">' . htmlspecialchars($producto['desc_corta']) . '</p>';
-                echo '<p class="long-desc">' . htmlspecialchars($producto['desc_larga']) . '</p>';
-                echo '<p class="price">Precio: €' . htmlspecialchars($producto['precio']) . '</p>';
-                echo '</div>';
+        try {
+            // Consulta para obtener los productos del vendedor actual
+            $query = "SELECT nombre, imagen, desc_corta, desc_larga, precio FROM producte";
+            $stmt = $pdo->prepare($query);
+            $stmt->execute();
+            $productos = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+            // Mostrar los productos
+            if (empty($productos)) {
+                echo '<div class="product-empty">
+                        <div class="add-product">
+                            <button class="add-button">+</button>
+                            <p>No hay productos aún. Añade un nuevo producto para empezar.</p>
+                        </div>
+                      </div>';
+            } else {
+                echo '<section class="product-list">';
+                foreach ($productos as $producto) {
+                    echo '<div class="product-card">';
+                    echo '<h2>' . htmlspecialchars($producto['nombre']) . '</h2>';
+                    echo '<img src="' . htmlspecialchars($producto['imagen']) . '" alt="Imagen de ' . htmlspecialchars($producto['nombre']) . '">';
+                    echo '<p class="short-desc">' . htmlspecialchars($producto['desc_corta']) . '</p>';
+                    echo '<p class="long-desc">' . htmlspecialchars($producto['desc_larga']) . '</p>';
+                    echo '<p class="price">Precio: €' . htmlspecialchars($producto['precio']) . '</p>';
+                    echo '</div>';
+                }
+                echo '</section>';
             }
-            echo '</section>';
+        } catch (PDOException $e) {
+            echo "Error en la conexión: " . $e->getMessage();
         }
         ?>
     </main>
@@ -78,7 +73,7 @@
         <div class="footer-section">
             <ul>
                 <li>Privacitat</li>
-                <li>Termes d'us</li>
+                <li>Termes d'ús</li>
                 <li>Preferencia de Cookies</li>
             </ul>
         </div>

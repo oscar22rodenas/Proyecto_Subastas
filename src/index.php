@@ -1,13 +1,8 @@
 <?php
-// Conexión a la base de datos
-$dsn = 'mysql:host=127.0.0.1;port=3307;dbname=deal_cash;charset=utf8';
-$username = 'vagrant';
-$password = 'abc.123';
+// Incluir el archivo de conexión a la base de datos
+include 'db_connection.php';
 
 try {
-    $pdo = new PDO($dsn, $username, $password);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
     // Variables para filtros
     $searchTerm = isset($_GET['search']) ? trim($_GET['search']) : '';
     $priceFilter = isset($_GET['price']) ? $_GET['price'] : '';
@@ -86,7 +81,7 @@ try {
                             <img src="../imgs/<?php echo htmlspecialchars($product['foto']); ?>" alt="<?php echo htmlspecialchars($product['nom']); ?>">
                         </div>
                         <h3 class="titol-tercer"><?php echo htmlspecialchars($product['nom']); ?></h3>
-                        <p class="cos-principal"><?php echo htmlspecialchars($product['descripcio']); ?></p>
+                        <p class="cos-principal"><?php echo htmlspecialchars($product['descripcio_llarga']); ?></p> <!-- Modificado para reflejar el cambio en la DB -->
                         <p class="preus-producte">Preu: <?php echo htmlspecialchars($product['preu']); ?></p>
                     </div>
                 <?php endforeach; ?>
