@@ -39,10 +39,11 @@
         try {
             // Consulta para obtener los productos del vendedor actual
             $query = "SELECT nom, foto, descripcio_curta, descripcio_llarga, preu FROM producte";
+            $pdo = new PDO('mysql:host=localhost;dbname=deal_cash', 'username', 'password');
+            $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);        
             $stmt = $pdo->prepare($query);
             $stmt->execute();
             $productos = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
             // Mostrar los productos
             if (empty($productos)) {
                 echo '<div class="product-empty">
@@ -66,7 +67,7 @@
             }
         } catch (PDOException $e) {
             echo "Error en la conexión: " . $e->getMessage();
-        }
+        } 
         ?>
     </main>
 

@@ -1,4 +1,6 @@
 <?php
+phpinfo();
+die();
 // Incluir el archivo de conexión a la base de datos
 include 'db_connection.php';
 
