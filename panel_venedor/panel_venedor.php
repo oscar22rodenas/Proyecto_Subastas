@@ -33,11 +33,12 @@
     <main class="container">
         <?php
         // Incluir el archivo de conexión a la base de datos
-        include 'db_connection.php';
+        include  '../src/db_connection.php';
 
+        // Consulta para obtener los productos del vendedor actual
         try {
             // Consulta para obtener los productos del vendedor actual
-            $query = "SELECT nombre, imagen, desc_corta, desc_larga, precio FROM producte";
+            $query = "SELECT nom, foto, descripcio_curta, descripcio_llarga, preu FROM producte";
             $stmt = $pdo->prepare($query);
             $stmt->execute();
             $productos = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -54,11 +55,11 @@
                 echo '<section class="product-list">';
                 foreach ($productos as $producto) {
                     echo '<div class="product-card">';
-                    echo '<h2>' . htmlspecialchars($producto['nombre']) . '</h2>';
-                    echo '<img src="' . htmlspecialchars($producto['imagen']) . '" alt="Imagen de ' . htmlspecialchars($producto['nombre']) . '">';
-                    echo '<p class="short-desc">' . htmlspecialchars($producto['desc_corta']) . '</p>';
-                    echo '<p class="long-desc">' . htmlspecialchars($producto['desc_larga']) . '</p>';
-                    echo '<p class="price">Precio: €' . htmlspecialchars($producto['precio']) . '</p>';
+                    echo '<h2>' . htmlspecialchars($producto['nom']) . '</h2>';
+                    echo '<img src="' . htmlspecialchars($producto['foto']) . '" alt="Imagen de ' . htmlspecialchars($producto['nom']) . '">';
+                    echo '<p class="short-desc">' . htmlspecialchars($producto['descripcio_curta']) . '</p>';
+                    echo '<p class="long-desc">' . htmlspecialchars($producto['descripcio_llarga']) . '</p>';
+                    echo '<p class="price">Precio: €' . htmlspecialchars($producto['preu']) . '</p>';
                     echo '</div>';
                 }
                 echo '</section>';
