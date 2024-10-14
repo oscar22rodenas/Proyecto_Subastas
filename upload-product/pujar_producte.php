@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Crea un Nou Producte</title>
     <link rel="icon" type="image/x-icon" href="../imgs/favicon.ico">
+    <link rel="stylesheet" href="../css/pujar_producte.css">
 </head>
 
 <body class="background_of_my_body">
