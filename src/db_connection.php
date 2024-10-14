@@ -1,20 +1,18 @@
 <?php
-$dsn = 'mysql:host=127.0.0.1;port=33061;dbname=deal_cash;charset=utf8';
-$username = 'grup8';
-$password = 'abc.123';
+$servername = "localhost:33061";  // Cambia si tu DB está en otro servidor
+$username = "grup8";        // Tu nombre de usuario de MariaDB
+$password = "abc.123";       // Tu contraseña de MariaDB
+$dbname = "deal_cash";     // El nombre de la base de datos que estás utilizando
 
 try {
-    $pdo = new PDO($dsn, $username, $password);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    echo "Conexión exitosa a la base de datos<br>";
+    // Crear una conexión PDO
+    $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
 
-    // Ejemplo de consulta para obtener los usuarios
-    $stmt = $pdo->query('SELECT * FROM usuari');
+    // Configurar el modo de error de PDO a excepción
+    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-        echo "ID: " . $row['id_usuari'] . " - Nombre: " . $row['nom'] . " " . $row['cognom'] . "<br>";
-    }
-} catch (PDOException $e) {
-    echo "Error en la conexión: " . $e->getMessage();
+} catch(PDOException $e) {
+    // Si hay un error en la conexión, se captura y muestra
+    die("Error de conexión: " . $e->getMessage());
 }
 ?>
