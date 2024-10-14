@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Crea un Nou Producte</title>
     <link rel="icon" type="image/x-icon" href="../imgs/favicon.ico">
+    <link rel="stylesheet" href="../css/pujar_producte.css">
 </head>
 
 <body class="background_of_my_body">
@@ -26,15 +27,17 @@
         <div class="formulari">
             <form method="post" action="" enctype="multipart/form-data">
                 <h2>Omple els Següents Camps</h2>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="nom_producte">Nom</label>
-                        <input type="text" name="nom_producte" id="nom_producte" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="descripcio_curta">Descripció Curta</label>
-                        <input type="text" name="descripcio_curta" id="descripcio_curta" required>
-                    </div>
+                <div class="form-group">
+                    <label for="nom_producte">Nom</label>
+                    <input type="text" name="nom_producte" id="nom_producte" required>
+                </div>
+                <div class="form-group">
+                    <label for="descripcio_curta">Descripció Curta</label>
+                    <input type="text" name="descripcio_curta" id="descripcio_curta" required>
+                </div>
+                <div class="form-group">
+                    <label for="descripcio_llarga">Descripció Llarga</label>
+                    <textarea name="descripcio_llarga" id="descripcio_llarga" required></textarea>
                 </div>
                 <div class="form-group">
                     <label for="fileInput">Selecciona la Imatge</label>
@@ -44,12 +47,8 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="descripcio_llarga">Descripció Llarga</label>
-                    <textarea name="descripcio_llarga" id="descripcio_llarga" required></textarea>
-                </div>
-                <div class="form-group">
                     <label for="preu">Preu</label>
-                    <input type="number" name="preu" id="preu" required min="0">
+                    <input type="number" name="preu" id="preu" min="0" required >
                 </div>
                 <div class="form-group">
                     <label for="observacions">Observacions</label>
@@ -59,8 +58,7 @@
                     <input type="submit" value="Publicar Producte" class="submit-btn">
                 </div>
             </form>
-
-            <?php
+<?php
             // Procesar el formulario
             if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 include 'db_connection.php';  // Conexión a la base de datos
@@ -124,7 +122,7 @@
             ?>
         </div>
     </div>
-    <footer class="footer">
+<footer class="footer">
         <div class="footer-section">
             <ul>
                 <li>Privacitat</li>
