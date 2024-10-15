@@ -14,17 +14,20 @@ CREATE TABLE IF NOT EXISTS usuari (
     cognom VARCHAR(50) NOT NULL,
     correu VARCHAR(100) NOT NULL UNIQUE,
     contrasenya VARCHAR(50) NOT NULL,
-    data_registre DATETIME NOT NULL
+    data_registre DATETIME NOT NULL,
+    nom_usuari VARCHAR(50) NOT NULL UNIQUE
 );
 
 -- Crear la tabla 'producte' solo si no existe
 CREATE TABLE IF NOT EXISTS producte (
     id_producte SMALLINT(4) AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(100) NOT NULL,
-    descripcio VARCHAR(500),
-    foto VARCHAR(200),
+    descripcio_curta VARCHAR(255) NOT NULL,
+    descripcio_llarga VARCHAR(1000) NOT NULL,
+    foto VARCHAR(200) NOT NULL,
     preu DOUBLE NOT NULL,
-    estat ENUM('pendent', 'validat', 'rebutjat', 'assignat', 'venut'),
+    estat ENUM('pendent', 'validat', 'rebutjat', 'assignat', 'venut') DEFAULT 'pendent',
+    observacio_subhastador VARCHAR(255),
     usuari_id SMALLINT(4),
     rol_usuari ENUM('comprador', 'venedor') NOT NULL,
     FOREIGN KEY (usuari_id) REFERENCES usuari(id_usuari)
@@ -32,80 +35,16 @@ CREATE TABLE IF NOT EXISTS producte (
         ON UPDATE CASCADE
 );
 
--- Insertar registros en la tabla 'usuari'
-INSERT INTO usuari (nom, cognom, correu, contrasenya, data_registre)
-VALUES ('Joan', 'Garcia', 'joan.garcia@copernic.com', 'abc.123', NOW()),
-       ('Maria', 'López', 'maria.lopez@copernic.com', 'abc.123', NOW()),
-       ('Anna', 'Martínez', 'anna.martinez@copernic.com', 'abc.123', NOW());
+-- Insertar usuarios en la tabla usuari
+INSERT INTO usuari (nom, cognom, correu, contrasenya, data_registre, nom_usuari) VALUES
+('venedor1', '1', 'venedor1@copernic.cat', 'venedor1', NOW(), 'venedor1'),
+('venedor2', '2', 'venedor2@copernic.cat', 'venedor2', NOW(), 'venedor2'),
+('subhastador', '3', 'subhastador@copernic.cat', 'subhastador', NOW(), 'subhastador');
 
--- Insertar registros en la tabla 'producte'
-INSERT INTO producte (nom, descripcio, foto, preu, estat, usuari_id, rol_usuari)
-VALUES ('Ordinador portàtil', 'Ordinador de 15 polzades, Intel i7', 'producte1.jpg', 850.00, 'pendent', 1, 'venedor'),
-       ('Telèfon mòbil', 'Smartphone de 64GB, nou a estrenar', 'producte2.jpg', 350.00, 'pendent', 2, 'venedor'),
-       ('Bicicleta de muntanya', 'Bicicleta robusta per a terrenys difícils', 'producte3.jpg', 450.00, 'pendent', 3, 'venedor');
-
-DELETE FROM usuari
-WHERE usuari_id = 1;
-DELETE FROM usuari
-WHERE usuari_id = 2;
-DELETE FROM usuari
-WHERE usuari_id = 3;
-
-ALTER TABLE usuari
-ADD nom_usuari VARCHAR(50) NOT NULL UNIQUE;
-
-ALTER TABLE producte
-CHANGE descripcio descripcio_llarga VARCHAR(1000) NOT NULL,
-ADD descripcio_curta VARCHAR(255) NOT NULL,
-ADD observacio_subhastador VARCHAR(255);
-
-INSERT INTO usuari (nom, cognom, correu, contrasenya, data_registre, nom_usuari)
-VALUES ('venedor', '1', 'venedor1@copernic.com', 'venedor1', NOW(), 'venedor1'),
-       ('venedor', '2', 'venedor2@copernic.com', 'venedor2', NOW(), 'venedor2'),
-       ('subhastador', 'Martínez', 'subhastador@copernic.com', 'subhastador', NOW(), 'subhastador');
-
-UPDATE producte
-SET descripcio_curta = 'Ordinador portàtil 15 polzades',
-    descripcio_llarga = 'Ordinador portàtil amb processador Intel i7, 16GB de RAM, 512GB SSD, pantalla de 15 polzades.'
-WHERE id_producte = 1;
-
-UPDATE producte
-SET descripcio_curta = 'Telèfon mòbil nou',
-    descripcio_llarga = 'Smartphone de 64GB, nou a estrenar, amb càmera de 12MP, pantalla AMOLED de 6.5 polzades.'
-WHERE id_producte = 2;
-
-UPDATE producte
-SET descripcio_curta = 'Bicicleta de muntanya robusta',
-    descripcio_llarga = 'Bicicleta de muntanya amb quadre d’alumini, suspensió davantera, frens de disc hidràulics.'
-WHERE id_producte = 3;
-
-INSERT INTO producte (nom, descripcio_curta, descripcio_llarga, foto, preu, estat, usuari_id, rol_usuari)
-VALUES ('Televisor LED', 
-        'Televisor 50 polzades 4K',
-        'Televisor LED 4K de 50 polzades, amb HDR10, Smart TV i connectivitat WiFi i Bluetooth.',
-        'foto4.jpg', 
-        600.00, 
-        'validat', 
-        1, 
-        'venedor');
-
-INSERT INTO producte (nom, descripcio_curta, descripcio_llarga, foto, preu, estat, usuari_id, rol_usuari)
-VALUES ('Portàtil Gaming', 
-        'Portàtil amb gràfica NVIDIA',
-        'Portàtil de gaming amb processador Intel i9, targeta gràfica NVIDIA RTX 3060, 32GB de RAM, 1TB SSD.',
-        'foto5.jpg', 
-        1500.00, 
-        'pendent', 
-        2, 
-        'venedor');
-
-INSERT INTO producte (nom, descripcio_curta, descripcio_llarga, foto, preu, estat, usuari_id, rol_usuari)
-VALUES ('Rellotge intel·ligent', 
-        'Rellotge amb monitor de ritme cardíac',
-        'Rellotge intel·ligent amb monitor de ritme cardíac, GPS integrat i pantalla tàctil AMOLED.',
-        'foto6.jpg', 
-        250.00, 
-        'validat', 
-        3, 
-        'venedor');
-        
+-- Insertar productos en la tabla producte
+INSERT INTO producte (nom, descripcio_curta, descripcio_llarga, foto, preu, estat, observacio_subhastador, usuari_id, rol_usuari) VALUES
+('Teléfono Inteligente', 'Teléfono con cámara de 48 MP', 'Un smartphone de última generación con 128GB de almacenamiento y cámara de 48MP.', 'foto1.jpg', 299.99, 'pendent', 'Opcional', 1, 'venedor'),
+('Portátil Gaming', 'Portátil con tarjeta gráfica dedicada', 'Portátil de alto rendimiento con procesador i7, 16GB de RAM y tarjeta gráfica GTX 1650.', 'foto2.jpg', 899.99, 'pendent', 'Opcional', 2, 'venedor'),
+('Auriculares Bluetooth', 'Auriculares inalámbricos con cancelación de ruido', 'Auriculares inalámbricos con batería de 20 horas y cancelación activa de ruido.', 'foto3.jpg', 79.99, 'pendent', 'Opcional', 1, 'venedor'),
+('Cámara Reflex', 'Cámara de 24MP con lentes intercambiables', 'Cámara réflex digital con 24 megapíxeles y capacidad de grabación 4K.', 'foto4.jpg', 499.99, 'pendent', 'Opcional', 3, 'venedor'),
+('Smartwatch', 'Reloj inteligente con monitor de ritmo cardíaco', 'Reloj inteligente con GPS, monitor de ritmo cardíaco y seguimiento de actividades.', 'foto5.jpg', 149.99, 'pendent', 'Opcional', 2, 'venedor');
