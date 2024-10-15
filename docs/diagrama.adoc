@@ -9,18 +9,20 @@ entity "Usuari" as Usuari{
   * Correu : VARCHAR(100) NOT NULL UNIQUE
   * Contrasenya : VARCHAR(50) NOT NULL
   * Data_Registre : DATETIME NOT NULL
+  * Nom_Usuari : VARCHAR(50) NOT NULL UNIQUE
 }
 
 entity "Producte" as Producte{
-  * id : SMALLINT(4) AUTO_INCREMENT PRIMARY KEY
+  * Id : SMALLINT(4) AUTO_INCREMENT PRIMARY KEY
   --
-  * nom : VARCHAR(100) NOT NULL
-  * descripcio : VARCHAR(500)
-  * Foto : VARCHAR(200)
-  * preu : DOUBLE NOT NULL
-  * estat : ENUM('Pendent', 'Validat', 'Rebutjat', 'Assignat', 'Venut')
+  * Nom : VARCHAR(100) NOT NULL
+  * Descripcio_curta : VARCHAR(255) NOT NULL
+  * Descripcio_llarga : VARCHAR(1000) NOT NULL
+  * Foto : VARCHAR(200) NOT NULL
+  * Preu : DOUBLE NOT NULL
+  * Estat : ENUM('Pendent','Validat','Rebutjat','Assignat','Venut') DEFAULT 'pendent'
   * Usuari_Id : SMALLINT(4) FOREIGN KEY
-  * Rol_Usuari : ENUM('Comprador', 'Venedor') NOT NULL
+  * Rol_Usuari : ENUM('Comprador', 'Venedor') NOT NULL DEFAULT 'venedor'
   --
   on Usuari_Id fa referencia a Usuari
 }
