@@ -1,5 +1,5 @@
 <?php
-require_once 'ProducteController.php';
+require_once '../controllers/ProducteController.php';
 
 $producteController = new ProductController();
 $success = false;

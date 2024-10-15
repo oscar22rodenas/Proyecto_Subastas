@@ -1,5 +1,5 @@
 <?php
-require_once 'db_connection.php';  // Reutilizando tu archivo de conexión
+require_once '../config/db_connection.php';  // Reutilizando tu archivo de conexión
 
 class ProductModel {
     private $conn;

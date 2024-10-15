@@ -1,5 +1,5 @@
 <?php
-require_once 'SubastaController.php';
+require_once '../controllers/SubastaController.php';
 
 $subastaController = new SubastaController();
 $productos = $subastaController->getProducts();

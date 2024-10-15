@@ -1,5 +1,5 @@
 <?php
-require_once 'VenedorController.php';
+require_once '../controllers/VenedorController.php';
 
 $venedorController = new VenedorController();
 $venedorId = 1; // Aquí puedes poner el ID del vendedor actual (puedes gestionarlo con sesiones)

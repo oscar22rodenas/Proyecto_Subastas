@@ -1,5 +1,5 @@
 <?php
-require_once 'SubastaModel.php';
+require_once '../models/SubastaModel.php';
 
 class SubastaController {
     private $subastaModel;

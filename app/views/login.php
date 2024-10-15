@@ -1,5 +1,5 @@
 <?php
-require_once 'LoginController.php';
+require_once '../controllers/LoginController.php';
 
 $loginController = new LoginController();
 $message = '';

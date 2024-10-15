@@ -1,5 +1,5 @@
 <?php
-require_once 'VenedorModel.php';
+require_once '../models/VenedorModel.php';
 
 class VenedorController {
     private $venedorModel;
