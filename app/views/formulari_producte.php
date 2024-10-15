@@ -1,7 +1,7 @@
 <?php
 require_once 'ProducteController.php';
 
-$producteController = new ProducteController();
+$producteController = new ProductController();
 $success = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
