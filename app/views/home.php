@@ -1,16 +1,9 @@
-<?php
-require_once 'ProductController.php';
-
-$productController = new ProductController();
-$products = $productController->getProducts();
-?>
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Productes</title>
+    <title>Nombre Web</title>
     <link rel="stylesheet" href="../css/home.css">
 </head>
 <body>
@@ -29,20 +22,23 @@ $products = $productController->getProducts();
     </nav>
 
     <!-- Main content -->
-    <section class="products-section">
-        <h1>Productes</h1>
-        <div class="product-grid">
-            <?php foreach ($products as $product): ?>
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="<?= $product['foto']; ?>" alt="<?= $product['nom']; ?>">
-                    </div>
-                    <h2><?= $product['nom']; ?></h2>
-                    <p><?= $product['descripcio_curta']; ?></p>
-                    <p><?= $product['preu']; ?> €</p>
-                </div>
-            <?php endforeach; ?>
+    <section class="main-section">
+        <div class="main-image">
+            <img src="image-placeholder.png" alt="Imagen principal">
         </div>
+        <h1>Nombre Web</h1>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ut eos fugit perferendis atque qui debitis obcaecati distinctio, officiis ratione consequatur!</p>
+    </section>
+
+    <section class="secondary-section">
+        <h2>H2</h2>
+        <div class="secondary-content">
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ut eos fugit perferendis atque qui debitis obcaecati distinctio, officiis ratione consequatur!</p>
+            <div class="secondary-image">
+                <img src="image-placeholder.png" alt="Imagen secundaria">
+            </div>
+        </div>
+        <button class="product-button">Veure Producte</button>
     </section>
 
     <!-- Footer -->
