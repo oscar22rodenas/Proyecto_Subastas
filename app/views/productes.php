@@ -11,7 +11,7 @@ $products = $productController->getProducts();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Productes</title>
-    <link rel="stylesheet" href="../css/productes.css">
+    <link rel="stylesheet" href="../../assets/css/new-css/productes.css">
 </head>
 <body>
 
