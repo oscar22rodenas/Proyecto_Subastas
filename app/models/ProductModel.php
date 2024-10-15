@@ -16,4 +16,22 @@ class ProductModel {
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    // Método para insertar un nuevo producto
+    public function insertProduct($nom, $descripcioCurta, $descripcioLlarga, $imatge, $preu, $observacions, $usuariId) {
+        $query = "INSERT INTO producte (nom, descripcio_curta, descripcio_llarga, foto, preu, estat, observacio_subhastador, usuari_id, rol_usuari) 
+                  VALUES (:nom, :descripcioCurta, :descripcioLlarga, :imatge, :preu, 'pendent', :observacions, :usuariId, 'venedor')";
+        $stmt = $this->conn->prepare($query);
+
+        // Asignar los parámetros
+        $stmt->bindParam(':nom', $nom);
+        $stmt->bindParam(':descripcioCurta', $descripcioCurta);
+        $stmt->bindParam(':descripcioLlarga', $descripcioLlarga);
+        $stmt->bindParam(':imatge', $imatge);
+        $stmt->bindParam(':preu', $preu);
+        $stmt->bindParam(':observacions', $observacions);
+        $stmt->bindParam(':usuariId', $usuariId);
+
+        return $stmt->execute();
+    }
 }

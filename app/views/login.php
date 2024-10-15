@@ -1,54 +1,51 @@
-<!DOCTYPE html>
-<html>
+<?php
+require_once 'LoginController.php';
 
+$loginController = new LoginController();
+$message = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $username = $_POST['username'];
+    $password = $_POST['password'];
+
+    $user = $loginController->login($username, $password);
+
+    if ($user) {
+        $message = "Bienvenido, " . $user['nom'];
+        // Aquí podrías redirigir al usuario o iniciar sesión.
+    } else {
+        $message = "Usuario o contraseña incorrectos.";
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inicia Sessió</title>
+    <title>Login</title>
     <link rel="stylesheet" href="../css/login.css">
 </head>
+<body>
 
-<body class="background_of_my_body">
-    <div class="super-div">
-        <br>
-        <div class="formulari">
-            <form method="post" action="">
-                <h1>Introdueix el teu Usuari i Contrasenya</h1>
-                <input type="text" name="nom_complet" id="nom_complet" placeholder="Usuari" required>
-                <br>
-                <input type="password" name="password" id="password" placeholder="Contrasenya" required>
-                <br>
-                <input type="submit" value="Inicia Sessió">
-            </form>
+    <!-- Login Form -->
+    <section class="login-section">
+        <h1>Introdueix el Teu Usuari i Password</h1>
+        <?php if ($message): ?>
+            <p><?= $message; ?></p>
+        <?php endif; ?>
+        <form action="login.php" method="post">
+            <div class="input-container">
+                <input type="text" id="username" name="username" placeholder="Nom" required>
+            </div>
+            <div class="input-container">
+                <input type="password" id="password" name="password" placeholder="Password" required>
+            </div>
+            <button type="submit" class="login-button">Inicia Sessió</button>
+            <button type="button" class="reset-password-button">Restableix Contrasenya</button>
+        </form>
+    </section>
 
-            <?php
-            // Incluir la conexión a la base de datos
-            include '../src/db_connection.php';
-        
-            // Procesamiento del formulario
-            if ($_SERVER["REQUEST_METHOD"] == "POST") {
-                $nom_complet = htmlspecialchars($_POST['nom_complet']);
-                $password = htmlspecialchars($_POST['password']);
-
-                // Consulta para buscar el usuario en la base de datos
-                $sql = "SELECT * FROM usuari WHERE nom = :nom_complet AND contrasenya = :password";
-                $stmt = $pdo->prepare($sql);
-                $stmt->bindParam(':nom_complet', $nom_complet);
-                $stmt->bindParam(':password', $password);
-
-                // Ejecutar la consulta
-                $stmt->execute();
-
-                // Verificar si se ha encontrado el usuario
-                if ($stmt->rowCount() > 0) {
-                    echo "<p>Benvingut, $nom_complet!</p>";
-                } else {
-                    echo "<p style='color:red;'>Usuari o contrasenya incorrectes.</p>";
-                }
-            }
-            ?>
-        </div>
-    </div>
 </body>
-
 </html>
