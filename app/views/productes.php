@@ -11,14 +11,14 @@ $products = $productController->getProducts();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Productes</title>
-    <link rel="stylesheet" href="../css/home.css">
+    <link rel="stylesheet" href="../css/productes.css">
 </head>
 <body>
 
     <!-- Navbar -->
     <nav class="navbar">
         <div class="logo">
-            <img src="logo-placeholder.png" alt="Logo">
+            <img src="logo-placeholder.png" alt="Logo" >
         </div>
         <ul class="navbar-menu">
             <li><a href="#">Home</a></li>
@@ -52,7 +52,7 @@ $products = $productController->getProducts();
             <p>Óscar Ródenas Luján | Fernando Viedma Maza | Pau Aranda Minguet</p>
         </div>
         <div class="footer-logo">
-            <img src="logo-placeholder.png" alt="Logo Footer">
+            <img src="logo-placeholder.png" alt="Footer Logo">
         </div>
     </footer>
 

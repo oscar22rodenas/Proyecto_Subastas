@@ -1,6 +1,12 @@
+<?php
+require_once 'SubastaController.php';
+
+$subastaController = new SubastaController();
+$productos = $subastaController->getProducts();
+?>
+
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,7 +18,6 @@
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/x-icon" href="../imgs/favicon.ico">
 </head>
-
 <body>
     <header class="header-home">
         <div class="nav-container">
@@ -36,62 +41,15 @@
         </div>
         
         <section class="product-grid">
-            <?php
-            // Simulación de productos con diferentes estados
-            $productos = [
-                [
-                    'estado' => 'Pendent',
-                    'descripcion' => 'Producte dem.',
-                    'nombre' => 'Example Product',
-                    'desc_corta' => 'Descripció curta',
-                    'precio' => '50',
-                    'class' => 'pending'
-                ],
-                [
-                    'estado' => 'Validat',
-                    'descripcion' => 'Producte validat',
-                    'nombre' => 'Valid Product',
-                    'desc_corta' => 'Descripció validada',
-                    'precio' => '75',
-                    'class' => 'validated'
-                ],
-                [
-                    'estado' => 'Rebutjat',
-                    'descripcion' => 'Producte rebutjat',
-                    'nombre' => 'Rejected Product',
-                    'desc_corta' => 'Descripció rebutjada',
-                    'precio' => '60',
-                    'class' => 'rejected'
-                ],
-                [
-                    'estado' => 'Assignat',
-                    'descripcion' => 'Producte assignat',
-                    'nombre' => 'Assigned Product',
-                    'desc_corta' => 'Descripció assignada',
-                    'precio' => '80',
-                    'class' => 'assigned'
-                ],
-                [
-                    'estado' => 'Venut',
-                    'descripcion' => 'Producte venut',
-                    'nombre' => 'Sold Product',
-                    'desc_corta' => 'Descripció venuda',
-                    'precio' => '100',
-                    'class' => 'sold'
-                ]
-            ];
-
-            // Iterar sobre los productos y mostrarlos en la página
-            foreach ($productos as $producto) {
-                echo '<div class="product-card ' . htmlspecialchars($producto['class']) . '">';
-                echo '<h2>' . htmlspecialchars($producto['estado']) . '</h2>';
-                echo '<p>' . htmlspecialchars($producto['descripcion']) . '</p>';
-                echo '<p>Nom: ' . htmlspecialchars($producto['nombre']) . '</p>';
-                echo '<p>' . htmlspecialchars($producto['desc_corta']) . '</p>';
-                echo '<p>Preu: €' . htmlspecialchars($producto['precio']) . '</p>';
-                echo '</div>';
-            }
-            ?>
+            <?php foreach ($productos as $producto): ?>
+                <div class="product-card <?= htmlspecialchars($producto['estat']) ?>">
+                    <h2><?= htmlspecialchars($producto['estat']); ?></h2>
+                    <p><?= htmlspecialchars($producto['descripcio_llarga']); ?></p>
+                    <p>Nom: <?= htmlspecialchars($producto['nom']); ?></p>
+                    <p><?= htmlspecialchars($producto['descripcio_curta']); ?></p>
+                    <p>Preu: €<?= htmlspecialchars($producto['preu']); ?></p>
+                </div>
+            <?php endforeach; ?>
         </section>
     </main>
 
@@ -115,5 +73,4 @@
         </div>
     </footer>
 </body>
-
 </html>
