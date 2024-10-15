@@ -20,17 +20,18 @@ $productos = $subastaController->getProducts();
 </head>
 <body>
     <header class="header-home">
-        <div class="nav-container">
-            <img class="logo" src="imgs/logo_deal_cash.png" alt="Logo">
-            <nav class="items">
-                <a href="index.php">Pagina Principal</a>
-                <a href="/pages/productes.php">Productes</a>
-            </nav>
-            <div class="auth-container">
-                <a href="#" class="sign-in">Iniciar Sesió</a>
-                <button class="sign-up product-button">Regístrate</button>
-            </div>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="../assets/img/logo_deal_cash.png" alt="Logo">
         </div>
+        <ul class="navbar-menu">
+            <li><a href="home.php">Home</a></li>
+            <li><a href="productes.php">Productes</a></li>
+            <li><a href="login.php" class="login-button">Inicia Sessió</a></li>
+            <li><a href="login.php" class="register-button">Registra't</a></li>
+        </ul>
+    </nav>
+
     </header>
 
     <h1>Tots els productes</h1>

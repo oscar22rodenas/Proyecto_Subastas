@@ -11,13 +11,13 @@
     <!-- Navbar -->
     <nav class="navbar">
         <div class="logo">
-            <img src="logo-placeholder.png" alt="Logo">
+            <img src="../assets/img/logo_deal_cash.png" alt="Logo">
         </div>
         <ul class="navbar-menu">
-            <li><a href="#">Home</a></li>
-            <li><a href="#">Productes</a></li>
-            <li><a href="#" class="login-button">Inicia Sessió</a></li>
-            <li><a href="#" class="register-button">Registra't</a></li>
+            <li><a href="home.php">Home</a></li>
+            <li><a href="productes.php">Productes</a></li>
+            <li><a href="login.php" class="login-button">Inicia Sessió</a></li>
+            <li><a href="login.php" class="register-button">Registra't</a></li>
         </ul>
     </nav>
 
@@ -35,10 +35,10 @@
         <div class="secondary-content">
             <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ut eos fugit perferendis atque qui debitis obcaecati distinctio, officiis ratione consequatur!</p>
             <div class="secondary-image">
-                <img src="image-placeholder.png" alt="Imagen secundaria">
+                <img src="#" alt="Imagen secundaria">
             </div>
         </div>
-        <button class="product-button">Veure Producte</button>
+        <button class="product-button" href="productes.php">Veure Producte</button>
     </section>
 
     <!-- Footer -->
@@ -48,7 +48,7 @@
             <p>Óscar Ródenas Luján | Fernando Viedma Maza | Pau Aranda Minguet</p>
         </div>
         <div class="footer-logo">
-            <img src="logo-placeholder.png" alt="Logo Footer">
+            <img src="../assets/img/logo_deal_cash.png" alt="Logo Footer">
         </div>
     </footer>
 

@@ -1,7 +1,7 @@
 <?php
-require_once 'ProductController.php';
+require_once 'ProducteController.php';
 
-$producteController = new ProductController();
+$producteController = new ProducteController();
 $success = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -21,10 +21,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
 
     <!-- Header -->
-    <header class="header">
-        <!-- Aquí podrías incluir el logo o el nombre de la web -->
-    </header>
-
+    <nav class="navbar">
+        <div class="logo">
+            <img src="../assets/img/logo_deal_cash.png" alt="Logo">
+        </div>
+        <ul class="navbar-menu">
+            <li><a href="home.php">Home</a></li>
+            <li><a href="productes.php">Productes</a></li>
+            <li><a href="login.php" class="login-button">Inicia Sessió</a></li>
+            <li><a href="login.php" class="register-button">Registra't</a></li>
+        </ul>
+    </nav>
     <!-- Formulario -->
     <section class="form-section">
         <h1>Omple els Següents Camps:</h1>

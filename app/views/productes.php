@@ -18,13 +18,13 @@ $products = $productController->getProducts();
     <!-- Navbar -->
     <nav class="navbar">
         <div class="logo">
-            <img src="logo-placeholder.png" alt="Logo" >
+            <img src="../assets/img/logo_deal_cash.png" alt="Logo" >
         </div>
         <ul class="navbar-menu">
-            <li><a href="#">Home</a></li>
-            <li><a href="#">Productes</a></li>
-            <li><a href="#" class="login-button">Inicia Sessió</a></li>
-            <li><a href="#" class="register-button">Registra't</a></li>
+            <li><a href="home.php">Home</a></li>
+            <li><a href="productes.php">Productes</a></li>
+            <li><a href="login.php" class="login-button">Inicia Sessió</a></li>
+            <li><a href="login.php" class="register-button">Registra't</a></li>
         </ul>
     </nav>
 
@@ -52,7 +52,7 @@ $products = $productController->getProducts();
             <p>Óscar Ródenas Luján | Fernando Viedma Maza | Pau Aranda Minguet</p>
         </div>
         <div class="footer-logo">
-            <img src="logo-placeholder.png" alt="Footer Logo">
+            <img src="../assets/img/logo_deal_cash.png" alt="Footer Logo">
         </div>
     </footer>
 
