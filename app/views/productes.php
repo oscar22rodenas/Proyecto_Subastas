@@ -1,114 +1,60 @@
 <?php
-// Incluir el archivo de conexión a la base de datos
-include 'db_connection.php';
+require_once 'ProductController.php';
 
-try {
-    // Variables para filtros
-    $searchTerm = isset($_GET['search']) ? trim($_GET['search']) : '';
-    $priceFilter = isset($_GET['price']) ? $_GET['price'] : '';
-
-    // Consulta base
-    $query = "SELECT * FROM producte WHERE 1=1";
-
-    // Filtro de búsqueda por nombre
-    if ($searchTerm !== '') {
-        $query .= " AND LOWER(nom) LIKE :searchTerm";
-    }
-
-    // Filtro por rango de precios
-    if ($priceFilter !== '') {
-        [$minPrice, $maxPrice] = explode('-', $priceFilter);
-        $query .= " AND preu BETWEEN :minPrice AND :maxPrice";
-    }
-
-    // Preparar y ejecutar consulta
-    $stmt = $pdo->prepare($query);
-
-    if ($searchTerm !== '') {
-        $stmt->bindValue(':searchTerm', '%' . strtolower($searchTerm) . '%');
-    }
-
-    if ($priceFilter !== '') {
-        $stmt->bindValue(':minPrice', (int)$minPrice, PDO::PARAM_INT);
-        $stmt->bindValue(':maxPrice', (int)$maxPrice, PDO::PARAM_INT);
-    }
-
-    $stmt->execute();
-    $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-} catch (PDOException $e) {
-    echo "Error en la conexión: " . $e->getMessage();
-}
+$productController = new ProductController();
+$products = $productController->getProducts();
 ?>
 
 <!DOCTYPE html>
-<html lang="ca">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Productes</title>
-    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/home.css">
 </head>
 <body>
-    <div class="products-section">
-        <h1 class="title-principal">Productes</h1>
-        
-        <!-- Barra de búsqueda -->
-        <form method="GET" action="productes.php">
-            <input type="text" id="searchBar" name="search" placeholder="Buscar productes..." value="<?php echo htmlspecialchars($searchTerm); ?>">
-            
-            <!-- Filtre de preus -->
-            <div class="filters">
-                <label for="priceFilter">Filtrar per preu:</label>
-                <select id="priceFilter" name="price" onchange="this.form.submit()">
-                    <option value="">Seleccione un paràmetre</option>
-                    <option value="0-400" <?php if ($priceFilter === '0-400') echo 'selected'; ?>>0-400</option>
-                    <option value="401-800" <?php if ($priceFilter === '401-800') echo 'selected'; ?>>401-800</option>
-                    <option value="801-1000" <?php if ($priceFilter === '801-1000') echo 'selected'; ?>>801-1000</option>
-                </select>
-            </div>
 
-            <button type="submit">Buscar</button>
-        </form>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="logo-placeholder.png" alt="Logo">
+        </div>
+        <ul class="navbar-menu">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Productes</a></li>
+            <li><a href="#" class="login-button">Inicia Sessió</a></li>
+            <li><a href="#" class="register-button">Registra't</a></li>
+        </ul>
+    </nav>
 
-        <h2 class="titol-secundari">Els nostres productes</h2>
-        
-        <div class="product-grid" id="productGrid">
-            <?php if ($products): ?>
-                <?php foreach ($products as $product): ?>
-                    <div class="product" data-price="<?php echo $product['preu']; ?>">
-                        <div class="product-image-placeholder">
-                            <img src="../imgs/<?php echo htmlspecialchars($product['foto']); ?>" alt="<?php echo htmlspecialchars($product['nom']); ?>">
-                        </div>
-                        <h3 class="titol-tercer"><?php echo htmlspecialchars($product['nom']); ?></h3>
-                        <p class="cos-principal"><?php echo htmlspecialchars($product['descripcio_llarga']); ?></p> <!-- Modificado según la base de datos -->
-                        <p class="preus-producte">Preu: <?php echo htmlspecialchars($product['preu']); ?></p>
+    <!-- Main content -->
+    <section class="products-section">
+        <h1>Productes</h1>
+        <div class="product-grid">
+            <?php foreach ($products as $product): ?>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="<?= $product['foto']; ?>" alt="<?= $product['nom']; ?>">
                     </div>
-                <?php endforeach; ?>
-            <?php else: ?>
-                <p>No s'han trobat productes.</p>
-            <?php endif; ?>
+                    <h2><?= $product['nom']; ?></h2>
+                    <p><?= $product['descripcio_curta']; ?></p>
+                    <p><?= $product['preu']; ?> €</p>
+                </div>
+            <?php endforeach; ?>
         </div>
-    </div>
+    </section>
 
+    <!-- Footer -->
     <footer class="footer">
-        <div class="footer-section">
-            <ul>
-                <li>Privacitat</li>
-                <li>Termes d'us</li>
-                <li>Preferència de Cookies</li>
-            </ul>
+        <div class="footer-links">
+            <p>Privacitat | Termes d'us | Preferencia de Cookies</p>
+            <p>Óscar Ródenas Luján | Fernando Viedma Maza | Pau Aranda Minguet</p>
         </div>
-        <div class="footer-section">
-            <ul>
-                <li>Óscar Ródenas Luján</li>
-                <li>Fernando Viedma Maza</li>
-                <li>Pau Aranda Minguet</li>
-            </ul>
-        </div>
-        <div class="footer-section">
-            <img class="footer-logo" src="../imgs/logo_deal_cash.png" alt="Footer logo">
+        <div class="footer-logo">
+            <img src="logo-placeholder.png" alt="Logo Footer">
         </div>
     </footer>
+
 </body>
 </html>
