@@ -28,16 +28,30 @@ $products = $productController->getProducts();
         </ul>
     </nav>
 
+    <!-- Buscador y Filtro -->
+    <section class="filter-section">
+        <input type="text" id="searchBar" placeholder="Buscar producto...">
+        
+        <select id="priceFilter">
+            <option value="">Filtrar por precio</option>
+            <option value="0-50">0 - 50 €</option>
+            <option value="50-100">50 - 100 €</option>
+            <option value="100-200">100 - 200 €</option>
+        </select>
+
+        <button onclick="filterProducts()">Aplicar Filtros</button>
+    </section>
+
     <!-- Main content -->
     <section class="products-section">
         <h1>Productes</h1>
         <div class="product-grid">
             <?php foreach ($products as $product): ?>
-                <div class="product-card">
+                <div class="product-card product" data-price="<?= $product['preu']; ?>">
                     <div class="product-image">
                         <img src="<?= $product['foto']; ?>" alt="<?= $product['nom']; ?>">
                     </div>
-                    <h2><?= $product['nom']; ?></h2>
+                    <h2 class="titol-tercer"><?= $product['nom']; ?></h2>
                     <p><?= $product['descripcio_curta']; ?></p>
                     <p><?= $product['preu']; ?> €</p>
                 </div>
@@ -55,6 +69,9 @@ $products = $productController->getProducts();
             <img src="../assets/img/logo_deal_cash.png" alt="Footer Logo">
         </div>
     </footer>
+
+    <!-- Enlace al archivo JavaScript externo -->
+    <script src="../assets/js/product-filter.js"></script>
 
 </body>
 </html>
