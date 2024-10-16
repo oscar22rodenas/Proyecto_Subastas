@@ -28,7 +28,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="../../assets/css/new-css/login.css">
 </head>
 <body>
+<header class="header-home">
 
+<nav class="navbar">
+        <div class="logo">
+            <img src="../assets/img/logo_deal_cash.png" alt="Logo">
+        </div>
+        <ul class="navbar-menu">
+            <li><a href="home.php">Home</a></li>
+            <li><a href="productes.php">Productes</a></li>
+            <li><a href="login.php" class="login-button">Inicia Sessió</a></li>
+            <li><a href="login.php" class="register-button">Registra't</a></li>
+        </ul>
+    </nav>
+</header>
     <!-- Login Form -->
     <section class="login-section">
         <h1>Introdueix el Teu Usuari i Password</h1>
@@ -46,6 +59,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <button type="button" class="reset-password-button">Restableix Contrasenya</button>
         </form>
     </section>
+    <footer class="footer">
+        <div class="footer-section">
+            <ul>
+                <li>Privacitat</li>
+                <li>Termes d'us</li>
+                <li>Preferencia de Cookies</li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <ul>
+                <li>Óscar Ródenas Luján</li>
+                <li>Fernando Viedma Maza</li>
+                <li>Pau Aranda Minguet</li>
+            </ul>
+        </div>
+        <div class="footer-section">
+        <img class="footer-logo" src="../../assets/img/logo_deal_cash.png" alt="Footer logo">
+        </div>
+    </footer>
+
 
 </body>
 </html>
