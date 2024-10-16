@@ -44,7 +44,7 @@ INSERT INTO usuari (nom, cognom, correu, contrasenya, data_registre, nom_usuari)
 -- Insertar productos en la tabla producte
 INSERT INTO producte (nom, descripcio_curta, descripcio_llarga, foto, preu, estat, observacio_subhastador, usuari_id, rol_usuari) VALUES
 ('Teléfono Inteligente', 'Teléfono con cámara de 48 MP', 'Un smartphone de última generación con 128GB de almacenamiento y cámara de 48MP.', '../../vagrant_files/images/telefono_inteligente.png', 299.99, 'pendent', 'Opcional', 1, 'venedor'),
-('Portátil Gaming', 'Portátil con tarjeta gráfica dedicada', 'Portátil de alto rendimiento con procesador i7, 16GB de RAM y tarjeta gráfica GTX 1650.', '../../vagrant_files/imagesportatil_gaming.png', 899.99, 'pendent', 'Opcional', 2, 'venedor'),
+('Portátil Gaming', 'Portátil con tarjeta gráfica dedicada', 'Portátil de alto rendimiento con procesador i7, 16GB de RAM y tarjeta gráfica GTX 1650.', '../../vagrant_files/images/portatil_gaming.png', 899.99, 'pendent', 'Opcional', 2, 'venedor'),
 ('Auriculares Bluetooth', 'Auriculares inalámbricos con cancelación de ruido', 'Auriculares inalámbricos con batería de 20 horas y cancelación activa de ruido.', '../../vagrant_files/images/auriculares_bluetooth.png', 79.99, 'pendent', 'Opcional', 1, 'venedor'),
 ('Cámara Reflex', 'Cámara de 24MP con lentes intercambiables', 'Cámara réflex digital con 24 megapíxeles y capacidad de grabación 4K.', '../../vagrant_files/images/camara_reflex.png', 499.99, 'pendent', 'Opcional', 3, 'venedor'),
 ('Smartwatch', 'Reloj inteligente con monitor de ritmo cardíaco', 'Reloj inteligente con GPS, monitor de ritmo cardíaco y seguimiento de actividades.', '../../vagrant_files/images/smartwatch.png', 149.99, 'pendent', 'Opcional', 2, 'venedor');
