@@ -1,20 +1,41 @@
 <?php
-require_once '../controllers/LoginController.php';
+session_start();
+require_once '../../app/config/db_connection.php';  // Ruta ajustada al archivo de conexión
 
-$loginController = new LoginController();
-$message = '';
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $username = $_POST['username'];
     $password = $_POST['password'];
 
-    $user = $loginController->login($username, $password);
+    try {
+        // Preparar y ejecutar la consulta
+        $stmt = $conn->prepare("SELECT id_usuari, rol FROM usuari WHERE nom_usuari = :username AND contrasenya = :password");
+        $stmt->bindParam(':username', $username);
+        $stmt->bindParam(':password', $password);
+        $stmt->execute();
 
-    if ($user) {
-        $message = "Bienvenido, " . $user['nom'];
-        // Aquí podrías redirigir al usuario o iniciar sesión.
-    } else {
-        $message = "Usuario o contraseña incorrectos.";
+        // Verificar las credenciales
+        if ($stmt->rowCount() == 1) {
+            // Usuario encontrado
+            $user = $stmt->fetch(PDO::FETCH_ASSOC);
+            $_SESSION['loggedin'] = true;
+            $_SESSION['user_id'] = $user['id_usuari'];
+            $_SESSION['rol'] = $user['rol'];
+
+            // Redirigir según el rol del usuario
+            if ($user['rol'] === 'venedor') {
+                header('Location: panel_venedor.php');
+            } elseif ($user['rol'] === 'subhastador') {
+                header('Location: panel_subastador.php');
+            } else {
+                header('Location: ../../public/home.php');
+            }
+            exit;
+        } else {
+            // Credenciales incorrectas
+            $error = "Credenciales incorrectas. Inténtalo de nuevo.";
+        }
+    } catch (PDOException $e) {
+        $error = "Error al conectar con la base de datos: " . $e->getMessage();
     }
 }
 ?>
@@ -25,60 +46,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
-    <link rel="stylesheet" href="../../assets/css/new-css/login.css">
+    <link rel="stylesheet" href="../../assets/css/login.css">
 </head>
 <body>
-<header class="header-home">
-
-<nav class="navbar">
-        <div class="logo">
-            <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
-        </div>
-        <ul class="navbar-menu">
-        <li><a href="../public/home.php">Home</a></li>
-        <li><a href="productes.php">Productes</a></li>
-            <li><a href="login.php" class="login-button">Inicia Sessió</a></li>
-            <li><a href="login.php" class="register-button">Registra't</a></li>
-        </ul>
-    </nav>
-</header>
-    <!-- Login Form -->
-    <section class="login-section">
-        <h1>Introdueix el Teu Usuari i Password</h1>
-        <?php if ($message): ?>
-            <p><?= $message; ?></p>
-        <?php endif; ?>
-        <form action="login.php" method="post">
-            <div class="input-container">
-                <input type="text" id="username" name="username" placeholder="Nom" required>
-            </div>
-            <div class="input-container">
-                <input type="password" id="password" name="password" placeholder="Password" required>
-            </div>
-            <button type="submit" class="login-button">Inicia Sessió</button>
-            <button type="button" class="reset-password-button">Restableix Contrasenya</button>
-        </form>
-    </section>
-    <footer class="footer">
-        <div class="footer-section">
-            <ul>
-                <li>Privacitat</li>
-                <li>Termes d'us</li>
-                <li>Preferencia de Cookies</li>
-            </ul>
-        </div>
-        <div class="footer-section">
-            <ul>
-                <li>Óscar Ródenas Luján</li>
-                <li>Fernando Viedma Maza</li>
-                <li>Pau Aranda Minguet</li>
-            </ul>
-        </div>
-        <div class="footer-section">
-        <img class="footer-logo" src="../../assets/img/logo_deal_cash.png" alt="Footer logo">
-        </div>
-    </footer>
-
-
+<form method="post">
+    <h2>Login</h2>
+    <?php if (isset($error)): ?>
+        <p class="error"><?= htmlspecialchars($error); ?></p>
+    <?php endif; ?>
+    <div class="input-group">
+        <label for="username">Usuario</label>
+        <input type="text" id="username" name="username" required>
+    </div>
+    <div class="input-group">
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" name="password" required>
+    </div>
+    <button type="submit">Iniciar Sesión</button>
+</form>
 </body>
 </html>

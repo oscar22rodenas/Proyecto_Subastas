@@ -14,14 +14,13 @@ class ProductController {
     }
 
     // Método para crear un nuevo producto
-    public function crearProducte($data) {
+    public function crearProducte($data, $userId) {
         // Datos del formulario
         $nom = $data['nom'];
         $descripcioCurta = $data['descripcio-curta'];
         $descripcioLlarga = $data['descripcio-llarga'];
         $preu = $data['preu'];
         $observacions = isset($data['observacions']) ? $data['observacions'] : ''; // Opcional
-        $usuariId = 1; // ID del usuario vendedor. Cambiar por la gestión de usuarios con sesión si es necesario.
 
         // Manejo del archivo imagen
         if (isset($_FILES['imatge']) && $_FILES['imatge']['error'] === UPLOAD_ERR_OK) {
@@ -44,7 +43,24 @@ class ProductController {
             throw new Exception('Imagen no proporcionada o error en la subida');
         }
 
-        return $this->productModel->insertProduct($nom, $descripcioCurta, $descripcioLlarga, $imatge, $preu, $observacions, $usuariId);
+        // Asignar el valor del rol del usuario
+        $rol = $_SESSION['rol'];
+
+        return $this->productModel->insertProduct($nom, $descripcioCurta, $descripcioLlarga, $imatge, $preu, $observacions, $userId, $rol);
     }
 
+    // Método para obtener productos por usuario
+    public function getProductsByUserId($userId) {
+        return $this->productModel->getProductsByUserId($userId);
+    }
+
+    // Método para obtener todos los productos (para el subhastador)
+    public function getAllProducts() {
+        return $this->productModel->getAllProducts();
+    }
+
+    // Método para actualizar el estado del producto
+    public function updateProductState($productId, $newState) {
+        return $this->productModel->updateProductState($productId, $newState);
+    }
 }
