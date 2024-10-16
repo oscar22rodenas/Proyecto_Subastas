@@ -23,8 +23,8 @@ $products = $productController->getProducts();
             <img src="../../assets/img/logo_deal_cash.png" alt="Logo">
         </div>
         <ul class="navbar-menu">
-            <li><a href="home.php">Home</a></li>
-            <li><a href="productes.php">Productes</a></li>
+        <li><a href="../public/home.php">Home</a></li>
+        <li><a href="productes.php">Productes</a></li>
             <li><a href="login.php" class="login-button">Inicia Sessió</a></li>
             <li><a href="login.php" class="register-button">Registra't</a></li>
         </ul>
