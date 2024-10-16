@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             } elseif ($user['rol'] === 'subhastador') {
                 header('Location: panel_subastador.php');
             } else {
-                header('Location: ../../public/home.php');
+                header('Location: ../../public/index.php');
             }
             exit;
         } else {
@@ -66,14 +66,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <div class="form">
         <section class="login-section">
             <h1>Introdueix el Teu Usuari i Password</h1>
-            <?php if ($message): ?>
-                <p><?= $message; ?></p>
-            <?php endif; ?>
             <form action="login.php" method="post">
+                <?php if (isset($error)): ?>
+                    <p class="error"><?= htmlspecialchars($error); ?></p>
+                <?php endif; ?>
                 <div class="input-container">
+                    <label for="username">Usuario</label>
                     <input type="text" id="username" name="username" placeholder="Nom" required>
                 </div>
                 <div class="input-container">
+                    <label for="password">Contraseña</label>
                     <input type="password" id="password" name="password" placeholder="Password" required>
                 </div>
                 <button type="submit" class="login-button">Inicia Sessió</button>
