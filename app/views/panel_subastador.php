@@ -42,7 +42,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'], $_POST[
         <ul class="navbar-menu">
             <li><a href="../../public/index.php">Home</a></li>
             <li><a href="productes.php">Productes</a></li>
-            <li><a href="login.php" class="logout-button">Cerrar Sesión</a></li>
         </ul>
     </nav>
 </header>

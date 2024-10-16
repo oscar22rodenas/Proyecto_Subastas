@@ -25,7 +25,7 @@ $products = $productController->getProducts();
             <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
         </div>
         <ul class="navbar-menu">
-        <li><a href="../public/index.php">Home</a></li>
+        <li><a href="../../public/index.php">Home</a></li>
         <li><a href="productes.php">Productes</a></li>
             <li><a href="login.php" class="login-button">Inicia Sessió</a></li>
             <li><a href="login.php" class="register-button">Registra't</a></li>

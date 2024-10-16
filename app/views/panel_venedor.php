@@ -29,7 +29,7 @@ $productos = $venedorController->getProductsByVenedor($venedorId);
             <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
         </div>
         <ul class="navbar-menu">
-            <li><a href="../public/index.php">Home</a></li>
+            <li><a href="../../public/index.php">Home</a></li>
             <li><a href="productes.php">Productes</a></li>
         </ul>
     </nav>
