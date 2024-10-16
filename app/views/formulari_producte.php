@@ -1,5 +1,5 @@
 <?php
-require_once '../controllers/ProducteController.php';
+require_once '../controllers/ProductController.php';
 
 $producteController = new ProductController();
 $success = false;
@@ -16,14 +16,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Formulario Producto</title>
-    <link rel="stylesheet" href="../css/formulari_producte.css">
+    <link rel="stylesheet" href="../../assets/css/new-css/formulari_producte.css">
 </head>
 <body>
 
     <!-- Header -->
     <nav class="navbar">
         <div class="logo">
-            <img src="../assets/img/logo_deal_cash.png" alt="Logo">
+            <img src="../../assets/img/logo_deal_cash.png" alt="Logo">
         </div>
         <ul class="navbar-menu">
             <li><a href="home.php">Home</a></li>
