@@ -15,9 +15,11 @@ $productos = $venedorController->getProductsByVenedor($venedorId);
     <link rel="stylesheet" href="../../assets/css/new-css/panel_venedor.css">
 </head>
 <body>
+<header class="header-home">
+
 <nav class="navbar">
         <div class="logo">
-            <img src="../assets/img/logo_deal_cash.png" alt="Logo">
+            <img src="../../assets/img/logo_deal_cash.png" alt="Logo">
         </div>
         <ul class="navbar-menu">
             <li><a href="home.php">Home</a></li>
@@ -26,12 +28,13 @@ $productos = $venedorController->getProductsByVenedor($venedorId);
             <li><a href="login.php" class="register-button">Registra't</a></li>
         </ul>
     </nav>
+</header>
 
     <!-- Header -->
-    <header class="header">
+    <div class="header">
         <h1>Tots els Productes</h1>
         <button class="filter-button">FILTRAR ▼</button>
-    </header>
+    </div>
 
     <!-- Main content -->
     <section class="product-section">
@@ -58,7 +61,23 @@ $productos = $venedorController->getProductsByVenedor($venedorId);
 
     <!-- Footer -->
     <footer class="footer">
-        <!-- Aquí podrías incluir enlaces al pie de página -->
+        <div class="footer-section">
+            <ul>
+                <li>Privacitat</li>
+                <li>Termes d'us</li>
+                <li>Preferencia de Cookies</li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <ul>
+                <li>Óscar Ródenas Luján</li>
+                <li>Fernando Viedma Maza</li>
+                <li>Pau Aranda Minguet</li>
+            </ul>
+        </div>
+        <div class="footer-section">
+        <img class="footer-logo" src="../../assets/img/logo_deal_cash.png" alt="Footer logo">
+        </div>
     </footer>
 
 </body>

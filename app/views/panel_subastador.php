@@ -22,7 +22,7 @@ $productos = $subastaController->getProducts();
     <header class="header-home">
     <nav class="navbar">
         <div class="logo">
-            <img src="../assets/img/logo_deal_cash.png" alt="Logo">
+            <img src="../../assets/img/logo_deal_cash.png" alt="Logo">
         </div>
         <ul class="navbar-menu">
             <li><a href="home.php">Home</a></li>
@@ -70,7 +70,7 @@ $productos = $subastaController->getProducts();
             </ul>
         </div>
         <div class="footer-section">
-            <img class="footer-logo" src="imgs/logo_deal_cash.png" alt="Footer logo">
+        <img class="footer-logo" src="../../assets/img/logo_deal_cash.png" alt="Footer logo">
         </div>
     </footer>
 </body>
