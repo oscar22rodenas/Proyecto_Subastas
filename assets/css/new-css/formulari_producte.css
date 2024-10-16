@@ -76,3 +76,10 @@ button {
 button:hover {
     background-color: #097b2f;
 }
+.footer-logo {
+    width: 150px;
+}
+
+.header-logo {
+    width: 150px;
+}
