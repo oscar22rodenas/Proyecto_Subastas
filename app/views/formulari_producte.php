@@ -34,7 +34,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Formulario Producto</title>
+    <link rel="stylesheet" href="../../assets/css/new-css/header.css">
     <link rel="stylesheet" href="../../assets/css/new-css/formulari_producte.css">
+    <link rel="stylesheet" href="../../assets/css/new-css/footer.css">
 </head>
 <body>
 

@@ -11,7 +11,9 @@ $products = $productController->getProducts();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Productes</title>
+    <link rel="stylesheet" href="../../assets/css/new-css/header.css">
     <link rel="stylesheet" href="../../assets/css/new-css/productes.css">
+    <link rel="stylesheet" href="../../assets/css/new-css/footer.css">
 </head>
 <body>
 
@@ -31,8 +33,11 @@ $products = $productController->getProducts();
     </nav>
 </header>
 
-    <!-- Buscador y Filtro -->
-    <section class="filter-section">
+    <!-- Main content -->
+    <section class="products-section">
+        <h1>Productes</h1>
+        <!-- Buscador y Filtro -->
+        <section class="filter-section">
         <input type="text" id="searchBar" placeholder="Buscar producto...">
         
         <select id="priceFilter">
@@ -44,10 +49,6 @@ $products = $productController->getProducts();
 
         <button onclick="filterProducts()">Aplicar Filtros</button>
     </section>
-
-    <!-- Main content -->
-    <section class="products-section">
-        <h1>Productes</h1>
         <div class="product-grid">
             <?php foreach ($products as $product): ?>
                 <div class="product-card product" data-price="<?= $product['preu']; ?>">
