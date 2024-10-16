@@ -43,12 +43,22 @@
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="footer-links">
-            <p>Privacitat | Termes d'us | Preferencia de Cookies</p>
-            <p>Óscar Ródenas Luján | Fernando Viedma Maza | Pau Aranda Minguet</p>
+        <div class="footer-section">
+            <ul>
+                <li>Privacitat</li>
+                <li>Termes d'us</li>
+                <li>Preferencia de Cookies</li>
+            </ul>
         </div>
-        <div class="footer-logo">
-            <img src="../assets/img/logo_deal_cash.png" alt="Logo Footer">
+        <div class="footer-section">
+            <ul>
+                <li>Óscar Ródenas Luján</li>
+                <li>Fernando Viedma Maza</li>
+                <li>Pau Aranda Minguet</li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <img class="footer-logo" src="../../assets/img/logo_deal_cash.png" alt="Footer logo">
         </div>
     </footer>
 

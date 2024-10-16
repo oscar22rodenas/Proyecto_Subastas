@@ -16,9 +16,11 @@ $products = $productController->getProducts();
 <body>
 
     <!-- Navbar -->
-    <nav class="navbar">
+    <header class="header-home">
+
+<nav class="navbar">
         <div class="logo">
-            <img src="../assets/img/logo_deal_cash.png" alt="Logo" >
+            <img src="../assets/img/logo_deal_cash.png" alt="Logo">
         </div>
         <ul class="navbar-menu">
             <li><a href="home.php">Home</a></li>
@@ -27,6 +29,7 @@ $products = $productController->getProducts();
             <li><a href="login.php" class="register-button">Registra't</a></li>
         </ul>
     </nav>
+</header>
 
     <!-- Buscador y Filtro -->
     <section class="filter-section">
@@ -61,12 +64,22 @@ $products = $productController->getProducts();
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="footer-links">
-            <p>Privacitat | Termes d'us | Preferencia de Cookies</p>
-            <p>Óscar Ródenas Luján | Fernando Viedma Maza | Pau Aranda Minguet</p>
+        <div class="footer-section">
+            <ul>
+                <li>Privacitat</li>
+                <li>Termes d'us</li>
+                <li>Preferencia de Cookies</li>
+            </ul>
         </div>
-        <div class="footer-logo">
-            <img src="../assets/img/logo_deal_cash.png" alt="Footer Logo">
+        <div class="footer-section">
+            <ul>
+                <li>Óscar Ródenas Luján</li>
+                <li>Fernando Viedma Maza</li>
+                <li>Pau Aranda Minguet</li>
+            </ul>
+        </div>
+        <div class="footer-section">
+        <img class="footer-logo" src="../../assets/img/logo_deal_cash.png" alt="Footer logo">
         </div>
     </footer>
 
