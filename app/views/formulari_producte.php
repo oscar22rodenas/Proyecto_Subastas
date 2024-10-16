@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <!-- Header -->
     <nav class="navbar">
         <div class="logo">
-            <img src="../assets/img/logo_deal_cash.png" alt="Logo">
+            <img src="../../assets/img/logo_deal_cash.png" alt="Logo">
         </div>
         <ul class="navbar-menu">
             <li><a href="home.php">Home</a></li>
