@@ -16,10 +16,10 @@
             <img class="header-logo" src="../assets/img/logo_deal_cash.png" alt="Logo">
         </div>
         <ul class="navbar-menu">
-            <li><a href="home.php">Home</a></li>
-            <li><a href="productes.php">Productes</a></li>
-            <li><a href="login.php" class="login-button">Inicia Sessió</a></li>
-            <li><a href="login.php" class="register-button">Registra't</a></li>
+            <li><a href="index.php">Home</a></li>
+            <li><a href="../app/views/productes.php">Productes</a></li>
+            <li><a href="../app/views/login.php" class="login-button">Inicia Sessió</a></li>
+            <li><a href="../app/views/login.php" class="register-button">Registra't</a></li>
         </ul>
     </nav>
 

@@ -5,7 +5,7 @@ session_start();
 
 // Verificar si el usuario ha iniciado sesión y es un vendedor
 if (!isset($_SESSION['loggedin']) || $_SESSION['rol'] !== 'venedor') {
-    header('Location: ../public/home.php');
+    header('Location: ../public/index.php');
     exit;
 }
 
@@ -29,9 +29,8 @@ $productos = $venedorController->getProductsByVenedor($venedorId);
             <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
         </div>
         <ul class="navbar-menu">
-            <li><a href="../public/home.php">Home</a></li>
+            <li><a href="../public/index.php">Home</a></li>
             <li><a href="productes.php">Productes</a></li>
-            <li><a href="logout.php" class="logout-button">Cerrar Sesión</a></li>
         </ul>
     </nav>
 </header>
