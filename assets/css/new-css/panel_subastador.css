@@ -89,3 +89,11 @@ h2 {
     align-items: center;
     justify-content: center;
 }
+
+.footer-logo {
+    width: 150px;
+}
+
+.header-logo {
+    width: 150px;
+}

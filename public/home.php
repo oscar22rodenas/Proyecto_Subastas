@@ -1,17 +1,17 @@
-<!DOCTYPE html>
+<!DOCTYPE html> 
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nombre Web</title>
-    <link rel="stylesheet" href="../../assets/css/new-css/home.css">
+    <link rel="stylesheet" href="../assets/css/new-css/home.css">
 </head>
 <body>
 
     <!-- Navbar -->
     <nav class="navbar">
         <div class="logo">
-            <img src="../../assets/img/logo_deal_cash.png" alt="Logo">
+            <img class="header-logo" src="../assets/img/logo_deal_cash.png" alt="Logo">
         </div>
         <ul class="navbar-menu">
             <li><a href="home.php">Home</a></li>
