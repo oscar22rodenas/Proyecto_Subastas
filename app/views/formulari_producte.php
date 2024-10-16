@@ -16,7 +16,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Formulario Producto</title>
+    <link rel="stylesheet" href="../../assets/css/new-css/header.css">
     <link rel="stylesheet" href="../../assets/css/new-css/formulari_producte.css">
+    <link rel="stylesheet" href="../../assets/css/new-css/footer.css">
 </head>
 <body>
 
@@ -26,8 +28,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
         </div>
         <ul class="navbar-menu">
-        <li><a href="../public/home.php">Home</a></li>
-        <li><a href="productes.php">Productes</a></li>
+            <li><a href="../public/home.php">Home</a></li>
+            <li><a href="productes.php">Productes</a></li>
             <li><a href="login.php" class="login-button">Inicia Sessió</a></li>
             <li><a href="login.php" class="register-button">Registra't</a></li>
         </ul>
@@ -80,7 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </ul>
         </div>
         <div class="footer-section">
-        <img class="footer-logo" src="../../assets/img/logo_deal_cash.png" alt="Footer logo">
+            <img class="footer-logo" src="../../assets/img/logo_deal_cash.png" alt="Footer logo">
         </div>
     </footer>
 

@@ -25,12 +25,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
+    <link rel="stylesheet" href="../../assets/css/new-css/header.css">
     <link rel="stylesheet" href="../../assets/css/new-css/login.css">
+    <link rel="stylesheet" href="../../assets/css/new-css/footer.css">
 </head>
 <body>
-<header class="header-home">
-
-<nav class="navbar">
+    <nav class="navbar">
         <div class="logo">
             <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
         </div>
@@ -41,24 +41,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <li><a href="login.php" class="register-button">Registra't</a></li>
         </ul>
     </nav>
-</header>
     <!-- Login Form -->
-    <section class="login-section">
-        <h1>Introdueix el Teu Usuari i Password</h1>
-        <?php if ($message): ?>
-            <p><?= $message; ?></p>
-        <?php endif; ?>
-        <form action="login.php" method="post">
-            <div class="input-container">
-                <input type="text" id="username" name="username" placeholder="Nom" required>
-            </div>
-            <div class="input-container">
-                <input type="password" id="password" name="password" placeholder="Password" required>
-            </div>
-            <button type="submit" class="login-button">Inicia Sessió</button>
-            <button type="button" class="reset-password-button">Restableix Contrasenya</button>
-        </form>
-    </section>
+    <div class="form">
+        <section class="login-section">
+            <h1>Introdueix el Teu Usuari i Password</h1>
+            <?php if ($message): ?>
+                <p><?= $message; ?></p>
+            <?php endif; ?>
+            <form action="login.php" method="post">
+                <div class="input-container">
+                    <input type="text" id="username" name="username" placeholder="Nom" required>
+                </div>
+                <div class="input-container">
+                    <input type="password" id="password" name="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="login-button">Inicia Sessió</button>
+                <button type="button" class="reset-password-button">Restableix Contrasenya</button>
+            </form>
+        </section>
+    </div>
     <footer class="footer">
         <div class="footer-section">
             <ul>
@@ -78,7 +79,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <img class="footer-logo" src="../../assets/img/logo_deal_cash.png" alt="Footer logo">
         </div>
     </footer>
-
-
 </body>
 </html>
