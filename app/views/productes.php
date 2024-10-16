@@ -20,7 +20,7 @@ $products = $productController->getProducts();
 
 <nav class="navbar">
         <div class="logo">
-            <img src="../../assets/img/logo_deal_cash.png" alt="Logo">
+            <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
         </div>
         <ul class="navbar-menu">
         <li><a href="../public/home.php">Home</a></li>

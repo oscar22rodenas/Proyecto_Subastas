@@ -74,3 +74,11 @@ button {
 .reset-password-button:hover {
     background-color: #f0f0f0;
 }
+
+.footer-logo {
+    width: 150px;
+}
+
+.header-logo {
+    width: 150px;
+}
