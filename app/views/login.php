@@ -21,14 +21,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $_SESSION['user_id'] = $user['id_usuari'];
             $_SESSION['rol'] = $user['rol'];
 
-            // Redirigir según el rol del usuario
-            if ($user['rol'] === 'venedor') {
-                header('Location: panel_venedor.php');
-            } elseif ($user['rol'] === 'subhastador') {
-                header('Location: panel_subastador.php');
-            } else {
-                header('Location: ../../public/index.php');
-            }
+            // Redirigir siempre a index.php
+            header('Location: ../../public/index.php');
             exit;
         } else {
             // Credenciales incorrectas
@@ -51,56 +45,56 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <link rel="stylesheet" href="../../assets/css/footer.css">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="logo">
-            <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
-        </div>
-        <ul class="navbar-menu">
+<nav class="navbar">
+    <div class="logo">
+        <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
+    </div>
+    <ul class="navbar-menu">
         <li><a href="../../public/index.php">Home</a></li>
         <li><a href="productes.php">Productes</a></li>
-            <li><a href="login.php" class="login-button">Inicia Sessió</a></li>
-            <li><a href="login.php" class="register-button">Registra't</a></li>
+        <li><a href="login.php" class="login-button">Inicia Sessió</a></li>
+        <li><a href="register.php" class="register-button">Registra't</a></li>
+    </ul>
+</nav>
+<!-- Login Form -->
+<div class="form">
+    <section class="login-section">
+        <h1>Introdueix el Teu Usuari i Password</h1>
+        <form action="login.php" method="post">
+            <?php if (isset($error)): ?>
+                <p class="error"><?= htmlspecialchars($error); ?></p>
+            <?php endif; ?>
+            <div class="input-container">
+                <label for="username">Usuario</label>
+                <input type="text" id="username" name="username" placeholder="Nom" required>
+            </div>
+            <div class="input-container">
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" name="password" placeholder="Password" required>
+            </div>
+            <button type="submit" class="login-button">Inicia Sessió</button>
+            <button type="button" class="reset-password-button">Restableix Contrasenya</button>
+        </form>
+    </section>
+</div>
+<footer class="footer">
+    <div class="footer-section">
+        <ul>
+            <li>Privacitat</li>
+            <li>Termes d'us</li>
+            <li>Preferencia de Cookies</li>
         </ul>
-    </nav>
-    <!-- Login Form -->
-    <div class="form">
-        <section class="login-section">
-            <h1>Introdueix el Teu Usuari i Password</h1>
-            <form action="login.php" method="post">
-                <?php if (isset($error)): ?>
-                    <p class="error"><?= htmlspecialchars($error); ?></p>
-                <?php endif; ?>
-                <div class="input-container">
-                    <label for="username">Usuario</label>
-                    <input type="text" id="username" name="username" placeholder="Nom" required>
-                </div>
-                <div class="input-container">
-                    <label for="password">Contraseña</label>
-                    <input type="password" id="password" name="password" placeholder="Password" required>
-                </div>
-                <button type="submit" class="login-button">Inicia Sessió</button>
-                <button type="button" class="reset-password-button">Restableix Contrasenya</button>
-            </form>
-        </section>
     </div>
-    <footer class="footer">
-        <div class="footer-section">
-            <ul>
-                <li>Privacitat</li>
-                <li>Termes d'us</li>
-                <li>Preferencia de Cookies</li>
-            </ul>
-        </div>
-        <div class="footer-section">
-            <ul>
-                <li>Óscar Ródenas Luján</li>
-                <li>Fernando Viedma Maza</li>
-                <li>Pau Aranda Minguet</li>
-            </ul>
-        </div>
-        <div class="footer-section">
+    <div class="footer-section">
+        <ul>
+            <li>Óscar Ródenas Luján</li>
+            <li>Fernando Viedma Maza</li>
+            <li>Pau Aranda Minguet</li>
+        </ul>
+    </div>
+    <div class="footer-section">
         <img class="footer-logo" src="../../assets/img/logo_deal_cash.png" alt="Footer logo">
-        </div>
-    </footer>
+    </div>
+</footer>
 </body>
 </html>
