@@ -9,9 +9,9 @@ class ProductModel {
         $this->conn = $conn;
     }
 
-    // Obtener todos los productos
+    // Obtener todos los productos validados
     public function getProducts() {
-        $query = "SELECT * FROM producte";
+        $query = "SELECT * FROM producte WHERE estat = 'validat'";
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);

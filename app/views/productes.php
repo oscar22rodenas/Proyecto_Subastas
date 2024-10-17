@@ -16,25 +16,25 @@ $products = $productController->getProducts();
     <link rel="stylesheet" href="../../assets/css/footer.css">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="logo">
-            <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
-        </div>
-        <ul class="navbar-menu">
+<nav class="navbar">
+    <div class="logo">
+        <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
+    </div>
+    <ul class="navbar-menu">
         <li><a href="../../public/index.php">Home</a></li>
         <li><a href="productes.php">Productes</a></li>
-            <li><a href="login.php" class="login-button">Inicia Sessió</a></li>
-            <li><a href="login.php" class="register-button">Registra't</a></li>
-        </ul>
-    </nav>
+        <li><a href="login.php" class="login-button">Inicia Sessió</a></li>
+        <li><a href="login.php" class="register-button">Registra't</a></li>
+    </ul>
+</nav>
 
-    <!-- Main content -->
-    <section class="products-section">
-        <h1>Productes</h1>
-        <!-- Buscador y Filtro -->
-        <section class="filter-section">
+<!-- Main content -->
+<section class="products-section">
+    <h1>Productes</h1>
+    <!-- Buscador y Filtro -->
+    <section class="filter-section">
         <input type="text" id="searchBar" placeholder="Buscar producto...">
-        
+
         <select id="priceFilter">
             <option value="">Filtrar por precio</option>
             <option value="0-49.99">0 - 50 €</option>
@@ -45,43 +45,43 @@ $products = $productController->getProducts();
 
         <button onclick="filterProducts()">Aplicar Filtros</button>
     </section>
-        <div class="product-grid">
-            <?php foreach ($products as $product): ?>
-                <div class="product-card product" data-price="<?= $product['preu']; ?>">
-                    <div class="product-image">
-                        <img src="<?= $product['foto']; ?>" alt="<?= $product['nom']; ?>">
-                    </div>
-                    <h2 class="titol-tercer"><?= $product['nom']; ?></h2>
-                    <p><?= $product['descripcio_curta']; ?></p>
-                    <p><?= $product['preu']; ?> €</p>
+    <div class="product-grid">
+        <?php foreach ($products as $product): ?>
+            <div class="product-card product" data-price="<?= $product['preu']; ?>">
+                <div class="product-image">
+                    <img src="<?= $product['foto']; ?>" alt="<?= $product['nom']; ?>">
                 </div>
-            <?php endforeach; ?>
-        </div>
-    </section>
+                <h2 class="titol-tercer"><?= $product['nom']; ?></h2>
+                <p><?= $product['descripcio_curta']; ?></p>
+                <p><?= $product['preu']; ?> €</p>
+            </div>
+        <?php endforeach; ?>
+    </div>
+</section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-section">
-            <ul>
-                <li>Privacitat</li>
-                <li>Termes d'us</li>
-                <li>Preferencia de Cookies</li>
-            </ul>
-        </div>
-        <div class="footer-section">
-            <ul>
-                <li>Óscar Ródenas Luján</li>
-                <li>Fernando Viedma Maza</li>
-                <li>Pau Aranda Minguet</li>
-            </ul>
-        </div>
-        <div class="footer-section">
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-section">
+        <ul>
+            <li>Privacitat</li>
+            <li>Termes d'us</li>
+            <li>Preferencia de Cookies</li>
+        </ul>
+    </div>
+    <div class="footer-section">
+        <ul>
+            <li>Óscar Ródenas Luján</li>
+            <li>Fernando Viedma Maza</li>
+            <li>Pau Aranda Minguet</li>
+        </ul>
+    </div>
+    <div class="footer-section">
         <img class="footer-logo" src="../../assets/img/logo_deal_cash.png" alt="Footer logo">
-        </div>
-    </footer>
+    </div>
+</footer>
 
-    <!-- Enlace al archivo JavaScript externo -->
-    <script src="../../assets/js/product-filter.js"></script>
+<!-- Enlace al archivo JavaScript externo -->
+<script src="../../assets/js/product-filter.js"></script>
 
 </body>
 </html>
