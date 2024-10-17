@@ -1,11 +1,10 @@
 <?php
 require_once '../controllers/VenedorController.php';
-require_once '../../app/config/db_connection.php';  // Ruta ajustada al archivo de conexión
 session_start();
 
 // Verificar si el usuario ha iniciado sesión y es un vendedor
 if (!isset($_SESSION['loggedin']) || $_SESSION['rol'] !== 'venedor') {
-    header('Location: ../public/index.php');
+    header('Location: ../../public/index.php');
     exit;
 }
 
@@ -19,7 +18,7 @@ $productos = $venedorController->getProductsByVenedor($venedorId);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tots els Productes</title>
+    <title>Panell del Venedor</title>
     <link rel="stylesheet" href="../../assets/css/panel_venedor.css">
 </head>
 <body>
@@ -35,22 +34,19 @@ $productos = $venedorController->getProductsByVenedor($venedorId);
     </nav>
 </header>
 
-<!-- Header -->
 <div class="header">
     <h1>Tots els Productes</h1>
     <button class="filter-button">FILTRAR ▼</button>
 </div>
 
-<!-- Main content -->
 <section class="product-section">
     <?php if (count($productos) > 0): ?>
         <?php foreach ($productos as $producto): ?>
             <div class="product-card">
                 <h2><?= htmlspecialchars($producto['nom']); ?></h2>
-                <p><?= htmlspecialchars($producto['estat']); ?>*</p>
+                <p>Estat: <?= htmlspecialchars($producto['estat']); ?></p>
                 <p>Preu: €<?= htmlspecialchars($producto['preu']); ?></p>
                 <p><?= htmlspecialchars($producto['descripcio_curta']); ?></p>
-                <div class="dots">● ● ●</div>
             </div>
         <?php endforeach; ?>
     <?php else: ?>
@@ -61,7 +57,6 @@ $productos = $venedorController->getProductsByVenedor($venedorId);
     <?php endif; ?>
 </section>
 
-<!-- Footer -->
 <footer class="footer">
     <div class="footer-section">
         <ul>
