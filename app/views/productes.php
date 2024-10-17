@@ -37,9 +37,10 @@ $products = $productController->getProducts();
         
         <select id="priceFilter">
             <option value="">Filtrar por precio</option>
-            <option value="0-50">0 - 50 €</option>
-            <option value="50-100">50 - 100 €</option>
-            <option value="100-200">100 - 200 €</option>
+            <option value="0-49.99">0 - 50 €</option>
+            <option value="50-99.99">50 - 100 €</option>
+            <option value="100-199.99">100 - 200 €</option>
+            <option value="+200">Més 200 €</option>
         </select>
 
         <button onclick="filterProducts()">Aplicar Filtros</button>
