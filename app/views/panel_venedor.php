@@ -22,58 +22,62 @@ $productos = $venedorController->getProductsByVenedor($venedorId);
     <link rel="stylesheet" href="../../assets/css/header.css">
     <link rel="stylesheet" href="../../assets/css/panel_venedor.css">
     <link rel="stylesheet" href="../../assets/css/footer.css">
-
 </head>
 <body>
-    <nav class="navbar">
-        <div class="logo">
-            <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
-        </div>
-        <ul class="navbar-menu">
-            <li><a href="../../public/index.php">Home</a></li>
-            <li><a href="productes.php">Productes</a></li>
-        </ul>
-    </nav>
-
-    <main class="product-section">
-        <h1>Tots els Productes</h1>
-        <?php if (count($productos) > 0): ?>
-            <section class="product-flex">
-                <?php foreach ($productos as $producto): ?>
-                    <div class="product-card">
-                        <h2><?= htmlspecialchars($producto['nom']); ?></h2>
-                        <p>Estat: <?= htmlspecialchars($producto['estat']); ?></p>
-                        <p>Preu: €<?= htmlspecialchars($producto['preu']); ?></p>
-                        <p><?= htmlspecialchars($producto['descripcio_curta']); ?></p>
-                    </div>
-                <?php endforeach; ?>
-            </section>
-        <?php else: ?>
-            <div class="product-card">
-                <h2>Ningun Producte</h2>
-                <p>Sense productes disponibles.</p>
-            </div>
+<nav class="navbar">
+    <div class="logo">
+        <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
+    </div>
+    <ul class="navbar-menu">
+        <li><a href="../../public/index.php">Home</a></li>
+        <li><a href="productes.php">Productes</a></li>
+        <?php if (isset($_SESSION['loggedin']) && $_SESSION['rol'] == 'venedor'): ?>
+            <li><a href="formulari_producte.php">Subir Producto</a></li>
+            <li><a href="panel_venedor.php">Panel del Vendedor</a></li>
+            <li><a href="logout.php">Cerrar Sesión</a></li>
         <?php endif; ?>
-    </main>
+    </ul>
+</nav>
 
-    <footer class="footer">
-        <div class="footer-section">
-            <ul>
-                <li>Privacitat</li>
-                <li>Termes d'us</li>
-                <li>Preferencia de Cookies</li>
-            </ul>
+<main class="product-section">
+    <h1>Tots els Productes</h1>
+    <?php if (count($productos) > 0): ?>
+        <section class="product-flex">
+            <?php foreach ($productos as $producto): ?>
+                <div class="product-card">
+                    <h2><?= htmlspecialchars($producto['nom']); ?></h2>
+                    <p>Estat: <?= htmlspecialchars($producto['estat']); ?></p>
+                    <p>Preu: €<?= htmlspecialchars($producto['preu']); ?></p>
+                    <p><?= htmlspecialchars($producto['descripcio_curta']); ?></p>
+                </div>
+            <?php endforeach; ?>
+        </section>
+    <?php else: ?>
+        <div class="product-card">
+            <h2>Ningun Producte</h2>
+            <p>Sense productes disponibles.</p>
         </div>
-        <div class="footer-section">
-            <ul>
-                <li>Óscar Ródenas Luján</li>
-                <li>Fernando Viedma Maza</li>
-                <li>Pau Aranda Minguet</li>
-            </ul>
-        </div>
-        <div class="footer-section">
-            <img class="footer-logo" src="../../assets/img/logo_deal_cash.png" alt="Footer logo">
-        </div>
-    </footer>
+    <?php endif; ?>
+</main>
+
+<footer class="footer">
+    <div class="footer-section">
+        <ul>
+            <li>Privacitat</li>
+            <li>Termes d'us</li>
+            <li>Preferencia de Cookies</li>
+        </ul>
+    </div>
+    <div class="footer-section">
+        <ul>
+            <li>Óscar Ródenas Luján</li>
+            <li>Fernando Viedma Maza</li>
+            <li>Pau Aranda Minguet</li>
+        </ul>
+    </div>
+    <div class="footer-section">
+        <img class="footer-logo" src="../../assets/img/logo_deal_cash.png" alt="Footer logo">
+    </div>
+</footer>
 </body>
 </html>

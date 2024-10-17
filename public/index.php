@@ -1,4 +1,8 @@
-<!DOCTYPE html> 
+<?php
+session_start();
+?>
+
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -10,58 +14,68 @@
 </head>
 <body>
 
-    <!-- Navbar -->
-    <nav class="navbar">
-        <div class="logo">
-            <img class="header-logo" src="../assets/img/logo_deal_cash.png" alt="Logo">
-        </div>
-        <ul class="navbar-menu">
-            <li><a href="index.php">Home</a></li>
-            <li><a href="../app/views/productes.php">Productes</a></li>
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">
+        <img class="header-logo" src="../assets/img/logo_deal_cash.png" alt="Logo">
+    </div>
+    <ul class="navbar-menu">
+        <li><a href="index.php">Home</a></li>
+        <li><a href="../app/views/productes.php">Productes</a></li>
+        <?php if (isset($_SESSION['loggedin']) && $_SESSION['loggedin']): ?>
+            <?php if ($_SESSION['rol'] == 'subhastador'): ?>
+                <li><a href="../app/views/panel_subhastador.php">Panel del Subhastador</a></li>
+            <?php elseif ($_SESSION['rol'] == 'venedor'): ?>
+                <li><a href="../app/views/formulari_producte.php">Subir Producto</a></li>
+                <li><a href="../app/views/panel_venedor.php">Panel del Vendedor</a></li>
+            <?php endif; ?>
+            <li><a href="../app/views/logout.php">Cerrar Sesión</a></li>
+        <?php else: ?>
             <li><a href="../app/views/login.php" class="login-button">Inicia Sessió</a></li>
-            <li><a href="../app/views/login.php" class="register-button">Registra't</a></li>
-        </ul>
-    </nav>
+            <li><a href="../app/views/register.php" class="register-button">Registra't</a></li>
+        <?php endif; ?>
+    </ul>
+</nav>
 
-    <!-- Main content -->
-    <section class="main-section">
-        <div class="main-image">
-            <img src="image-placeholder.png" alt="Imagen principal">
-        </div>
-        <h1>Deal_Cash</h1>
-        <p>Nos complace presentarte DealCash, una plataforma en línea dedicada a la compra y venta de artículos a través de subastas físicas de pequeño formato. Aquí, tanto subastadores como compradores encontrarán un espacio dinámico y accesible para gestionar sus productos y participar activamente en emocionantes subastas.</p>
-    </section>
+<!-- Main content -->
+<section class="main-section">
+    <div class="main-image">
+        <img src="image-placeholder.png" alt="Imagen principal">
+    </div>
+    <h1>Deal_Cash</h1>
+    <p>Nos complace presentarte DealCash, una plataforma en línea dedicada a la compra y venta de artículos a través de subastas físicas de pequeño formato. Aquí, tanto subastadores como compradores encontrarán un espacio dinámico y accesible para gestionar sus productos y participar activamente en emocionantes subastas.</p>
+</section>
 
-    <section class="secondary-section">
-        <h2>H2</h2>
-        <div class="secondary-content">
+<section class="secondary-section">
+    <h2>H2</h2>
+    <div class="secondary-content">
         <p>Nuestro objetivo es <b>facilitar el acceso a las subastas</b> a todos, independientemente de si eres un vendedor experimentado o un entusiasta que busca su próxima oportunidad de compra. Nuestra plataforma ha sido diseñada para que cualquier usuario, tanto <b>registrado</b> como <b>no registrado</b>, pueda explorar y participar en las subastas de manera segura y sencilla.
-            <div class="secondary-image">
-                <img src="#" alt="Imagen secundaria">
-            </div>
+        <div class="secondary-image">
+            <img src="#" alt="Imagen secundaria">
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-section">
-            <ul>
-                <li>Privacitat</li>
-                <li>Termes d'us</li>
-                <li>Preferencia de Cookies</li>
-            </ul>
-        </div>
-        <div class="footer-section">
-            <ul>
-                <li>Óscar Ródenas Luján</li>
-                <li>Fernando Viedma Maza</li>
-                <li>Pau Aranda Minguet</li>
-            </ul>
-        </div>
-        <div class="footer-section">
-            <img class="footer-logo" src="../../assets/img/logo_deal_cash.png" alt="Footer logo">
-        </div>
-    </footer>
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-section">
+        <ul>
+            <li>Privacitat</li>
+            <li>Termes d'us</li>
+            <li>Preferencia de Cookies</li>
+        </ul>
+    </div>
+    <div class="footer-section">
+        <ul>
+            <li>Óscar Ródenas Luján</li>
+            <li>Fernando Viedma Maza</li>
+            <li>Pau Aranda Minguet</li>
+        </ul>
+    </div>
+    <div class="footer-section">
+        <img class="footer-logo" src="../../assets/img/logo_deal_cash.png" alt="Footer logo">
+    </div>
+</footer>
 
 </body>
 </html>
