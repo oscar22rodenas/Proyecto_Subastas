@@ -1,69 +1,71 @@
-.super-div {
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    background-color: #f5f5f5;
+}
+
+/* Login Section */
+.form {
     display: flex;
-    align-items: center;
     justify-content: center;
-    flex-direction: column;
-    height: 100vh;
 }
-
-.formulari {
+.login-section {
+    background-color: #f5f5f5;
     text-align: center;
-    box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.1);
-    border-radius: 10px;
-    padding: 20px 40px;
-    max-width: 400px;
-    width: 100%;
+    width: 300px;
+    margin: 30px 0;
 }
 
-input[type="text"],
+.login-section h1 {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.input-container {
+    margin-bottom: 25px;
+}
+
+input[type="text"], 
 input[type="password"] {
     width: 100%;
     padding: 10px;
-    margin-bottom: 15px;
-    border: 1px solid rgba(0, 0, 0, 0.2);
-    border-radius: 5px;
-    box-sizing: border-box;
-    font-size: 1rem;
+    border: 2px solid #2c3e50;
+    font-size: 16px;
+    box-sizing  : border-box;
 }
 
-input[type="submit"] {
-    display: inline-block;
-    padding: 10px 20px;
-    border-radius: 5px;
+button {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    font-weight: bold;
     border: none;
+    border-radius: 5px;
     cursor: pointer;
-    font-size: 1rem;
-    font-weight: 600;
-    transition: transform 0.2s ease-in-out;
+    margin-top: 10px;
 }
 
-input[type="submit"]:hover {
-    transform: scale(1.05);
+/* Login Button */
+.login-section .login-button {
+    background-color: #0c9e3d; /* Verde */
+    color: white;
 }
 
-.table-row {
-    padding: 7.5px;
+.login-section .login-button:hover {
+    background-color: #097b2f;
 }
 
-.title-camp-formulari {
-    font-weight: 700;
-    margin-bottom: 10px;
+/* Reset Password Button */
+.login-section .reset-password-button {
+    background-color: white;
+    color: black;
+    border: 2px solid black;
 }
 
-body {
-    font-family: sans-serif;
-    margin: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    box-sizing: border-box;
-}
-
-.comentaris {
-    width: fit-content;
-}
-
-.background_of_my_body {
-    background: linear-gradient(45deg, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.1));
+.login-section .reset-password-button:hover {
+    background-color: #f0f0f0;
 }
