@@ -11,11 +11,15 @@ function filterProducts() {
         
         // Filtrar por precio
         const price = parseInt(product.getAttribute('data-price'));
-        
+        const mes200 = 200;
         let priceMatch = true;
         if (priceFilterValue) {
             const [minPrice, maxPrice] = priceFilterValue.split('-').map(Number);
             priceMatch = price >= minPrice && price <= maxPrice;
+        }
+        
+        if (priceFilterValue === '+200') {
+            priceMatch =  price > 200; 
         }
 
         // Mostrar/ocultar producto basado en la búsqueda y el filtro de precio
