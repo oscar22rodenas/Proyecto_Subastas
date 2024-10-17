@@ -1,6 +1,5 @@
 <?php
 require_once '../controllers/SubastaController.php';
-require_once '../../app/config/db_connection.php';  // Ruta ajustada al archivo de conexión
 session_start();
 
 // Verificar si el usuario ha iniciado sesión y es un subastador
@@ -27,11 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'], $_POST[
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Subastas</title>
     <link rel="stylesheet" href="../../assets/css/panel_subastador.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/x-icon" href="../imgs/favicon.ico">
+    <!-- Enlaces a Google Fonts -->
 </head>
 <body>
 <header class="header-home">
@@ -55,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'], $_POST[
 
     <section class="product-grid">
         <?php foreach ($productos as $producto): ?>
-            <div class="product-card <?= htmlspecialchars($producto['estat']) ?>">
+            <div class="product-card <?= htmlspecialchars($producto['estat']); ?>">
                 <h2><?= htmlspecialchars($producto['estat']); ?></h2>
                 <p><?= htmlspecialchars($producto['descripcio_llarga']); ?></p>
                 <p>Nom: <?= htmlspecialchars($producto['nom']); ?></p>
