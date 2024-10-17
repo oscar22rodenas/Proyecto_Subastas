@@ -29,13 +29,13 @@
             <img src="image-placeholder.png" alt="Imagen principal">
         </div>
         <h1>Nombre Web</h1>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ut eos fugit perferendis atque qui debitis obcaecati distinctio, officiis ratione consequatur!</p>
+        <p>Nos complace presentarte DealCash, una plataforma en línea dedicada a la compra y venta de artículos a través de subastas físicas de pequeño formato. Aquí, tanto subastadores como compradores encontrarán un espacio dinámico y accesible para gestionar sus productos y participar activamente en emocionantes subastas.</p>
     </section>
 
     <section class="secondary-section">
         <h2>H2</h2>
         <div class="secondary-content">
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ut eos fugit perferendis atque qui debitis obcaecati distinctio, officiis ratione consequatur!</p>
+        <p>Nuestro objetivo es <b>facilitar el acceso a las subastas</b> a todos, independientemente de si eres un vendedor experimentado o un entusiasta que busca su próxima oportunidad de compra. Nuestra plataforma ha sido diseñada para que cualquier usuario, tanto <b>registrado</b> como <b>no registrado</b>, pueda explorar y participar en las subastas de manera segura y sencilla.
             <div class="secondary-image">
                 <img src="#" alt="Imagen secundaria">
             </div>
