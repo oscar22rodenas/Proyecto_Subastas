@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nombre Web</title>
+    <title>Deal_Cash</title>
     <link rel="stylesheet" href="../assets/css/header.css">
     <link rel="stylesheet" href="../assets/css/home.css">
     <link rel="stylesheet" href="../assets/css/footer.css">
@@ -28,7 +28,7 @@
         <div class="main-image">
             <img src="image-placeholder.png" alt="Imagen principal">
         </div>
-        <h1>Nombre Web</h1>
+        <h1>Deal_Cash</h1>
         <p>Nos complace presentarte DealCash, una plataforma en línea dedicada a la compra y venta de artículos a través de subastas físicas de pequeño formato. Aquí, tanto subastadores como compradores encontrarán un espacio dinámico y accesible para gestionar sus productos y participar activamente en emocionantes subastas.</p>
     </section>
 

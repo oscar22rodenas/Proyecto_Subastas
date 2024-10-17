@@ -47,14 +47,10 @@ body {
 }
     
 .secondary-content {
-    display: flex;
-    justify-content: space-around;
+    justify-content: center;
     align-items: center;
 }
 .secondary-content p{
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
     font-size: 16px;
     line-height: 1.5;
     color: #2C3E50;
