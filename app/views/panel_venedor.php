@@ -20,7 +20,7 @@ $productos = $venedorController->getProductsByVenedor($venedorId);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tots els Productes</title>
-    <link rel="stylesheet" href="../../assets/css/new-css/panel_venedor.css">
+    <link rel="stylesheet" href="../../assets/css/panel_venedor.css">
 </head>
 <body>
 <header class="header-home">
