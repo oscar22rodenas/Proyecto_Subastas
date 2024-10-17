@@ -19,10 +19,12 @@ $productos = $venedorController->getProductsByVenedor($venedorId);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panell del Venedor</title>
+    <link rel="stylesheet" href="../../assets/css/header.css">
     <link rel="stylesheet" href="../../assets/css/panel_venedor.css">
+    <link rel="stylesheet" href="../../assets/css/footer.css">
+
 </head>
 <body>
-<header class="header-home">
     <nav class="navbar">
         <div class="logo">
             <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
@@ -32,49 +34,46 @@ $productos = $venedorController->getProductsByVenedor($venedorId);
             <li><a href="productes.php">Productes</a></li>
         </ul>
     </nav>
-</header>
 
-<div class="header">
-    <h1>Tots els Productes</h1>
-    <button class="filter-button">FILTRAR ▼</button>
-</div>
-
-<section class="product-section">
-    <?php if (count($productos) > 0): ?>
-        <?php foreach ($productos as $producto): ?>
+    <main class="product-section">
+        <h1>Tots els Productes</h1>
+        <?php if (count($productos) > 0): ?>
+            <section class="product-flex">
+                <?php foreach ($productos as $producto): ?>
+                    <div class="product-card">
+                        <h2><?= htmlspecialchars($producto['nom']); ?></h2>
+                        <p>Estat: <?= htmlspecialchars($producto['estat']); ?></p>
+                        <p>Preu: €<?= htmlspecialchars($producto['preu']); ?></p>
+                        <p><?= htmlspecialchars($producto['descripcio_curta']); ?></p>
+                    </div>
+                <?php endforeach; ?>
+            </section>
+        <?php else: ?>
             <div class="product-card">
-                <h2><?= htmlspecialchars($producto['nom']); ?></h2>
-                <p>Estat: <?= htmlspecialchars($producto['estat']); ?></p>
-                <p>Preu: €<?= htmlspecialchars($producto['preu']); ?></p>
-                <p><?= htmlspecialchars($producto['descripcio_curta']); ?></p>
+                <h2>Ningun Producte</h2>
+                <p>Sense productes disponibles.</p>
             </div>
-        <?php endforeach; ?>
-    <?php else: ?>
-        <div class="product-card">
-            <h2>Ningun Producte</h2>
-            <p>Sense productes disponibles.</p>
-        </div>
-    <?php endif; ?>
-</section>
+        <?php endif; ?>
+    </main>
 
-<footer class="footer">
-    <div class="footer-section">
-        <ul>
-            <li>Privacitat</li>
-            <li>Termes d'us</li>
-            <li>Preferencia de Cookies</li>
-        </ul>
-    </div>
-    <div class="footer-section">
-        <ul>
-            <li>Óscar Ródenas Luján</li>
-            <li>Fernando Viedma Maza</li>
-            <li>Pau Aranda Minguet</li>
-        </ul>
-    </div>
-    <div class="footer-section">
-        <img class="footer-logo" src="../../assets/img/logo_deal_cash.png" alt="Footer logo">
-    </div>
-</footer>
+    <footer class="footer">
+        <div class="footer-section">
+            <ul>
+                <li>Privacitat</li>
+                <li>Termes d'us</li>
+                <li>Preferencia de Cookies</li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <ul>
+                <li>Óscar Ródenas Luján</li>
+                <li>Fernando Viedma Maza</li>
+                <li>Pau Aranda Minguet</li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <img class="footer-logo" src="../../assets/img/logo_deal_cash.png" alt="Footer logo">
+        </div>
+    </footer>
 </body>
 </html>

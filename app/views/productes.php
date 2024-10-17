@@ -16,11 +16,7 @@ $products = $productController->getProducts();
     <link rel="stylesheet" href="../../assets/css/footer.css">
 </head>
 <body>
-
-    <!-- Navbar -->
-    <header class="header-home">
-
-<nav class="navbar">
+    <nav class="navbar">
         <div class="logo">
             <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
         </div>
@@ -31,7 +27,6 @@ $products = $productController->getProducts();
             <li><a href="login.php" class="register-button">Registra't</a></li>
         </ul>
     </nav>
-</header>
 
     <!-- Main content -->
     <section class="products-section">
@@ -85,7 +80,7 @@ $products = $productController->getProducts();
     </footer>
 
     <!-- Enlace al archivo JavaScript externo -->
-    <script src="../assets/js/product-filter.js"></script>
+    <script src="../../assets/js/product-filter.js"></script>
 
 </body>
 </html>
