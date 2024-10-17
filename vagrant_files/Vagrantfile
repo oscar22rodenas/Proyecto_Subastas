@@ -1,45 +1,12 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
 Vagrant.configure("2") do |config|
-    # Usamos Debian como base
-    config.vm.box = "debian/bullseye64"
-  
-    # Configuramos el hostname de la máquina
-    config.vm.hostname = "debian-db-server"
-  
-    # Redirigir el puerto 3306 del guest al puerto 3307 del host
-    config.vm.network "forwarded_port", guest: 3306, host: 3307
-  
-    # Configuración básica de la VM
-    config.vm.provider "virtualbox" do |vb|
-      vb.memory = "1024" # Ajustar según tus necesidades
-      vb.cpus = 2
-    end
-  
-    # Instalación de MySQL/MariaDB y PHP
-    config.vm.provision "shell", inline: <<-SHELL
-      # Actualizamos la lista de paquetes
-      sudo apt-get update
-  
-      # Instalamos MariaDB y PHP con PDO
-      sudo apt-get install -y mariadb-server php php-mysql
-  
-      # Iniciar el servicio de MariaDB
-      sudo systemctl start mariadb
-  
-      # Esperar un momento para asegurarse de que MariaDB esté disponible
-      sleep 5
-  
-      # Configurar la base de datos usando el archivo SQL
-      sudo mysql < /vagrant/sql/init_db.sql
-  
-      # Mensaje de cómo conectarse
-      echo "MariaDB se ha instalado y configurado."
-      echo "Puedes conectarte a la base de datos desde tu máquina host usando el siguiente comando:"
-      echo "mysql -u vagrant -p -h 127.0.0.1 -P 3307"
-      echo "Contraseña: abc.123"
-    SHELL
-  
-    # Configuramos la carpeta compartida (opcional, si necesitas compartir tu código)
-    config.vm.synced_folder "../src", "/vagrant/src"
-    config.vm.synced_folder "../sql", "/vagrant/sql"
-  end
-  
+  config.vm.box = "debian/bookworm64"
+  config.vm.hostname = "mariadbserver"
+  config.vm.define "mariadbserver"
+  config.vm.network "private_network", ip: "192.168.56.100", netmask: "255.255.248.0"
+  config.vm.network "forwarded_port", guest: 3306, host: 33061
+  config.vm.provision "shell", path: "bootstrap.sh"
+  config.vm.synced_folder "./mariadb/", "/db"
+end
