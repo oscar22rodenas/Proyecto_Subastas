@@ -29,12 +29,12 @@ $products = $venedorController->getProductsByVenedor($venedorId);
             <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
         </div>
         <ul class="navbar-menu">
-            <li><a href="../../public/index.php">Home</a></li>
+            <li><a href="../../public/index.php">Inici</a></li>
             <li><a href="productes.php">Productes</a></li>
             <?php if (isset($_SESSION['loggedin']) && $_SESSION['rol'] == 'venedor'): ?>
-                <li><a href="formulari_producte.php">Subir Producto</a></li>
-                <li><a href="panel_venedor.php">Panel del Vendedor</a></li>
-                <li><a href="logout.php">Cerrar Sesión</a></li>
+                <li><a href="formulari_producte.php">Pujar Producte</a></li>
+                <li><a href="panel_venedor.php">Panell del Vendedor</a></li>
+                <li><a href="logout.php">Tancar Sessió</a></li>
             <?php endif; ?>
         </ul>
     </nav>
