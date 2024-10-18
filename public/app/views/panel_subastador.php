@@ -4,7 +4,7 @@ session_start();
 
 // Verificar si el usuario ha iniciado sesión y es un subastador
 if (!isset($_SESSION['loggedin']) || $_SESSION['rol'] !== 'subhastador') {
-    header('Location: ../../public/index.php');
+    header('Location: ../../index.php');
     exit;
 }
 
@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'], $_POST[
             <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
         </div>
         <ul class="navbar-menu">
-            <li><a href="../../public/index.php">Home</a></li>
+            <li><a href="../../public/index.php">Inici</a></li>
             <li><a href="productes.php">Productes</a></li>
         </ul>
     </nav>
