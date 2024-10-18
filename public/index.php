@@ -8,31 +8,31 @@ session_start();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Deal_Cash</title>
-    <link rel="stylesheet" href="../assets/css/header.css">
-    <link rel="stylesheet" href="../assets/css/home.css">
-    <link rel="stylesheet" href="../assets/css/footer.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/home.css">
+    <link rel="stylesheet" href="assets/css/footer.css">
 </head>
 <body>
 
 <!-- Navbar -->
 <nav class="navbar">
     <div class="logo">
-        <img class="header-logo" src="../assets/img/logo_deal_cash.png" alt="Logo">
+        <img class="header-logo" src="assets/img/logo_deal_cash.png" alt="Logo">
     </div>
     <ul class="navbar-menu">
         <li><a href="index.php">Home</a></li>
-        <li><a href="../app/views/productes.php">Productes</a></li>
+        <li><a href="app/views/productes.php">Productes</a></li>
         <?php if (isset($_SESSION['loggedin']) && $_SESSION['loggedin']): ?>
             <?php if ($_SESSION['rol'] == 'subhastador'): ?>
-                <li><a href="../app/views/panel_subhastador.php">Panel del Subhastador</a></li>
+                <li><a href="app/views/panel_subhastador.php">Panel del Subhastador</a></li>
             <?php elseif ($_SESSION['rol'] == 'venedor'): ?>
-                <li><a href="../app/views/formulari_producte.php">Subir Producto</a></li>
-                <li><a href="../app/views/panel_venedor.php">Panel del Vendedor</a></li>
+                <li><a href="app/views/formulari_producte.php">Subir Producto</a></li>
+                <li><a href="app/views/panel_venedor.php">Panel del Vendedor</a></li>
             <?php endif; ?>
-            <li><a href="../app/views/logout.php">Cerrar Sesión</a></li>
+            <li><a href="app/views/logout.php">Cerrar Sesión</a></li>
         <?php else: ?>
-            <li><a href="../app/views/login.php" class="login-button">Inicia Sessió</a></li>
-            <li><a href="../app/views/register.php" class="register-button">Registra't</a></li>
+            <li><a href="app/views/login.php" class="login-button">Inicia Sessió</a></li>
+            <li><a href="app/views/register.php" class="register-button">Registra't</a></li>
         <?php endif; ?>
     </ul>
 </nav>
@@ -73,7 +73,7 @@ session_start();
         </ul>
     </div>
     <div class="footer-section">
-        <img class="footer-logo" src="../../assets/img/logo_deal_cash.png" alt="Footer logo">
+        <img class="footer-logo" src="assets/img/logo_deal_cash.png" alt="Footer logo">
     </div>
 </footer>
 
