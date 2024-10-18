@@ -1,7 +1,7 @@
 <?php
 require_once '../config/db_connection.php';
 
-class SubastaModel {
+class SubhastadorModel {
     private $conn;
 
     public function __construct() {

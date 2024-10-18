@@ -33,7 +33,7 @@ $messages = $venedorController->getMessagesByVenedor($venedorId);
         <li><a href="productes.php">Productes</a></li>
         <?php if (isset($_SESSION['loggedin']) && $_SESSION['rol'] == 'venedor'): ?>
             <li><a href="formulari_producte.php">Pujar Producte</a></li>
-            <li><a href="panel_venedor.php">Panell del Venedor</a></li>
+            <li><a href="panell_venedor.php">Panell del Venedor</a></li>
             <li><a href="messages.php">Missatges (<?= count($messages) ?>)</a></li>
             <li><a href="logout.php">Tancar Sessió</a></li>
         <?php endif; ?>

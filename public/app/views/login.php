@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 ?>
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ca">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -45,18 +45,20 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <link rel="stylesheet" href="../../assets/css/footer.css">
 </head>
 <body>
-<nav class="navbar">
-    <div class="logo">
-        <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
-    </div>
-    <ul class="navbar-menu">
-        <li><a href="../index.php">Inici</a></li>
-        <li><a href="productes.php">Productes</a></li>
-        <li><a href="login.php" class="login-button">Inicia Sessió</a></li>
-    </ul>
-</nav>
+<header class="header">
+    <nav class="navbar">
+        <div class="logo">
+            <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
+        </div>
+        <ul class="navbar-menu">
+            <li><a href="../index.php">Inici</a></li>
+            <li><a href="productes.php">Productes</a></li>
+            <li><a href="login.php" class="login-button">Inicia Sessió</a></li>
+        </ul>
+    </nav>
+</header>
 <!-- Login Form -->
-<div class="form">
+<main class="form">
     <section class="login-section">
         <h1>Introdueix el Teu Usuari i Password</h1>
         <form action="login.php" method="post">
@@ -68,14 +70,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <input type="text" id="username" name="username" placeholder="Nom" required>
             </div>
             <div class="input-container">
-                <label for="password">Contraseña</label>
+                <label for="password">Contrasenya</label>
                 <input type="password" id="password" name="password" placeholder="Password" required>
             </div>
             <button type="submit" class="login-button">Inicia Sessió</button>
-            <button type="button" class="reset-password-button">Restableix Contrasenya</button>
         </form>
     </section>
-</div>
+</main>
 <footer class="footer">
     <div class="footer-section">
         <ul>

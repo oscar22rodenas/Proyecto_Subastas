@@ -1,6 +1,6 @@
 <?php
-require_once '../models/SubastaModel.php';
-class SubastaController {
+require_once '../models/SubhastadorModel.php';
+class SubhastadorController {
     private $conn;
 
     public function __construct($conn) {
