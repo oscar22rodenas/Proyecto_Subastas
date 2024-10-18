@@ -33,20 +33,21 @@ $products = $productController->getProducts();
         <h1>Productes</h1>
         <!-- Buscador y Filtro -->
         <section class="filter-section">
-        <input type="text" id="searchBar" placeholder="Buscar producto...">
+            <input type="text" id="searchBar" placeholder="Buscar producto...">
+            
+            <select id="priceFilter">
+                <option value="">Filtrar por precio</option>
+                <option value="0-50">0 - 50 €</option>
+                <option value="50-100">50 - 100 €</option>
+                <option value="100-200">100 - 200 €</option>
+            </select>
         
-        <select id="priceFilter">
-            <option value="">Filtrar por precio</option>
-            <option value="0-50">0 - 50 €</option>
-            <option value="50-100">50 - 100 €</option>
-            <option value="100-200">100 - 200 €</option>
-        </select>
+            <button onclick="filterProducts()">Aplicar Filtros</button>
+        </section>
 
-        <button onclick="filterProducts()">Aplicar Filtros</button>
-    </section>
-        <div class="product-grid">
+        <div class="product-flex">
             <?php foreach ($products as $product): ?>
-                <div class="product-card product" data-price="<?= $product['preu']; ?>">
+                <div class="product-card">
                     <div class="product-image">
                         <img src="<?= $product['foto']; ?>" alt="<?= $product['nom']; ?>">
                     </div>

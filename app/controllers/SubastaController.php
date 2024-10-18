@@ -7,8 +7,8 @@ class SubastaController {
         $this->conn = $conn;
     }
 
-    public function getProducts() {
-        $stmt = $this->conn->prepare("SELECT * FROM producte");
+    public function getProductsUserName() {
+        $stmt = $this->conn->prepare("SELECT p.*, u.nom_usuari FROM producte p INNER JOIN usuari u ON p.usuari_id = id_usuari");
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
