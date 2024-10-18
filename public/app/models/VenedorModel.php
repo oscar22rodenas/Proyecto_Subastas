@@ -17,4 +17,19 @@ class VenedorModel {
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    // Método para obtener los mensajes de los productos del vendedor
+    public function getMessagesByVenedor($vendedorId) {
+        $query = "
+            SELECT m.mensaje, p.nom AS product_name
+            FROM mensajes m
+            JOIN producte p ON m.producto_id = p.id_producte
+            WHERE m.vendedor_id = :vendedorId
+        ";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(':vendedorId', $vendedorId);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 }
+?>
