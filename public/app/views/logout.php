@@ -17,7 +17,7 @@ if (ini_get("session.use_cookies")) {
 session_destroy();
 
 // Redirigir al usuario de vuelta al índice.
-header("Location: ../../public/index.php");
+header("Location: ../../index.php");
 exit;
 ?>
 

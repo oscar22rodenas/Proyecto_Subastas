@@ -6,7 +6,7 @@ session_start();
 
 // Verificar si el usuario ha iniciado sesión y es un subhastador
 if (!isset($_SESSION['loggedin']) || $_SESSION['rol'] !== 'subhastador') {
-    header('Location: ../../public/index.php');
+    header('Location: ../../index.php');
     exit;
 }
 
@@ -32,6 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'], $_POST[
     <link rel="stylesheet" href="../../assets/css/footer.css">
 </head>
 <body>
+<<<<<<< HEAD
 <nav class="navbar">
     <div class="logo">
         <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
@@ -41,6 +42,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'], $_POST[
         <li><a href="productes.php">Productes</a></li>
     </ul>
 </nav>
+=======
+    <nav class="navbar">
+        <div class="logo">
+            <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
+        </div>
+        <ul class="navbar-menu">
+            <li><a href="../../public/index.php">Inici</a></li>
+            <li><a href="productes.php">Productes</a></li>
+        </ul>
+    </nav>
+>>>>>>> bb66bc73a670b64d60e9cd2c1707d025a925190f
 
 <main class="product-section">
     <h1>Tots els productes</h1>
