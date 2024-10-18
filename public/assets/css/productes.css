@@ -19,25 +19,24 @@ body {
     margin-bottom: 40px;
 }
 
-.product-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-top: 30px;
+.product-flex {
+    display: flex;
+    flex-wrap: wrap;
 }
 
 .product-card {
+    flex: 0 0 calc(33.333% - 30px);
+    box-sizing: border-box;
     background-color: white;
     border: 2px solid black;
     padding: 20px;
-    text-align: center;
     border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    margin: 20px 15px;
 }
 
 .product-image img {
-    width: 100px;
-    height: 100px;
+    width: 250px;
+    height: 200px;
 }
 
 .product-card h2 {

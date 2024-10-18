@@ -10,7 +10,7 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['rol'] !== 'venedor') {
 
 $venedorId = $_SESSION['user_id']; // Obtener el ID del vendedor actual desde la sesión
 $venedorController = new VenedorController($conn);
-$productos = $venedorController->getProductsByVenedor($venedorId);
+$products = $venedorController->getProductsByVenedor($venedorId);
 ?>
 
 <!DOCTYPE html>
@@ -24,41 +24,44 @@ $productos = $venedorController->getProductsByVenedor($venedorId);
     <link rel="stylesheet" href="../../assets/css/footer.css">
 </head>
 <body>
-<nav class="navbar">
-    <div class="logo">
-        <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
-    </div>
-    <ul class="navbar-menu">
-        <li><a href="../../public/index.php">Home</a></li>
-        <li><a href="productes.php">Productes</a></li>
-        <?php if (isset($_SESSION['loggedin']) && $_SESSION['rol'] == 'venedor'): ?>
-            <li><a href="formulari_producte.php">Subir Producto</a></li>
-            <li><a href="panel_venedor.php">Panel del Vendedor</a></li>
-            <li><a href="logout.php">Cerrar Sesión</a></li>
-        <?php endif; ?>
-    </ul>
-</nav>
-
-<main class="product-section">
-    <h1>Tots els Productes</h1>
-    <?php if (count($productos) > 0): ?>
-        <section class="product-flex">
-            <?php foreach ($productos as $producto): ?>
-                <div class="product-card">
-                    <h2><?= htmlspecialchars($producto['nom']); ?></h2>
-                    <p>Estat: <?= htmlspecialchars($producto['estat']); ?></p>
-                    <p>Preu: €<?= htmlspecialchars($producto['preu']); ?></p>
-                    <p><?= htmlspecialchars($producto['descripcio_curta']); ?></p>
-                </div>
-            <?php endforeach; ?>
-        </section>
-    <?php else: ?>
-        <div class="product-card">
-            <h2>Ningun Producte</h2>
-            <p>Sense productes disponibles.</p>
+    <nav class="navbar">
+        <div class="logo">
+            <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
         </div>
-    <?php endif; ?>
-</main>
+        <ul class="navbar-menu">
+            <li><a href="../../public/index.php">Home</a></li>
+            <li><a href="productes.php">Productes</a></li>
+            <?php if (isset($_SESSION['loggedin']) && $_SESSION['rol'] == 'venedor'): ?>
+                <li><a href="formulari_producte.php">Subir Producto</a></li>
+                <li><a href="panel_venedor.php">Panel del Vendedor</a></li>
+                <li><a href="logout.php">Cerrar Sesión</a></li>
+            <?php endif; ?>
+        </ul>
+    </nav>
+
+    <section class="product-section">
+        <?php if (count($products) > 0): ?>
+            <h1>Tots els Productes</h1>
+            <section class="product-flex">
+                <?php foreach ($products as $product): ?>
+                    <div class="product-card">
+                        <div class="product-image">  
+                            <img src="<?= $product['foto']; ?>" alt="<?= $product['nom']; ?>">
+                        </div>
+                        <h2><?= htmlspecialchars($product['nom']); ?></h2>
+                        <p><?= htmlspecialchars($product['descripcio_curta']); ?></p>
+                        <p>Estat: <?= htmlspecialchars($product['estat']); ?></p>
+                        <p>Preu: €<?= htmlspecialchars($product['preu']); ?></p>
+                    </div>
+                <?php endforeach; ?>
+            </section>
+        <?php else: ?>
+            <div class="product-card">
+                <h2>Ningun Producte</h2>
+                <p>Sense productes disponibles.</p>
+            </div>
+        <?php endif; ?>
+    </section>
 
 <footer class="footer">
     <div class="footer-section">

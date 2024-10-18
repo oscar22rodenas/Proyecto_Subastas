@@ -24,7 +24,7 @@ session_start();
         <li><a href="app/views/productes.php">Productes</a></li>
         <?php if (isset($_SESSION['loggedin']) && $_SESSION['loggedin']): ?>
             <?php if ($_SESSION['rol'] == 'subhastador'): ?>
-                <li><a href="app/views/panel_subhastador.php">Panel del Subhastador</a></li>
+                <li><a href="../app/views/panel_subastador.php">Panel del Subhastador</a></li>
             <?php elseif ($_SESSION['rol'] == 'venedor'): ?>
                 <li><a href="app/views/formulari_producte.php">Subir Producto</a></li>
                 <li><a href="app/views/panel_venedor.php">Panel del Vendedor</a></li>
