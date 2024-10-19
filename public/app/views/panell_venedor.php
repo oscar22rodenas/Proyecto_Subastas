@@ -21,7 +21,7 @@ $messages = $venedorController->getMessagesByVenedor($venedorId);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panell del Venedor</title>
     <link rel="stylesheet" href="../../assets/css/header.css">
-    <link rel="stylesheet" href="../../assets/css/panel_venedor.css">
+    <link rel="stylesheet" href="../../assets/css/panell_venedor.css">
     <link rel="stylesheet" href="../../assets/css/footer.css">
 </head>
 <body>
@@ -31,7 +31,7 @@ $messages = $venedorController->getMessagesByVenedor($venedorId);
             <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
         </div>
         <ul class="navbar-menu">
-            <li><a href="../../public/index.php">Inici</a></li>
+            <li><a href="../../index.php">Inici</a></li>
             <li><a href="productes.php">Productes</a></li>
             <?php if (isset($_SESSION['loggedin']) && $_SESSION['rol'] == 'venedor'): ?>
                 <li><a href="formulari_producte.php">Pujar Producte</a></li>

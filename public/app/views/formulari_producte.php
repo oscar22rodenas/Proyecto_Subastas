@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
         </div>
         <ul class="navbar-menu">
-            <li><a href="../../public/index.php">Inici</a></li>
+            <li><a href="../../index.php">Inici</a></li>
             <li><a href="productes.php">Productes</a></li>
             <li><a href="login.php" class="login-button">Inicia Sessió</a></li>
         </ul>

@@ -4,7 +4,7 @@ session_start();
 
 // Verificar si el usuario ha iniciado sesión y es un vendedor
 if (!isset($_SESSION['loggedin']) || $_SESSION['rol'] !== 'venedor') {
-    header('Location: ../../public/index.php');
+    header('Location: ../../index.php');
     exit;
 }
 
@@ -20,7 +20,7 @@ $messages = $venedorController->getMessagesByVenedor($venedorId);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Missatges del Venedor</title>
     <link rel="stylesheet" href="../../assets/css/header.css">
-    <link rel="stylesheet" href="../../assets/css/panel_venedor.css">
+    <link rel="stylesheet" href="../../assets/css/panell_venedor.css">
     <link rel="stylesheet" href="../../assets/css/footer.css">
 </head>
 <body>
@@ -29,12 +29,12 @@ $messages = $venedorController->getMessagesByVenedor($venedorId);
         <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
     </div>
     <ul class="navbar-menu">
-        <li><a href="../../public/index.php">Inici</a></li>
+        <li><a href="../../index.php">Inici</a></li>
         <li><a href="productes.php">Productes</a></li>
         <?php if (isset($_SESSION['loggedin']) && $_SESSION['rol'] == 'venedor'): ?>
             <li><a href="formulari_producte.php">Pujar Producte</a></li>
             <li><a href="panell_venedor.php">Panell del Venedor</a></li>
-            <li><a href="messages.php">Missatges (<?= count($messages) ?>)</a></li>
+            <li><a href="missatges.php">Missatges (<?= count($messages) ?>)</a></li>
             <li><a href="logout.php">Tancar Sessió</a></li>
         <?php endif; ?>
     </ul>
