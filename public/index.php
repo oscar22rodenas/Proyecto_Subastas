@@ -8,7 +8,6 @@ $messages = []; // Inicializar los mensajes como un array vacío
 if (isset($_SESSION['loggedin']) && $_SESSION['rol'] == 'venedor') {
     $venedorId = $_SESSION['user_id']; // Obtener el ID del vendedor actual desde la sesión
     $venedorController = new VenedorController();
-    $messages = $venedorController->getMessagesByVenedor($venedorId); // Obtener los mensajes
 }
 ?>
 
