@@ -51,6 +51,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </nav>
 
 <section class="filter-section-container">
+    <div class="column-one">
+    <h1>Tots els productes</h1>
+    </div>
+    <div class="column-two">
     <form class="filter-section" method="POST" action="panell_subhastador.php">
         <select id="estatFilter" name="estatFilter">
             <option value="">Filtrar per estat</option>
@@ -61,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </select>
         <button type="submit">Aplicar Filtres</button>
     </form>
-    <h1>Tots els productes</h1>
+    </div>
 </section>
 
 <main class="products-section">

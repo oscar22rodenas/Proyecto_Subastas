@@ -72,7 +72,7 @@ table.product-table td {
 /* Filter section */
 .filter-section {
     display: flex;
-    justify-content: center;
+    justify-content: right;
     padding-top: 10px;
     margin-bottom: 10px;
 }
@@ -118,4 +118,20 @@ textarea.expandable {
 textarea.expandable:focus {
     width: 300px;
     height: 150px;
+}
+
+
+.filter-section-container {
+    display: flex !important;
+    padding-left: 20px;
+    padding-top: 20px;
+    padding-right: 20px;
+}
+
+.column-one, .column-two {
+    flex: 1;
+}
+
+.column-two {
+
 }
