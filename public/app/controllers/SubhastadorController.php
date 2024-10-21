@@ -1,4 +1,7 @@
 <?php
+require_once '../models/Subhasta.php';
+require '../config/db_connection.php';
+
 class SubhastadorController {
     private $conn;
 
@@ -6,17 +9,14 @@ class SubhastadorController {
         $this->conn = $conn;
     }
 
-    // Método para obtener productos filtrados por estado o todos si no hay filtro
     public function getProductsUserName($estadoFiltro = '') {
         if (!empty($estadoFiltro)) {
-            // Si el estado está definido, filtrar los productos
             $stmt = $this->conn->prepare("SELECT p.*, u.nom_usuari 
                                           FROM producte p 
                                           INNER JOIN usuari u ON p.usuari_id = u.id_usuari 
                                           WHERE p.estat = :estadoFiltro");
             $stmt->bindParam(':estadoFiltro', $estadoFiltro);
         } else {
-            // Si no hay filtro, mostrar todos los productos
             $stmt = $this->conn->prepare("SELECT p.*, u.nom_usuari 
                                           FROM producte p 
                                           INNER JOIN usuari u ON p.usuari_id = u.id_usuari");
@@ -28,23 +28,19 @@ class SubhastadorController {
 
     public function updateProductState($productId, $newState, $mensaje = '') {
         try {
-            // Iniciar transacción
             $this->conn->beginTransaction();
 
-            // Actualizar el estado del producto
             $stmt = $this->conn->prepare("UPDATE producte SET estat = :newState WHERE id_producte = :productId");
             $stmt->bindParam(':newState', $newState);
             $stmt->bindParam(':productId', $productId);
             $stmt->execute();
 
-            // Obtener IDs del vendedor y subastador
             $stmt = $this->conn->prepare("SELECT usuari_id FROM producte WHERE id_producte = :productId");
             $stmt->bindParam(':productId', $productId);
             $stmt->execute();
             $vendedorId = $stmt->fetchColumn();
-            $subastadorId = $_SESSION['user_id']; // Asegúrate de que el ID del subastador esté en la sesión
+            $subastadorId = $_SESSION['user_id'];
 
-            // Insertar mensaje si existe
             if ($mensaje != '') {
                 $stmt = $this->conn->prepare("INSERT INTO mensajes (producto_id, vendedor_id, subastador_id, mensaje, estado) 
                                               VALUES (:productoId, :vendedorId, :subastadorId, :mensaje, :newState)");
@@ -56,10 +52,8 @@ class SubhastadorController {
                 $stmt->execute();
             }
 
-            // Commit de transacción
             $this->conn->commit();
         } catch (Exception $e) {
-            // Rollback de transacción en caso de error
             $this->conn->rollBack();
             throw $e;
         }
@@ -67,23 +61,58 @@ class SubhastadorController {
 
     public function updateProductDescriptions($productId, $descripcio_llarga, $descripcio_curta) {
         try {
-            // Iniciar transacción
             $this->conn->beginTransaction();
 
-            // Actualizar las descripciones del producto
             $stmt = $this->conn->prepare("UPDATE producte SET descripcio_llarga = :descripcio_llarga, descripcio_curta = :descripcio_curta WHERE id_producte = :productId");
             $stmt->bindParam(':descripcio_llarga', $descripcio_llarga);
             $stmt->bindParam(':descripcio_curta', $descripcio_curta);
             $stmt->bindParam(':productId', $productId);
             $stmt->execute();
 
-            // Commit de transacción
             $this->conn->commit();
         } catch (Exception $e) {
-            // Rollback de transacción en caso de error
             $this->conn->rollBack();
             throw $e;
         }
+    }
+
+    // Nueva funcionalidad para crear subhastas
+    public function crearSubhasta() {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $dataHora = $_POST['dataHora'] ?? '';
+            $descripcio = $_POST['descripcio'] ?? '';
+
+            if ($this->validarEntrades($dataHora, $descripcio)) {
+                try {
+                    $this->conn->beginTransaction();
+
+                    $stmt = $this->conn->prepare("INSERT INTO subhasta (data_hora, descripcio, ubicacio) 
+                                                  VALUES (:data_hora, :descripcio, 'Ubicació predeterminada')");
+                    $stmt->bindParam(':data_hora', $dataHora);
+                    $stmt->bindParam(':descripcio', $descripcio);
+                    $stmt->execute();
+
+                    $this->conn->commit();
+
+                    echo "Subhasta creada exitosament.";
+                } catch (Exception $e) {
+                    $this->conn->rollBack();
+                    throw $e;
+                }
+            } else {
+                echo "Si us plau, completi tots els camps obligatoris.";
+            }
+        } else {
+            $this->mostrarFormulariCreacio();
+        }
+    }
+
+    private function validarEntrades($dataHora, $descripcio) {
+        return !empty($dataHora) && !empty($descripcio);
+    }
+
+    private function mostrarFormulariCreacio() {
+        include 'views/subhasta_form.php';
     }
 }
 ?>
