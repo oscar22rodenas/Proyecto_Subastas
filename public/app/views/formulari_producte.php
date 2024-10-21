@@ -88,6 +88,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <!-- Footer -->
 <?php include 'footer.php'; ?>
-
+<script src="../../assets/js/formulari-producte.js?v=1"></script>
 </body>
 </html>
