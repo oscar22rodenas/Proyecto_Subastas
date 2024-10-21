@@ -10,11 +10,11 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['rol'] !== 'venedor') {
 
 $venedorId = $_SESSION['user_id']; // Obtener el ID del vendedor actual desde la sesión
 $venedorController = new VenedorController();
-$messages = $venedorController->getMessagesByVenedor($venedorId);
+$messages = $venedorController->getMessagesByVendedor($venedorId);
 ?>
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ca">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,6 +22,7 @@ $messages = $venedorController->getMessagesByVenedor($venedorId);
     <link rel="stylesheet" href="../../assets/css/header.css">
     <link rel="stylesheet" href="../../assets/css/panell_venedor.css">
     <link rel="stylesheet" href="../../assets/css/footer.css">
+    <link rel="stylesheet" href="../../assets/css/missatges.css"> <!-- Inclusión del nuevo archivo CSS -->
 </head>
 <body>
 <nav class="navbar">
@@ -45,7 +46,12 @@ $messages = $venedorController->getMessagesByVenedor($venedorId);
     <?php if (count($messages) > 0): ?>
         <ul>
             <?php foreach ($messages as $message): ?>
-                <li><strong><?= htmlspecialchars($message['product_name']); ?>:</strong> <?= htmlspecialchars($message['mensaje']); ?></li>
+                <!-- Añade clases según el estado del mensaje -->
+                <li class="producte-<?= htmlspecialchars($message['estado']); ?>">
+                    <strong>Producte:</strong> <?= htmlspecialchars($message['product_name']); ?><br>
+                    <strong>Estat:</strong> <?= htmlspecialchars($message['estado']); ?><br>
+                    <strong>Missatge:</strong> <?= htmlspecialchars($message['mensaje']); ?><br>
+                </li>
             <?php endforeach; ?>
         </ul>
     <?php else: ?>
@@ -53,8 +59,24 @@ $messages = $venedorController->getMessagesByVenedor($venedorId);
     <?php endif; ?>
 </section>
 
-<!-- Footer -->
-<?php include 'footer.php'; ?>
-
+<footer class="footer">
+    <div class="footer-section">
+        <ul>
+            <li>Privacitat</li>
+            <li>Termes d'us</li>
+            <li>Preferencia de Cookies</li>
+        </ul>
+    </div>
+    <div class="footer-section">
+        <ul>
+            <li>Óscar Ródenas Luján</li>
+            <li>Fernando Viedma Maza</li>
+            <li>Pau Aranda Minguet</li>
+        </ul>
+    </div>
+    <div class="footer-section">
+        <img class="footer-logo" src="../../assets/img/logo_deal_cash.png" alt="Footer logo">
+    </div>
+</footer>
 </body>
 </html>

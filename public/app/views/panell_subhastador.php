@@ -42,35 +42,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 
 <body>
-    <header class="header">
-        <nav class="navbar">
-            <div class="logo">
-                <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
-            </div>
-            <ul class="navbar-menu">
-                <li><a href="../../index.php">Inici</a></li>
-                <li><a href="productes.php">Productes</a></li>
-            </ul>
-        </nav>
-    </header>
+<header class="header">
+    <nav class="navbar">
+        <div class="logo">
+            <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
+        </div>
+        <ul class="navbar-menu">
+            <li><a href="../../index.php">Inici</a></li>
+            <li><a href="productes.php">Productes</a></li>
+        </ul>
+    </nav>
+</header>
 
-    <section class="filter-section-container">
-        <div class="column-one">
-            <h1>Tots els productes</h1>
-        </div>
-        <div class="column-two">
-            <form class="filter-section" method="POST" action="panell_subhastador.php">
-                <select id="estatFilter" name="estatFilter">
-                    <option value="">Filtrar per estat</option>
-                    <option value="validat" <?= $estadoFiltro === 'validat' ? 'selected' : ''; ?>>Validat</option>
-                    <option value="rebutjat" <?= $estadoFiltro === 'rebutjat' ? 'selected' : ''; ?>>Rebutjat</option>
-                    <option value="assignat" <?= $estadoFiltro === 'assignat' ? 'selected' : ''; ?>>Asignat</option>
-                    <option value="pendent" <?= $estadoFiltro === 'pendent' ? 'selected' : ''; ?>>Pendent</option>
-                </select>
-                <button type="submit">Aplicar Filtres</button>
-            </form>
-        </div>
-    </section>
+<section class="filter-section-container">
+    <div class="column-one">
+        <h1>Tots els productes</h1>
+    </div>
+    <div class="column-two">
+        <form class="filter-section" method="POST" action="panell_subhastador.php">
+            <select id="estatFilter" name="estatFilter">
+                <option value="">Filtrar per estat</option>
+                <option value="validat" <?= $estadoFiltro === 'validat' ? 'selected' : ''; ?>>Validat</option>
+                <option value="rebutjat" <?= $estadoFiltro === 'rebutjat' ? 'selected' : ''; ?>>Rebutjat</option>
+                <option value="assignat" <?= $estadoFiltro === 'assignat' ? 'selected' : ''; ?>>Asignat</option>
+                <option value="pendent" <?= $estadoFiltro === 'pendent' ? 'selected' : ''; ?>>Pendent</option>
+            </select>
+            <button type="submit">Aplicar Filtres</button>
+        </form>
+    </div>
+</section>
 
     <main class="products-section">
         <table class="product-table">
@@ -129,8 +129,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <!-- Footer -->
 
-    <?php include 'footer.php'; ?>
-    
+<?php include 'footer.php'; ?>
+
 </body>
 
 </html>
