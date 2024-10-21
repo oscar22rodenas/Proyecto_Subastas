@@ -11,7 +11,7 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['rol'] !== 'venedor') {
 $venedorId = $_SESSION['user_id']; // Obtener el ID del vendedor actual desde la sesión
 $venedorController = new VenedorController();
 $products = $venedorController->getProductsByVenedor($venedorId);
-$messages = $venedorController->getMessagesByVenedor($venedorId);
+
 ?>
 
 <!DOCTYPE html>
@@ -36,7 +36,7 @@ $messages = $venedorController->getMessagesByVenedor($venedorId);
             <?php if (isset($_SESSION['loggedin']) && $_SESSION['rol'] == 'venedor'): ?>
                 <li><a href="formulari_producte.php">Pujar Producte</a></li>
                 <li><a href="panell_venedor.php">Panell del Venedor</a></li>
-                <li><a href="missatges.php">Missatges (<?= count($messages) ?>)</a></li>
+                <li><a href="missatges.php">Missatges</a></li>
                 <li><a href="logout.php">Tancar Sessió</a></li>
             <?php endif; ?>
         </ul>
