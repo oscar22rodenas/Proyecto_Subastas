@@ -49,7 +49,7 @@ class ProductController {
         return $this->productModel->insertProduct($nom, $descripcioCurta, $descripcioLlarga, $imatge, $preu, $observacions, $userId, $rol);
     }
 
-    // Método para obtener productos por usuario
+    /*// Método para obtener productos por usuario
     public function getProductsByUserId($userId) {
         return $this->productModel->getProductsByUserId($userId);
     }
@@ -62,5 +62,5 @@ class ProductController {
     // Método para actualizar el estado del producto
     public function updateProductState($productId, $newState) {
         return $this->productModel->updateProductState($productId, $newState);
-    }
+    }*/
 }
