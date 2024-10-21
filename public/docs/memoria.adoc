@@ -33,40 +33,8 @@ La plataforma està dirigida a:
 - **Usuaris no registrats**: Persones que volen explorar les subhastes sense participar directament, observant els productes i la demanda.
 
 == 2. DISSENY DE BASE DE DADES
-[plantuml, database-er-diagram]
-----
-@startuml
-entity "Usuari" as Usuari{
-  * Id : SMALLINT(4) AUTO_INCREMENT PRIMARY KEY
-  --
-  * Nom : VARCHAR(50) NOT NULL
-  * Cognom : VARCHAR(50) NOT NULL
-  * Correu : VARCHAR(100) NOT NULL UNIQUE
-  * Contrasenya : VARCHAR(50) NOT NULL
-  * Data_Registre : DATETIME NOT NULL
-  * Nom_Usuari : VARCHAR(50) NOT NULL UNIQUE
-}
 
-entity "Producte" as Producte{
-  * Id : SMALLINT(4) AUTO_INCREMENT PRIMARY KEY
-  --
-  * Nom : VARCHAR(100) NOT NULL
-  * Descripcio_curta : VARCHAR(255) NOT NULL
-  * Descripcio_llarga : VARCHAR(1000) NOT NULL
-  * Foto : VARCHAR(200) NOT NULL
-  * Preu : DOUBLE NOT NULL
-  * Estat : ENUM('Pendent','Validat','Rebutjat','Assignat','Venut') DEFAULT 'pendent'
-  * Usuari_Id : SMALLINT(4) FOREIGN KEY
-  * Rol_Usuari : ENUM('Comprador', 'Venedor') NOT NULL DEFAULT 'venedor'
-  --
-  on Usuari_Id fa referencia a Usuari
-}
-
-Producte }o..|| Usuari
-
-@enduml
-----
-
+image:://www.plantuml.com/plantuml/png/bP71JeD048Rl-nJx0XoycgOf5Xg9W0s2Lp9PHjY8kytiS236TtSHGw36Gu_xVpFX-vc3Oo1M7HhHunjBjf9qsx5iDA5YROqGQ5ZpA2it06dvAQHC6dalNx8mJPEybBlTEuxxlSzp--71QrWS7yF2lu-sDNyY8Xok8iC43iq8cpm2Xhh0LZicz2GAoxXCidZ-K3txh3Q-5jKpsMPGZ3V9HkWKwOlIjbO3CVm7-nwetTAJPRi9pdF7wBbwI2VVs36m3-AyolnpLg-lpKvFFsA5xPToyuPlHjZ3T0xNwOjC32E1uW5yGmz_fuExO8N4QYh8W-Md2750qqmd_mO0[]
 
 == 3. SKETCHING D'INTERFÍCIES
 
