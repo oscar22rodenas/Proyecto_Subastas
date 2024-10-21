@@ -7,7 +7,7 @@
         </ul>
     </div>
     <div class="footer-section center-section">
-        <img class="footer-logo" src="assets/img/logo_deal_cash.png" alt="Footer logo">
+        <img class="footer-logo" src="../../assets/img/logo_deal_cash.png" alt="Footer logo">
     </div>
     <div class="footer-section right-section">
         <ul>
