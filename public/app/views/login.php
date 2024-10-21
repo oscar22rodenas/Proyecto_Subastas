@@ -45,40 +45,40 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <link rel="stylesheet" href="../../assets/css/footer.css">
 </head>
 <body>
-<header class="header">
-    <nav class="navbar">
-        <div class="logo">
-            <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
-        </div>
-        <ul class="navbar-menu">
-            <li><a href="../../index.php">Inici</a></li>
-            <li><a href="productes.php">Productes</a></li>
-            <li><a href="login.php" class="login-button">Inicia Sessió</a></li>
-        </ul>
-    </nav>
-</header>
-<!-- Login Form -->
-<main class="form">
-    <section class="login-section">
-        <h1>Introdueix el Teu Usuari i Password</h1>
-        <form action="login.php" method="post">
-            <?php if (isset($error)): ?>
-                <p class="error"><?= htmlspecialchars($error); ?></p>
-            <?php endif; ?>
-            <div class="input-container">
-                <label for="username">Usuario</label>
-                <input type="text" id="username" name="username" placeholder="Nom" required>
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
             </div>
-            <div class="input-container">
-                <label for="password">Contrasenya</label>
-                <input type="password" id="password" name="password" placeholder="Password" required>
-            </div>
-            <button type="submit" class="login-button">Inicia Sessió</button>
-        </form>
-    </section>
-</main>
+            <ul class="navbar-menu">
+                <li><a href="../../index.php">Inici</a></li>
+                <li><a href="productes.php">Productes</a></li>
+                <li><a href="login.php" class="login-button">Inicia Sessió</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- Login Form -->
+    <main class="form">
+        <section class="login-section">
+            <h1>Introdueix el Teu Usuari i Password</h1>
+            <form action="login.php" method="post">
+                <?php if (isset($error)): ?>
+                    <p class="error"><?= htmlspecialchars($error); ?></p>
+                <?php endif; ?>
+                <div class="input-container">
+                    <label for="username">Usuario</label>
+                    <input type="text" id="username" name="username" placeholder="Nom" required>
+                </div>
+                <div class="input-container">
+                    <label for="password">Contrasenya</label>
+                    <input type="password" id="password" name="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="login-button">Inicia Sessió</button>
+            </form>
+        </section>
+    </main>
 <!-- Footer -->
-<?php include 'footer.php'; ?>
+    <?php include 'footer.php'; ?>
 
 </body>
 </html>

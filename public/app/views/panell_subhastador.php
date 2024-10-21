@@ -72,62 +72,62 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
 </section>
 
-<main class="products-section">
-    <table class="product-table">
-        <thead>
-        <tr>
-            <th>Imatge</th>
-            <th>Estat</th>
-            <th>Nom</th>
-            <th>Preu</th>
-            <th>Pujat per</th>
-            <th>Descripció Llarga</th>
-            <th>Descripció Curta</th>
-            <th>Nou Estat</th>
-            <th>Missatge</th>
-            <th>Acció</th>
-        </tr>
-        </thead>
-        <tbody>
-        <?php foreach ($products as $producto): ?>
-            <tr>
-                <td>
-                    <img src="<?= isset($producto['imatge']) && !is_null($producto['imatge']) ? htmlspecialchars($producto['imatge']) : '../../assets/img/default_image.png'; ?>" alt="Imatge del producte">
-                </td>
-                <td><?= htmlspecialchars($producto['estat']); ?></td>
-                <td><?= htmlspecialchars($producto['nom']); ?></td>
-                <td>€<?= htmlspecialchars($producto['preu']); ?></td>
-                <td><?= htmlspecialchars($producto['nom_usuari']); ?></td>
-                <td>
-                    <textarea name="descripcio_llarga" class="expandable"><?= htmlspecialchars($producto['descripcio_llarga'] ?? ''); ?></textarea>
-                </td>
-                <td>
-                    <textarea name="descripcio_curta" class="expandable"><?= htmlspecialchars($producto['descripcio_curta'] ?? ''); ?></textarea>
-                </td>
-                <td>
-                    <form method="post" action="panell_subhastador.php">
-                        <input type="hidden" name="product_id" value="<?= htmlspecialchars($producto['id_producte']); ?>">
-                        <select name="new_state" required>
-                            <option value="validat" <?= $producto['estat'] === 'validat' ? 'selected' : ''; ?>>Validat</option>
-                            <option value="rebutjat" <?= $producto['estat'] === 'rebutjat' ? 'selected' : ''; ?>>Rebutjat</option>
-                            <option value="assignat" <?= $producto['estat'] === 'assignat' ? 'selected' : ''; ?>>Assignat</option>
-                            <option value="venut" <?= $producto['estat'] === 'venut' ? 'selected' : ''; ?>>Venut</option>
-                        </select>
-                </td>
-                <td>
-                    <textarea name="message" placeholder="Escriu un missatge al venedor (opcional)" class="expandable"></textarea>
-                </td>
-                <td>
-                    <button type="submit" class="<?= strtolower(htmlspecialchars($producto['estat'])); ?>">Actualitzar</button>
-                    </form>
-                </td>
-            </tr>
-        <?php endforeach; ?>
-        </tbody>
-    </table>
-</main>
+    <main class="products-section">
+        <table class="product-table">
+            <thead>
+                <tr>
+                    <th>Imatge</th>
+                    <th>Estat</th>
+                    <th>Nom</th>
+                    <th>Preu</th>
+                    <th>Pujat per</th>
+                    <th>Descripció Llarga</th>
+                    <th>Descripció Curta</th>
+                    <th>Nou Estat</th>
+                    <th>Missatge</th>
+                    <th>Acció</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($products as $producto): ?>
+                    <tr>
+                        <td>
+                            <img src="<?= isset($producto['imatge']) && !is_null($producto['imatge']) ? htmlspecialchars($producto['imatge']) : '../../assets/img/default_image.png'; ?>" alt="Imatge del producte">
+                        </td>
+                        <td><?= htmlspecialchars($producto['estat']); ?></td>
+                        <td><?= htmlspecialchars($producto['nom']); ?></td>
+                        <td>€<?= htmlspecialchars($producto['preu']); ?></td>
+                        <td><?= htmlspecialchars($producto['nom_usuari']); ?></td>
+                        <td>
+                            <textarea name="descripcio_llarga" class="expandable"><?= htmlspecialchars($producto['descripcio_llarga'] ?? ''); ?></textarea>
+                        </td>
+                        <td>
+                            <textarea name="descripcio_curta" class="expandable"><?= htmlspecialchars($producto['descripcio_curta'] ?? ''); ?></textarea>
+                        </td>
+                        <td>
+                            <form method="post" action="panell_subhastador.php">
+                                <input type="hidden" name="product_id" value="<?= htmlspecialchars($producto['id_producte']); ?>">
+                                <select name="new_state" required>
+                                    <option value="validat" <?= $producto['estat'] === 'validat' ? 'selected' : ''; ?>>Validat</option>
+                                    <option value="rebutjat" <?= $producto['estat'] === 'rebutjat' ? 'selected' : ''; ?>>Rebutjat</option>
+                                    <option value="assignat" <?= $producto['estat'] === 'assignat' ? 'selected' : ''; ?>>Assignat</option>
+                                    <option value="venut" <?= $producto['estat'] === 'venut' ? 'selected' : ''; ?>>Venut</option>
+                                </select>
+                        </td>
+                        <td>
+                            <textarea name="message" placeholder="Escriu un missatge al venedor (opcional)" class="expandable"></textarea>
+                        </td>
+                        <td>
+                            <button type="submit" class="<?= strtolower(htmlspecialchars($producto['estat'])); ?>">Actualitzar</button>
+                            </form>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </main>
 
-<!-- Footer -->
+    <!-- Footer -->
 
 <?php include 'footer.php'; ?>
 
