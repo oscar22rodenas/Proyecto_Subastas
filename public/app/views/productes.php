@@ -1,5 +1,6 @@
 <?php
 require_once '../controllers/ProductController.php';
+require_once '../config/depuracio_config.php';
 
 $productController = new ProductController();
 $products = $productController->getProducts();
@@ -46,17 +47,19 @@ $products = $productController->getProducts();
         </section>
 
         <div class="product-flex">
-            <?php foreach ($products as $product): ?>
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="<?= $product['foto']; ?>" alt="<?= $product['nom']; ?>">
-                    </div>
-                    <h2 class="titol-tercer"><?= $product['nom']; ?></h2>
-                    <p><?= $product['descripcio_curta']; ?></p>
-                    <p><?= $product['preu']; ?> €</p>
+    <?php foreach ($products as $product): ?>
+        <?php if (DEBUG_VISIBILITY_PRODUCT || $product['validat']): ?>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="<?= $product['foto']; ?>" alt="<?= $product['nom']; ?>">
                 </div>
-            <?php endforeach; ?>
-        </div>
+                <h2 class="titol-tercer"><?= $product['nom']; ?></h2>
+                <p><?= $product['descripcio_curta']; ?></p>
+                <p><?= $product['preu']; ?> €</p>
+            </div>
+        <?php endif; ?>
+    <?php endforeach; ?>
+</div>
     </section>
 
     <!-- Footer -->
