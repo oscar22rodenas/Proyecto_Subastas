@@ -1,5 +1,15 @@
 <?php
+require_once 'app/controllers/VenedorController.php';
 session_start();
+
+$messages = []; // Inicializar los mensajes como un array vacío
+
+// Verificar si el usuario ha iniciado sesión y es un vendedor
+if (isset($_SESSION['loggedin']) && $_SESSION['rol'] == 'venedor') {
+    $venedorId = $_SESSION['user_id']; // Obtener el ID del vendedor actual desde la sesión
+    $venedorController = new VenedorController();
+    $messages = $venedorController->getMessagesByVenedor($venedorId); // Obtener los mensajes
+}
 ?>
 
 <!DOCTYPE html>
@@ -28,6 +38,7 @@ session_start();
             <?php elseif ($_SESSION['rol'] == 'venedor'): ?>
                 <li><a href="app/views/formulari_producte.php">Subir Producto</a></li>
                 <li><a href="app/views/panell_venedor.php">Panel del Vendedor</a></li>
+                <li><a href="app/views/missatges.php">Missatges (<?= count($messages) ?>)</a></li>
             <?php endif; ?>
             <li><a href="app/views/logout.php">Cerrar Sesión</a></li>
         <?php else: ?>

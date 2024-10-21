@@ -1,5 +1,5 @@
 <?php
-require_once '../models/VenedorModel.php';
+require_once __DIR__ . '/../models/VenedorModel.php';
 
 class VenedorController {
     private $venedorModel;
