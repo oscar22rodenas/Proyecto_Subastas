@@ -87,25 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </main>
 
 <!-- Footer -->
-<footer class="footer">
-    <div class="footer-section">
-        <ul>
-            <li>Privacitat</li>
-            <li>Termes d'us</li>
-            <li>Preferencia de Cookies</li>
-        </ul>
-    </div>
-    <div class="footer-section">
-        <ul>
-            <li>Óscar Ródenas Luján</li>
-            <li>Fernando Viedma Maza</li>
-            <li>Pau Aranda Minguet</li>
-        </ul>
-    </div>
-    <div class="footer-section">
-        <img class="footer-logo" src="../../assets/img/logo_deal_cash.png" alt="Footer logo">
-    </div>
-</footer>
+<?php include 'footer.php'; ?>
 
 </body>
 </html>
