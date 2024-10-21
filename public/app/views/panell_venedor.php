@@ -42,7 +42,7 @@ $messages = $venedorController->getMessagesByVenedor($venedorId);
         </ul>
     </nav>
 </header>
-<main class="product-section">
+<main class="product-main">
     <section class="product-section">
         <?php if (count($products) > 0): ?>
             <h1>Tots els Productes</h1>

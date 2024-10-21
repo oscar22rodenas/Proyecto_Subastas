@@ -31,6 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <!DOCTYPE html>
 <html lang="ca">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,92 +40,97 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="../../assets/css/panell_subhastador.css">
     <link rel="stylesheet" href="../../assets/css/footer.css">
 </head>
+
 <body>
-<nav class="navbar">
-    <div class="logo">
-        <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
-    </div>
-    <ul class="navbar-menu">
-        <li><a href="../../index.php">Inici</a></li>
-        <li><a href="productes.php">Productes</a></li>
-    </ul>
-</nav>
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="../../index.php">Inici</a></li>
+                <li><a href="productes.php">Productes</a></li>
+            </ul>
+        </nav>
+    </header>
 
-<section class="filter-section-container">
-    <div class="column-one">
-    <h1>Tots els productes</h1>
-    </div>
-    <div class="column-two">
-    <form class="filter-section" method="POST" action="panell_subhastador.php">
-        <select id="estatFilter" name="estatFilter">
-            <option value="">Filtrar per estat</option>
-            <option value="validat" <?= $estadoFiltro === 'validat' ? 'selected' : ''; ?>>Validat</option>
-            <option value="rebutjat" <?= $estadoFiltro === 'rebutjat' ? 'selected' : ''; ?>>Rebutjat</option>
-            <option value="assignat" <?= $estadoFiltro === 'assignat' ? 'selected' : ''; ?>>Asignat</option>
-            <option value="pendent" <?= $estadoFiltro === 'pendent' ? 'selected' : ''; ?>>Pendent</option>
-        </select>
-        <button type="submit">Aplicar Filtres</button>
-    </form>
-    </div>
-</section>
+    <section class="filter-section-container">
+        <div class="column-one">
+            <h1>Tots els productes</h1>
+        </div>
+        <div class="column-two">
+            <form class="filter-section" method="POST" action="panell_subhastador.php">
+                <select id="estatFilter" name="estatFilter">
+                    <option value="">Filtrar per estat</option>
+                    <option value="validat" <?= $estadoFiltro === 'validat' ? 'selected' : ''; ?>>Validat</option>
+                    <option value="rebutjat" <?= $estadoFiltro === 'rebutjat' ? 'selected' : ''; ?>>Rebutjat</option>
+                    <option value="assignat" <?= $estadoFiltro === 'assignat' ? 'selected' : ''; ?>>Asignat</option>
+                    <option value="pendent" <?= $estadoFiltro === 'pendent' ? 'selected' : ''; ?>>Pendent</option>
+                </select>
+                <button type="submit">Aplicar Filtres</button>
+            </form>
+        </div>
+    </section>
 
-<main class="products-section">
-    <table class="product-table">
-        <thead>
-        <tr>
-            <th>Imatge</th>
-            <th>Estat</th>
-            <th>Nom</th>
-            <th>Preu</th>
-            <th>Pujat per</th>
-            <th>Descripció Llarga</th>
-            <th>Descripció Curta</th>
-            <th>Nou Estat</th>
-            <th>Missatge</th>
-            <th>Acció</th>
-        </tr>
-        </thead>
-        <tbody>
-        <?php foreach ($products as $producto): ?>
-            <tr>
-                <td>
-                    <img src="<?= isset($producto['imatge']) && !is_null($producto['imatge']) ? htmlspecialchars($producto['imatge']) : '../../assets/img/default_image.png'; ?>" alt="Imatge del producte">
-                </td>
-                <td><?= htmlspecialchars($producto['estat']); ?></td>
-                <td><?= htmlspecialchars($producto['nom']); ?></td>
-                <td>€<?= htmlspecialchars($producto['preu']); ?></td>
-                <td><?= htmlspecialchars($producto['nom_usuari']); ?></td>
-                <td>
-                    <textarea name="descripcio_llarga" class="expandable"><?= htmlspecialchars($producto['descripcio_llarga'] ?? ''); ?></textarea>
-                </td>
-                <td>
-                    <textarea name="descripcio_curta" class="expandable"><?= htmlspecialchars($producto['descripcio_curta'] ?? ''); ?></textarea>
-                </td>
-                <td>
-                    <form method="post" action="panell_subhastador.php">
-                        <input type="hidden" name="product_id" value="<?= htmlspecialchars($producto['id_producte']); ?>">
-                        <select name="new_state" required>
-                            <option value="validat" <?= $producto['estat'] === 'validat' ? 'selected' : ''; ?>>Validat</option>
-                            <option value="rebutjat" <?= $producto['estat'] === 'rebutjat' ? 'selected' : ''; ?>>Rebutjat</option>
-                            <option value="assignat" <?= $producto['estat'] === 'assignat' ? 'selected' : ''; ?>>Assignat</option>
-                            <option value="venut" <?= $producto['estat'] === 'venut' ? 'selected' : ''; ?>>Venut</option>
-                        </select>
-                </td>
-                <td>
-                    <textarea name="message" placeholder="Escriu un missatge al venedor (opcional)" class="expandable"></textarea>
-                </td>
-                <td>
-                    <button type="submit" class="<?= strtolower(htmlspecialchars($producto['estat'])); ?>">Actualitzar</button>
-                    </form>
-                </td>
-            </tr>
-        <?php endforeach; ?>
-        </tbody>
-    </table>
-</main>
+    <main class="products-section">
+        <table class="product-table">
+            <thead>
+                <tr>
+                    <th>Imatge</th>
+                    <th>Estat</th>
+                    <th>Nom</th>
+                    <th>Preu</th>
+                    <th>Pujat per</th>
+                    <th>Descripció Llarga</th>
+                    <th>Descripció Curta</th>
+                    <th>Nou Estat</th>
+                    <th>Missatge</th>
+                    <th>Acció</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($products as $producto): ?>
+                    <tr>
+                        <td>
+                            <img src="<?= isset($producto['imatge']) && !is_null($producto['imatge']) ? htmlspecialchars($producto['imatge']) : '../../assets/img/default_image.png'; ?>" alt="Imatge del producte">
+                        </td>
+                        <td><?= htmlspecialchars($producto['estat']); ?></td>
+                        <td><?= htmlspecialchars($producto['nom']); ?></td>
+                        <td>€<?= htmlspecialchars($producto['preu']); ?></td>
+                        <td><?= htmlspecialchars($producto['nom_usuari']); ?></td>
+                        <td>
+                            <textarea name="descripcio_llarga" class="expandable"><?= htmlspecialchars($producto['descripcio_llarga'] ?? ''); ?></textarea>
+                        </td>
+                        <td>
+                            <textarea name="descripcio_curta" class="expandable"><?= htmlspecialchars($producto['descripcio_curta'] ?? ''); ?></textarea>
+                        </td>
+                        <td>
+                            <form method="post" action="panell_subhastador.php">
+                                <input type="hidden" name="product_id" value="<?= htmlspecialchars($producto['id_producte']); ?>">
+                                <select name="new_state" required>
+                                    <option value="validat" <?= $producto['estat'] === 'validat' ? 'selected' : ''; ?>>Validat</option>
+                                    <option value="rebutjat" <?= $producto['estat'] === 'rebutjat' ? 'selected' : ''; ?>>Rebutjat</option>
+                                    <option value="assignat" <?= $producto['estat'] === 'assignat' ? 'selected' : ''; ?>>Assignat</option>
+                                    <option value="venut" <?= $producto['estat'] === 'venut' ? 'selected' : ''; ?>>Venut</option>
+                                </select>
+                        </td>
+                        <td>
+                            <textarea name="message" placeholder="Escriu un missatge al venedor (opcional)" class="expandable"></textarea>
+                        </td>
+                        <td>
+                            <button type="submit" class="<?= strtolower(htmlspecialchars($producto['estat'])); ?>">Actualitzar</button>
+                            </form>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </main>
 
-<!-- Footer -->
+    <!-- Footer -->
 
-<?php include 'footer.php'; ?>
+    <?php include 'footer.php'; ?>
+    
 </body>
+
 </html>
