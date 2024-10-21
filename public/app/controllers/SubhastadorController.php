@@ -64,5 +64,26 @@ class SubhastadorController {
             throw $e;
         }
     }
+
+    public function updateProductDescriptions($productId, $descripcio_llarga, $descripcio_curta) {
+        try {
+            // Iniciar transacción
+            $this->conn->beginTransaction();
+
+            // Actualizar las descripciones del producto
+            $stmt = $this->conn->prepare("UPDATE producte SET descripcio_llarga = :descripcio_llarga, descripcio_curta = :descripcio_curta WHERE id_producte = :productId");
+            $stmt->bindParam(':descripcio_llarga', $descripcio_llarga);
+            $stmt->bindParam(':descripcio_curta', $descripcio_curta);
+            $stmt->bindParam(':productId', $productId);
+            $stmt->execute();
+
+            // Commit de transacción
+            $this->conn->commit();
+        } catch (Exception $e) {
+            // Rollback de transacción en caso de error
+            $this->conn->rollBack();
+            throw $e;
+        }
+    }
 }
 ?>
