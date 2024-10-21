@@ -1,4 +1,3 @@
-
 <?php
 require_once '../controllers/SubhastadorController.php';
 require_once '../config/db_connection.php';
@@ -11,15 +10,20 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['rol'] !== 'subhastador') {
 }
 
 $subhastadorController = new SubhastadorController($conn);
-$products = $subhastadorController->getProductsUserName();
 
-// Actualizar estado del producto si se envía un formulario
+// Obtener el estado seleccionado del filtro
+$estadoFiltro = isset($_POST['estatFilter']) ? $_POST['estatFilter'] : '';
+
+// Llamar al método del controlador para obtener productos según el estado
+$products = $subhastadorController->getProductsUserName($estadoFiltro);
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'], $_POST['new_state'], $_POST['message'])) {
     $subhastadorController->updateProductState($_POST['product_id'], $_POST['new_state'], $_POST['message']);
     header('Location: panell_subhastador.php');
     exit;
 }
 ?>
+
 
 <!DOCTYPE html>
 <html lang="ca">
@@ -52,6 +56,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'], $_POST[
             <li><a href="productes.php">Productes</a></li>
         </ul>
     </nav>
+
+    <section class="filter-section">        
+        <form method="POST" action="panell_subhastador.php">
+            <select id="estatFilter" name="estatFilter">
+                <option value="">Filtrar por Estado</option>
+                <option value="validat" <?= $estadoFiltro === 'validat' ? 'selected' : ''; ?>>Validado</option>
+                <option value="rebutjat" <?= $estadoFiltro === 'rebutjat' ? 'selected' : ''; ?>>Rechazado</option>
+                <option value="assignat" <?= $estadoFiltro === 'assignat' ? 'selected' : ''; ?>>Asignado</option>
+                <option value="pendent" <?= $estadoFiltro === 'pendent' ? 'selected' : ''; ?>>Pendiente</option>
+            </select>
+            <button type="submit">Aplicar Filtros</button>
+        </form>
+    </section>
+
 <main class="product-section">
     <h1>Tots els productes</h1>
     <section class="product-flex">

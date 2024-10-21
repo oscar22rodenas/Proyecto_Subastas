@@ -1,5 +1,4 @@
 <?php
-require_once '../models/SubhastadorModel.php';
 class SubhastadorController {
     private $conn;
 
@@ -7,13 +6,26 @@ class SubhastadorController {
         $this->conn = $conn;
     }
 
-    public function getProductsUserName() {
-        $stmt = $this->conn->prepare("SELECT p.*, u.nom_usuari FROM producte p INNER JOIN usuari u ON p.usuari_id = id_usuari");
+    // Método para obtener productos filtrados por estado o todos si no hay filtro
+    public function getProductsUserName($estadoFiltro = '') {
+        if (!empty($estadoFiltro)) {
+            // Si el estado está definido, filtrar los productos
+            $stmt = $this->conn->prepare("SELECT p.*, u.nom_usuari 
+                                          FROM producte p 
+                                          INNER JOIN usuari u ON p.usuari_id = u.id_usuari 
+                                          WHERE p.estat = :estadoFiltro");
+            $stmt->bindParam(':estadoFiltro', $estadoFiltro);
+        } else {
+            // Si no hay filtro, mostrar todos los productos
+            $stmt = $this->conn->prepare("SELECT p.*, u.nom_usuari 
+                                          FROM producte p 
+                                          INNER JOIN usuari u ON p.usuari_id = u.id_usuari");
+        }
+
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    // Método para actualizar el estado del producto y añadir un mensaje opcional
     public function updateProductState($productId, $newState, $mensaje = '') {
         try {
             // Iniciar transacción
@@ -26,7 +38,6 @@ class SubhastadorController {
             $stmt->execute();
 
             // Obtener IDs del vendedor y subastador
-            // Esto asume que session está iniciada y contiene ID del subastador
             $stmt = $this->conn->prepare("SELECT usuari_id FROM producte WHERE id_producte = :productId");
             $stmt->bindParam(':productId', $productId);
             $stmt->execute();
@@ -35,10 +46,8 @@ class SubhastadorController {
 
             // Insertar mensaje si existe
             if ($mensaje != '') {
-                $stmt = $this->conn->prepare(
-                    "INSERT INTO mensajes (producto_id, vendedor_id, subastador_id, mensaje, estado) 
-                    VALUES (:productoId, :vendedorId, :subastadorId, :mensaje, :newState)"
-                );
+                $stmt = $this->conn->prepare("INSERT INTO mensajes (producto_id, vendedor_id, subastador_id, mensaje, estado) 
+                                              VALUES (:productoId, :vendedorId, :subastadorId, :mensaje, :newState)");
                 $stmt->bindParam(':productoId', $productId);
                 $stmt->bindParam(':vendedorId', $vendedorId);
                 $stmt->bindParam(':subastadorId', $subastadorId);
