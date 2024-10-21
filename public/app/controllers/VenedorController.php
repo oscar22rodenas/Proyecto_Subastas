@@ -14,8 +14,7 @@ class VenedorController {
     }
 
     // Método para obtener los mensajes de los productos del vendedor
-    public function getMessagesByVenedor($venedorId) {
-        return $this->venedorModel->getMessagesByVenedor($venedorId);
+    public function getMessagesByVendedor($vendedorId) {
+        return $this->venedorModel->getMessagesByVenedor($vendedorId);
     }
 }
-?>
