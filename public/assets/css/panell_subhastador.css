@@ -9,98 +9,113 @@ body {
 /* Main content */
 .products-section {
     text-align: center;
-    padding: 40px 20px;
+    padding: 20px;
 }
 
 .products-section h1 {
-    font-size: 32px;
+    font-size: 24px;
     font-weight: bold;
     color: #2c3e50;
-    margin-bottom: 40px;
+    margin-bottom: 20px;
 }
 
-.product-flex {
-    display: flex;
-    flex-wrap: wrap;
+table.product-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    table-layout: auto;
 }
 
-.product-card {
-    flex: 0 0 calc(33.333% - 30px);
-    box-sizing: border-box;
-    background-color: white;
-    border: 2px solid black;
-    padding: 10px;
-    border-radius: 10px;
-    margin: 20px 15px;
-    display: flex;
-    flex-direction: column;
-}
-.product-card h2,p{
-    margin: 10px 0;
-}
-.product-info{
-    display: flex;
-    justify-content: space-between;
+table.product-table th, table.product-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
 }
 
-.product-image img {
-    width: 250px;
-    height: 200px;
-    margin: 10px 0;
+table.product-table th {
+    background-color: #2c3e50;
+    color: white;
+    font-size: 14px;
 }
 
-#preu {
-    align-self: flex-end;
-}
-button{
-    margin-bottom: 15px;
+table.product-table td {
+    font-size: 12px;
 }
 
-.product-card.pendent {
-    border-color: orange;
+.product-table td img {
+    max-width: 100px;
+    height: auto;
 }
 
-.product-card.validat{
-    border-color: yellow;
+/* Button styles */
+.product-table button.validat {
+    background-color: yellow;
+    color: black;
 }
 
-.product-card.venut{
-    border-color: green;
+.product-table button.rebutjat {
+    background-color: red;
 }
 
-  .product-card.rebutjat {
-    border-color: red;
+.product-table button.assignat {
+    background-color: gray;
 }
 
-.product-card.assignat {
-    border-color: gray;
+.product-table button.pendent {
+    background-color: orange;
 }
 
+.product-table button.venut {
+    background-color: green;
+}
 
+/* Filter section */
 .filter-section {
     display: flex;
     justify-content: center;
-    gap: 10px;
-    padding-top: 50px;
+    padding-top: 10px;
+    margin-bottom: 10px;
 }
 
 .filter-section select {
-    padding: 8px 12px;
-    font-size: 14px;
+    padding: 6px 10px;
+    font-size: 12px;
     border: 1px solid #ccc;
     border-radius: 4px;
-    min-width: 150px; /* Ancho mínimo para el select */
+    min-width: 120px;
+    background-color: white;
+    transition: border-color 0.3s;
+}
+
+.filter-section select:hover {
+    border-color: #2c3e50;
 }
 
 .filter-section button {
-    padding: 8px 12px;
-    font-size: 14px;
-    background-color: #f0f0f0;
-    border: 1px solid #ccc;
+    padding: 6px 10px;
+    font-size: 12px;
+    background-color: #2c3e50;
+    border: none;
     border-radius: 4px;
+    color: white;
     cursor: pointer;
+    transition: background-color 0.3s;
 }
 
 .filter-section button:hover {
-    background-color: #e0e0e0;
+    background-color: #2c3e50;
+}
+
+/* Textarea expand on click */
+textarea.expandable {
+    width: 100px;
+    height: 50px;
+    overflow: hidden;
+    transition: all 0.3s;
+    resize: none;
+}
+
+textarea.expandable:focus {
+    width: 300px;
+    height: 150px;
 }
