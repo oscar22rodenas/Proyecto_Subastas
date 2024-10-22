@@ -18,6 +18,12 @@ $direction = isset($_GET['direction']) ? $_GET['direction'] : 'asc';
 
 $products = $subhastadorController->getProductsUserName($estadoFiltro);
 
+// Añadir el número de "Me gusta" a cada producto
+foreach ($products as &$producto) {
+    $producto['likes'] = $subhastadorController->getLikesCount($producto['id_producte']);
+}
+
+// Ordenar los productos según el criterio seleccionado (precio o me gusta)
 $products = ordenarProductos($products, $order, $direction);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -82,7 +88,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <th>Imatge</th>
                 <th>Estat</th>
                 <th>Nom</th>
-                <th class="price-filter">Preu
+                <th class="order-filter">Preu
                     <?php if ($order === 'price' && $direction === 'asc'): ?>
                         <a href="?order=price&direction=desc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↓</a>
                     <?php elseif ($order === 'price' && $direction === 'desc'): ?>
@@ -93,7 +99,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <?php endif; ?>
                 </th>
                 <th>Pujat per</th>
-                <th>Me gusta</th> <!-- Añadida columna para mostrar "Me gusta" -->
+                <th class="order-filter">Me gusta
+                    <?php if ($order === 'likes' && $direction === 'asc'): ?>
+                        <a href="?order=likes&direction=desc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↓</a>
+                    <?php elseif ($order === 'likes' && $direction === 'desc'): ?>
+                        <a href="?order=likes&direction=asc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↑</a>
+                    <?php else: ?>
+                        <a href="?order=likes&direction=asc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↑</a>
+                        <a href="?order=likes&direction=desc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↓</a>
+                    <?php endif; ?>
+                </th>
                 <th>Descripció Llarga</th>
                 <th>Descripció Curta</th>
                 <th>Nou Estat</th>
@@ -111,7 +126,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <td><?= htmlspecialchars($producto['nom']); ?></td>
                     <td>€<?= htmlspecialchars($producto['preu']); ?></td>
                     <td><?= htmlspecialchars($producto['nom_usuari']); ?></td>
-                    <td><?= $subhastadorController->getLikesCount($producto['id_producte']); ?></td> <!-- Mostrando los "Me gusta" -->
+                    <td><?= htmlspecialchars($producto['likes']); ?></td> <!-- Mostrando los "Me gusta" -->
                     <td>
                         <textarea name="descripcio_llarga" class="expandable"><?= htmlspecialchars($producto['descripcio_llarga'] ?? ''); ?></textarea>
                     </td>

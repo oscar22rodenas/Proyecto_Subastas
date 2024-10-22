@@ -132,25 +132,25 @@ textarea.expandable:focus {
     flex: 1;
 }
 
-.price-filter a:link {
+.order-filter a:link {
     color: #f2ffff;
     background-color: transparent;
     text-decoration: none;
   }
   
-  .price-filter a:visited {
+  .order-filter a:visited {
     color: #f2ffff;
     background-color: transparent;
     text-decoration: none;
   }
   
-  .price-filter a:hover {
+  .order-filter a:hover {
     color: #f2ffff;
     background-color: transparent;
     text-decoration: underline;
   }
   
-  .price-filter a:active {
+  .order-filter a:active {
     color: #f2ffff;
     background-color: transparent;
     text-decoration: underline;
