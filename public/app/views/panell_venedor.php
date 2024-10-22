@@ -16,6 +16,7 @@ $products = $venedorController->getProductsByVenedor($venedorId);
 
 <!DOCTYPE html>
 <html lang="ca">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,52 +25,39 @@ $products = $venedorController->getProductsByVenedor($venedorId);
     <link rel="stylesheet" href="../../assets/css/panell_venedor.css">
     <link rel="stylesheet" href="../../assets/css/footer.css">
 </head>
-<body>
-<header class="header">
-    <nav class="navbar">
-        <div class="logo">
-            <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
-        </div>
-        <ul class="navbar-menu">
-            <li><a href="../../index.php">Inici</a></li>
-            <li><a href="productes.php">Productes</a></li>
-            <?php if (isset($_SESSION['loggedin']) && $_SESSION['rol'] == 'venedor'): ?>
-                <li><a href="formulari_producte.php">Pujar Producte</a></li>
-                <li><a href="panell_venedor.php">Panell del Venedor</a></li>
-                <li><a href="missatges.php">Missatges</a></li>
-                <li><a href="logout.php">Tancar Sessió</a></li>
-            <?php endif; ?>
-        </ul>
-    </nav>
-</header>
-<main class="product-main">
-    <section class="product-section">
-        <?php if (count($products) > 0): ?>
-            <h1>Tots els Productes</h1>
-            <section class="product-flex">
-                <?php foreach ($products as $product): ?>
-                    <div class="product-card">
-                        <div class="product-image">
-                            <img src="<?= $product['foto']; ?>" alt="<?= $product['nom']; ?>">
-                        </div>
-                        <h2><?= htmlspecialchars($product['nom']); ?></h2>
-                        <p><?= htmlspecialchars($product['descripcio_curta']); ?></p>
-                        <p>Estat: <?= htmlspecialchars($product['estat']); ?></p>
-                        <p>Preu: €<?= htmlspecialchars($product['preu']); ?></p>
-                    </div>
-                <?php endforeach; ?>
-            </section>
-        <?php else: ?>
-            <div class="product-card">
-                <h2>Ningun Producte</h2>
-                <p>Sense productes disponibles.</p>
-            </div>
-        <?php endif; ?>
-    </section>
-</main>
 
-<!-- Footer -->
-<?php include 'footer.php'; ?>
+<body>
+
+    <?php include 'header.php'; ?>
+
+    <main class="product-main">
+        <section class="product-section">
+            <?php if (count($products) > 0): ?>
+                <h1>Tots els Productes</h1>
+                <section class="product-flex">
+                    <?php foreach ($products as $product): ?>
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="<?= $product['foto']; ?>" alt="<?= $product['nom']; ?>">
+                            </div>
+                            <h2><?= htmlspecialchars($product['nom']); ?></h2>
+                            <p><?= htmlspecialchars($product['descripcio_curta']); ?></p>
+                            <p>Estat: <?= htmlspecialchars($product['estat']); ?></p>
+                            <p>Preu: €<?= htmlspecialchars($product['preu']); ?></p>
+                        </div>
+                    <?php endforeach; ?>
+                </section>
+            <?php else: ?>
+                <div class="product-card">
+                    <h2>Ningun Producte</h2>
+                    <p>Sense productes disponibles.</p>
+                </div>
+            <?php endif; ?>
+        </section>
+    </main>
+
+    <?php include 'footer.php'; ?>
 
 </body>
+
 </html>

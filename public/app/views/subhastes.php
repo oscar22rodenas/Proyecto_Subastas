@@ -2,7 +2,8 @@
 session_start();
 
 // Esta función comprobará si el usuario está logueado
-function estaLogueado() {
+function estaLogueado()
+{
     return isset($_SESSION['username']);
 }
 
@@ -30,29 +31,32 @@ try {
 
 <!DOCTYPE html>
 <html lang="ca">
+
 <head>
     <meta charset="UTF-8">
     <title>Veure Subhastes</title>
 </head>
+
 <body>
-<h1>Subhastes Creats</h1>
-<table border="1">
-    <thead>
-    <tr>
-        <th>Data i Hora</th>
-        <th>Descripció</th>
-        <th>Subhastador</th>
-    </tr>
-    </thead>
-    <tbody>
-    <?php foreach ($subhastes as $subhasta): ?>
-        <tr>
-            <td><?php echo htmlspecialchars($subhasta['data_hora']); ?></td>
-            <td><?php echo htmlspecialchars($subhasta['descripcio']); ?></td>
-            <td><?php echo htmlspecialchars($subhasta['username_subhastador']); ?></td>
-        </tr>
-    <?php endforeach; ?>
-    </tbody>
-</table>
+    <h1>Subhastes Creats</h1>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Data i Hora</th>
+                <th>Descripció</th>
+                <th>Subhastador</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($subhastes as $subhasta): ?>
+                <tr>
+                    <td><?php echo htmlspecialchars($subhasta['data_hora']); ?></td>
+                    <td><?php echo htmlspecialchars($subhasta['descripcio']); ?></td>
+                    <td><?php echo htmlspecialchars($subhasta['username_subhastador']); ?></td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
 </body>
+
 </html>

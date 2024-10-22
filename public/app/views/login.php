@@ -36,6 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 <!DOCTYPE html>
 <html lang="ca">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -44,20 +45,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <link rel="stylesheet" href="../../assets/css/login.css">
     <link rel="stylesheet" href="../../assets/css/footer.css">
 </head>
+
 <body>
-    <header class="header">
-        <nav class="navbar">
-            <div class="logo">
-                <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
-            </div>
-            <ul class="navbar-menu">
-                <li><a href="../../index.php">Inici</a></li>
-                <li><a href="productes.php">Productes</a></li>
-                <li><a href="login.php" class="login-button">Inicia Sessió</a></li>
-            </ul>
-        </nav>
-    </header>
-    <!-- Login Form -->
+
+    <?php include 'header.php'; ?>
+
     <main class="form">
         <section class="login-section">
             <h1>Introdueix el Teu Usuari i Password</h1>
@@ -77,8 +69,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             </form>
         </section>
     </main>
-<!-- Footer -->
+
     <?php include 'footer.php'; ?>
 
 </body>
+
 </html>

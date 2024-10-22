@@ -29,23 +29,7 @@
 .footer-logo {
     width: 150px; /* Ajustar tamaño del logo */
     transition: transform 0.3s ease; /* Transición suave */
-}
-
-.footer-logo:hover {
-    transform: scale(1.1); /* Agrandar ligeramente el logo */
-}
-
-/* Secciones individuales */
-.left-section {
-    flex: 1;
-}
-
-.center-section {
-    flex: 0;
-}
-
-.right-section {
-    flex: 1;
-    display: flex;
-    justify-content: flex-end; /* Alinear contenido a la derecha */
+    &:hover{
+        transform: scale(1.1); /* Agrandar ligeramente el logo */
+    }
 }
