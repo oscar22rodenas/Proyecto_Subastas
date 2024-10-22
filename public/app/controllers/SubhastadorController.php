@@ -1,5 +1,5 @@
 <?php
-require_once '../models/SubhastaModel.php';
+require_once '../models/Subhasta.php';
 require '../config/db_connection.php';
 
 class SubhastadorController {
