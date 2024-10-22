@@ -63,3 +63,21 @@ INSERT INTO producte (nom, descripcio_curta, descripcio_llarga, foto, preu, esta
                                                                                                                                       ('Auriculares Bluetooth', 'Auriculares inalámbricos con cancelación de ruido', 'Auriculares inalámbricos con batería de 20 horas y cancelación activa de ruido.', '../../vagrant_files/images/auriculares_bluetooth.png', 79.99, 'pendent', 'Opcional', 1, 'venedor'),
                                                                                                                                       ('Cámara Reflex', 'Cámara de 24MP con lentes intercambiables', 'Cámara réflex digital con 24 megapíxeles y capacidad de grabación 4K.', '../../vagrant_files/images/camara_reflex.png', 499.99, 'pendent', 'Opcional', 3, 'venedor'),
                                                                                                                                       ('Smartwatch', 'Reloj inteligente con monitor de ritmo cardíaco', 'Reloj inteligente con GPS, monitor de ritmo cardíaco y seguimiento de actividades.', '../../vagrant_files/images/smartwatch.png', 149.99, 'pendent', 'Opcional', 2, 'venedor');
+
+-- Taula de Likes
+CREATE TABLE IF NOT EXISTS likes_producte (
+    id_like INT AUTO_INCREMENT PRIMARY KEY,
+    id_producte SMALLINT(4) NOT NULL,
+    usuari_id SMALLINT(4) NOT NULL,
+    FOREIGN KEY (id_producte) REFERENCES producte(id_producte) ON DELETE CASCADE,
+    FOREIGN KEY (usuari_id) REFERENCES usuari(id_usuari) ON DELETE CASCADE
+);
+
+
+CREATE TABLE IF NOT EXISTS subhastes (
+    id SMALLINT(4) AUTO_INCREMENT PRIMARY KEY,
+    data_hora DATETIME NOT NULL,
+    descripcio VARCHAR(255) NOT NULL,
+    username_subhastador VARCHAR(50) NOT NULL,
+    FOREIGN KEY (username_subhastador) REFERENCES usuari(username)
+    );

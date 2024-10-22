@@ -49,7 +49,29 @@ class ProductController {
         return $this->productModel->insertProduct($nom, $descripcioCurta, $descripcioLlarga, $imatge, $preu, $observacions, $userId, $rol);
     }
 
-    /*// Método para obtener productos por usuario
+    // Método para alternar "Me gusta"
+    public function likeProduct($productId, $userId) {
+        // Comprobar si el usuario ya ha dado "Me gusta" a este producto
+        if ($this->productModel->hasLikedProduct($productId, $userId)) {
+            // Si ya ha dado "Me gusta", eliminarlo
+            $this->productModel->removeLike($productId, $userId);
+        } else {
+            // Si no ha dado "Me gusta", añadirlo
+            $this->productModel->addLike($productId, $userId);
+        }
+    }
+
+    // Método para obtener el número de "Me gusta" de un producto
+    public function getLikesCount($productId) {
+        return $this->productModel->getLikesCount($productId);
+    }
+
+    // Método para verificar si el usuario ha dado "Me gusta"
+    public function hasLikedProduct($productId, $userId) {
+        return $this->productModel->hasLikedProduct($productId, $userId);
+    }
+
+    // Método para obtener productos por usuario
     public function getProductsByUserId($userId) {
         return $this->productModel->getProductsByUserId($userId);
     }
@@ -62,5 +84,6 @@ class ProductController {
     // Método para actualizar el estado del producto
     public function updateProductState($productId, $newState) {
         return $this->productModel->updateProductState($productId, $newState);
-    }*/
+    }
 }
+?>

@@ -1,9 +1,9 @@
 <?php
 require_once '../controllers/SubhastadorController.php';
 require_once '../config/db_connection.php';
+require_once 'ordernar_productes.php'; 
 session_start();
 
-// Verificar si el usuario ha iniciado sesión y es un subhastador
 if (!isset($_SESSION['loggedin']) || $_SESSION['rol'] !== 'subhastador') {
     header('Location: ../../index.php');
     exit;
@@ -11,11 +11,14 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['rol'] !== 'subhastador') {
 
 $subhastadorController = new SubhastadorController($conn);
 
-// Obtener el estado seleccionado del filtro
 $estadoFiltro = isset($_POST['estatFilter']) ? $_POST['estatFilter'] : '';
 
-// Llamar al método del controlador para obtener productos según el estado
+$order = isset($_GET['order']) ? $_GET['order'] : '';
+$direction = isset($_GET['direction']) ? $_GET['direction'] : 'asc';
+
 $products = $subhastadorController->getProductsUserName($estadoFiltro);
+
+$products = ordenarProductos($products, $order, $direction);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['product_id'], $_POST['new_state'], $_POST['message'])) {
@@ -72,62 +75,71 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
 </section>
 
-    <main class="products-section">
-        <table class="product-table">
-            <thead>
+<main class="products-section">
+    <table class="product-table">
+        <thead>
+            <tr>
+                <th>Imatge</th>
+                <th>Estat</th>
+                <th>Nom</th>
+                <th class="price-filter">Preu
+                    <?php if ($order === 'price' && $direction === 'asc'): ?>
+                        <a href="?order=price&direction=desc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↓</a>
+                    <?php elseif ($order === 'price' && $direction === 'desc'): ?>
+                        <a href="?order=price&direction=asc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↑</a>
+                    <?php else: ?>
+                        <a href="?order=price&direction=asc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↑</a>
+                        <a href="?order=price&direction=desc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↓</a>
+                    <?php endif; ?>
+                </th>
+                <th>Pujat per</th>
+                <th>Me gusta</th> <!-- Añadida columna para mostrar "Me gusta" -->
+                <th>Descripció Llarga</th>
+                <th>Descripció Curta</th>
+                <th>Nou Estat</th>
+                <th>Missatge</th>
+                <th>Acció</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($products as $producto): ?>
                 <tr>
-                    <th>Imatge</th>
-                    <th>Estat</th>
-                    <th>Nom</th>
-                    <th>Preu</th>
-                    <th>Pujat per</th>
-                    <th>Descripció Llarga</th>
-                    <th>Descripció Curta</th>
-                    <th>Nou Estat</th>
-                    <th>Missatge</th>
-                    <th>Acció</th>
+                    <td>
+                        <img src="<?= isset($producto['imatge']) && !is_null($producto['imatge']) ? htmlspecialchars($producto['imatge']) : '../../assets/img/default_image.png'; ?>" alt="Imatge del producte">
+                    </td>
+                    <td><?= htmlspecialchars($producto['estat']); ?></td>
+                    <td><?= htmlspecialchars($producto['nom']); ?></td>
+                    <td>€<?= htmlspecialchars($producto['preu']); ?></td>
+                    <td><?= htmlspecialchars($producto['nom_usuari']); ?></td>
+                    <td><?= $subhastadorController->getLikesCount($producto['id_producte']); ?></td> <!-- Mostrando los "Me gusta" -->
+                    <td>
+                        <textarea name="descripcio_llarga" class="expandable"><?= htmlspecialchars($producto['descripcio_llarga'] ?? ''); ?></textarea>
+                    </td>
+                    <td>
+                        <textarea name="descripcio_curta" class="expandable"><?= htmlspecialchars($producto['descripcio_curta'] ?? ''); ?></textarea>
+                    </td>
+                    <td>
+                        <form method="post" action="panell_subhastador.php">
+                            <input type="hidden" name="product_id" value="<?= htmlspecialchars($producto['id_producte']); ?>">
+                            <select name="new_state" required>
+                                <option value="validat" <?= $producto['estat'] === 'validat' ? 'selected' : ''; ?>>Validat</option>
+                                <option value="rebutjat" <?= $producto['estat'] === 'rebutjat' ? 'selected' : ''; ?>>Rebutjat</option>
+                                <option value="assignat" <?= $producto['estat'] === 'assignat' ? 'selected' : ''; ?>>Assignat</option>
+                                <option value="venut" <?= $producto['estat'] === 'venut' ? 'selected' : ''; ?>>Venut</option>
+                            </select>
+                    </td>
+                    <td>
+                        <textarea name="message" placeholder="Escriu un missatge al venedor (opcional)" class="expandable"></textarea>
+                    </td>
+                    <td>
+                        <button type="submit" class="<?= strtolower(htmlspecialchars($producto['estat'])); ?>">Actualitzar</button>
+                        </form>
+                    </td>
                 </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($products as $producto): ?>
-                    <tr>
-                        <td>
-                            <img src="<?= isset($producto['imatge']) && !is_null($producto['imatge']) ? htmlspecialchars($producto['imatge']) : '../../assets/img/default_image.png'; ?>" alt="Imatge del producte">
-                        </td>
-                        <td><?= htmlspecialchars($producto['estat']); ?></td>
-                        <td><?= htmlspecialchars($producto['nom']); ?></td>
-                        <td>€<?= htmlspecialchars($producto['preu']); ?></td>
-                        <td><?= htmlspecialchars($producto['nom_usuari']); ?></td>
-                        <td>
-                            <textarea name="descripcio_llarga" class="expandable"><?= htmlspecialchars($producto['descripcio_llarga'] ?? ''); ?></textarea>
-                        </td>
-                        <td>
-                            <textarea name="descripcio_curta" class="expandable"><?= htmlspecialchars($producto['descripcio_curta'] ?? ''); ?></textarea>
-                        </td>
-                        <td>
-                            <form method="post" action="panell_subhastador.php">
-                                <input type="hidden" name="product_id" value="<?= htmlspecialchars($producto['id_producte']); ?>">
-                                <select name="new_state" required>
-                                    <option value="validat" <?= $producto['estat'] === 'validat' ? 'selected' : ''; ?>>Validat</option>
-                                    <option value="rebutjat" <?= $producto['estat'] === 'rebutjat' ? 'selected' : ''; ?>>Rebutjat</option>
-                                    <option value="assignat" <?= $producto['estat'] === 'assignat' ? 'selected' : ''; ?>>Assignat</option>
-                                    <option value="venut" <?= $producto['estat'] === 'venut' ? 'selected' : ''; ?>>Venut</option>
-                                </select>
-                        </td>
-                        <td>
-                            <textarea name="message" placeholder="Escriu un missatge al venedor (opcional)" class="expandable"></textarea>
-                        </td>
-                        <td>
-                            <button type="submit" class="<?= strtolower(htmlspecialchars($producto['estat'])); ?>">Actualitzar</button>
-                            </form>
-                        </td>
-                    </tr>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
-    </main>
-
-    <!-- Footer -->
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+</main>
 
 <?php include 'footer.php'; ?>
 
