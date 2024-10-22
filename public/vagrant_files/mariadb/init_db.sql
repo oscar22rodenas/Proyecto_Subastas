@@ -88,5 +88,5 @@ CREATE TABLE IF NOT EXISTS subhastes (
     data_hora DATETIME NOT NULL,
     descripcio VARCHAR(255) NOT NULL,
     subastador_id VARCHAR(50) NOT NULL,
-    FOREIGN KEY (id_usuari) REFERENCES usuari(id_usuari)
+    FOREIGN KEY (subastador_id) REFERENCES usuari(id_usuari)
     );
