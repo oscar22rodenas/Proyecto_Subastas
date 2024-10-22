@@ -29,19 +29,8 @@ if (isset($_POST['like_button'])) {
 </head>
 
 <body>
-    <header class="header">
-        <nav class="navbar">
-            <div class="logo">
-                <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
-            </div>
-            <ul class="navbar-menu">
-                <li><a href="../../index.php">Inici</a></li>
-                <li><a href="productes.php">Productes</a></li>
-                <li><a href="login.php" class="login-button">Inicia Sessió</a></li>
-                <li><a href="login.php" class="register-button">Registra't</a></li>
-            </ul>
-        </nav>
-    </header>
+
+    <?php include 'header.php'; ?>
 
     <!-- Main content -->
     <main class="products-main">
