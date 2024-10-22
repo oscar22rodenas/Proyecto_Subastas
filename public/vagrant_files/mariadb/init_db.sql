@@ -87,6 +87,6 @@ CREATE TABLE IF NOT EXISTS subhastes (
     id_subhastas SMALLINT(4) AUTO_INCREMENT PRIMARY KEY,
     data_hora DATETIME NOT NULL,
     descripcio VARCHAR(255) NOT NULL,
-    subastador_id VARCHAR(50) NOT NULL,
-    FOREIGN KEY (subastador_id) REFERENCES usuari(id_usuari)
+    subhastador_id SMALLINT(4) NOT NULL,
+    FOREIGN KEY (subhastador_id) REFERENCES usuari(id_usuari) ON DELETE CASCADE
     );
