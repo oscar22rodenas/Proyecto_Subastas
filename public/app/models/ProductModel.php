@@ -1,37 +1,89 @@
 <?php
-require_once '../config/db_connection.php';  // Reutilizando tu archivo de conexión
-
 class ProductModel {
     private $conn;
 
     public function __construct() {
-        global $conn; // Usamos la conexión global que viene de db_connection.php
+        // Conexión a la base de datos
+        require '../config/db_connection.php';
         $this->conn = $conn;
     }
 
-    // Obtener todos los productos validados
+    // Obtener todos los productos
     public function getProducts() {
-        $query = "SELECT * FROM producte WHERE estat = 'validat'";
-        $stmt = $this->conn->prepare($query);
+        $stmt = $this->conn->prepare("SELECT * FROM producte");
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    // Método para insertar un nuevo producto
-    public function insertProduct($nom, $descripcioCurta, $descripcioLlarga, $imatge, $preu, $observacions, $usuariId) {
-        $query = "INSERT INTO producte (nom, descripcio_curta, descripcio_llarga, foto, preu, estat, observacio_subhastador, usuari_id, rol_usuari) 
-                  VALUES (:nom, :descripcioCurta, :descripcioLlarga, :imatge, :preu, 'pendent', :observacions, :usuariId, 'venedor')";
-        $stmt = $this->conn->prepare($query);
-
-        // Asignar los parámetros
+    // Insertar un nuevo producto en la base de datos
+    public function insertProduct($nom, $descripcioCurta, $descripcioLlarga, $imatge, $preu, $observacions, $userId, $rol) {
+        $stmt = $this->conn->prepare("INSERT INTO producte (nom, descripcio_curta, descripcio_llarga, imatge, preu, observacions, usuari_id, rol)
+                                      VALUES (:nom, :descripcioCurta, :descripcioLlarga, :imatge, :preu, :observacions, :userId, :rol)");
         $stmt->bindParam(':nom', $nom);
         $stmt->bindParam(':descripcioCurta', $descripcioCurta);
         $stmt->bindParam(':descripcioLlarga', $descripcioLlarga);
         $stmt->bindParam(':imatge', $imatge);
         $stmt->bindParam(':preu', $preu);
         $stmt->bindParam(':observacions', $observacions);
-        $stmt->bindParam(':usuariId', $usuariId);
+        $stmt->bindParam(':userId', $userId);
+        $stmt->bindParam(':rol', $rol);
+        $stmt->execute();
+    }
 
-        return $stmt->execute();
+    // Verificar si el usuario ya ha dado "Me gusta" a un producto
+    public function hasLikedProduct($productId, $userId) {
+        $stmt = $this->conn->prepare("SELECT COUNT(*) as total_likes FROM likes_producte WHERE id_producte = :productId AND usuari_id = :userId");
+        $stmt->bindParam(':productId', $productId);
+        $stmt->bindParam(':userId', $userId);
+        $stmt->execute();
+        return $stmt->fetch(PDO::FETCH_ASSOC)['total_likes'] > 0;
+    }
+
+    // Añadir "Me gusta"
+    public function addLike($productId, $userId) {
+        $stmt = $this->conn->prepare("INSERT INTO likes_producte (id_producte, usuari_id) VALUES (:productId, :userId)");
+        $stmt->bindParam(':productId', $productId);
+        $stmt->bindParam(':userId', $userId);
+        $stmt->execute();
+    }
+
+    // Eliminar "Me gusta"
+    public function removeLike($productId, $userId) {
+        $stmt = $this->conn->prepare("DELETE FROM likes_producte WHERE id_producte = :productId AND usuari_id = :userId");
+        $stmt->bindParam(':productId', $productId);
+        $stmt->bindParam(':userId', $userId);
+        $stmt->execute();
+    }
+
+    // Obtener el número de "Me gusta" de un producto
+    public function getLikesCount($productId) {
+        $stmt = $this->conn->prepare("SELECT COUNT(*) as total_likes FROM likes_producte WHERE id_producte = :productId");
+        $stmt->bindParam(':productId', $productId);
+        $stmt->execute();
+        return $stmt->fetch(PDO::FETCH_ASSOC)['total_likes'];
+    }
+
+    // Obtener los productos por usuario
+    public function getProductsByUserId($userId) {
+        $stmt = $this->conn->prepare("SELECT * FROM producte WHERE usuari_id = :userId");
+        $stmt->bindParam(':userId', $userId);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    // Obtener todos los productos (para el subhastador)
+    public function getAllProducts() {
+        $stmt = $this->conn->prepare("SELECT * FROM producte");
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    // Actualizar el estado del producto
+    public function updateProductState($productId, $newState) {
+        $stmt = $this->conn->prepare("UPDATE producte SET estat = :newState WHERE id_producte = :productId");
+        $stmt->bindParam(':newState', $newState);
+        $stmt->bindParam(':productId', $productId);
+        $stmt->execute();
     }
 }
+?>

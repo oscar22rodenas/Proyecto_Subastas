@@ -1,9 +1,19 @@
 <?php
+session_start();
 require_once '../controllers/ProductController.php';
 require_once '../config/depuracio_config.php';
 
 $productController = new ProductController();
 $products = $productController->getProducts();
+
+// Manejar la acción de "Me gusta"
+if (isset($_POST['like_button'])) {
+    $productId = $_POST['product_id'];
+    $userId = $_SESSION['user_id'];
+    $productController->likeProduct($productId, $userId);
+    header('Location: productes.php'); // Redireccionar para evitar reenvío del formulario
+    exit;
+}
 ?>
 
 <!DOCTYPE html>
@@ -56,11 +66,21 @@ $products = $productController->getProducts();
                     <?php if (DEBUG_VISIBILITY_PRODUCT || $product['validat']): ?>
                         <div class="product-card">
                             <div class="product-image">
-                                <img src="<?= $product['foto']; ?>" alt="<?= $product['nom']; ?>">
+                                <img src="<?= htmlspecialchars($product['foto']); ?>" alt="<?= htmlspecialchars($product['nom']); ?>">
                             </div>
-                            <h2 class="titol-tercer"><?= $product['nom']; ?></h2>
-                            <p><?= $product['descripcio_curta']; ?></p>
-                            <p><?= $product['preu']; ?> €</p>
+                            <h2 class="titol-tercer"><?= htmlspecialchars($product['nom']); ?></h2>
+                            <p><?= htmlspecialchars($product['descripcio_curta']); ?></p>
+                            <p><?= htmlspecialchars($product['preu']); ?> €</p>
+                            <p>Me gusta: <?= $productController->getLikesCount($product['id_producte']); ?></p>
+
+                            <!-- Formulario para manejar "Me gusta" -->
+                            <form method="POST" action="productes.php">
+                                <input type="hidden" name="product_id" value="<?= htmlspecialchars($product['id_producte']); ?>">
+                                <button type="submit" name="like_button">
+                                    <!-- Mostrar si el usuario ya ha dado "Me gusta" o no -->
+                                    <?= $productController->hasLikedProduct($product['id_producte'], $_SESSION['user_id']) ? 'Quitar me gusta' : 'Me gusta'; ?>
+                                </button>
+                            </form>
                         </div>
                     <?php endif; ?>
                 <?php endforeach; ?>
