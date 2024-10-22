@@ -44,8 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <?php include 'header.php'; ?>
 
-    <!-- Formulario -->
-    <main class="form-section">
+    <main>
         <section class="form-section">
             <h1>Omple els Següents Camps:</h1>
 
@@ -77,7 +76,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </section>
     </main>
 
-    <!-- Footer -->
     <?php include 'footer.php'; ?>
 
     <script src="../../assets/js/formulari-producte.js?v=1"></script>

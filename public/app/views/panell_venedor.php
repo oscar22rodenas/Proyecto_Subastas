@@ -56,7 +56,6 @@ $products = $venedorController->getProductsByVenedor($venedorId);
         </section>
     </main>
 
-    <!-- Footer -->
     <?php include 'footer.php'; ?>
 
 </body>

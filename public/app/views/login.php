@@ -50,7 +50,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     <?php include 'header.php'; ?>
 
-    <!-- Login Form -->
     <main class="form">
         <section class="login-section">
             <h1>Introdueix el Teu Usuari i Password</h1>
@@ -70,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             </form>
         </section>
     </main>
-    <!-- Footer -->
+
     <?php include 'footer.php'; ?>
 
 </body>

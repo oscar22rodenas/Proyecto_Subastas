@@ -48,7 +48,6 @@ $messages = $venedorController->getMessagesByVendedor($venedorId);
         <?php endif; ?>
     </section>
 
-    <!-- Footer -->
     <?php include 'footer.php'; ?>
 
 </body>

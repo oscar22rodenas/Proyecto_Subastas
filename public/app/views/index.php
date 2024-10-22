@@ -27,7 +27,6 @@ if (isset($_SESSION['loggedin']) && $_SESSION['rol'] == 'venedor') {
 
     <?php include 'header.php'; ?>
 
-    <!-- Main content -->
     <main>
         <section class="main-section">
             <div class="main-image">
@@ -47,8 +46,6 @@ if (isset($_SESSION['loggedin']) && $_SESSION['rol'] == 'venedor') {
             </div>
         </section>
     </main>
-
-    <!-- Footer -->
 
     <?php include 'footer.php'; ?>
 

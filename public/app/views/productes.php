@@ -17,7 +17,7 @@ if (isset($_POST['like_button'])) {
 ?>
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ca">
 
 <head>
     <meta charset="UTF-8">
@@ -32,7 +32,6 @@ if (isset($_POST['like_button'])) {
 
     <?php include 'header.php'; ?>
 
-    <!-- Main content -->
     <main class="products-main">
         <section class="products-section">
             <h1>Productes</h1>
@@ -77,10 +76,8 @@ if (isset($_POST['like_button'])) {
         </section>
     </main>
 
-    <!-- Footer -->
     <?php include 'footer.php'; ?>
 
-    <!-- Enlace al archivo JavaScript externo -->
     <script src="../../assets/js/product-filter.js"></script>
 
 </body>
