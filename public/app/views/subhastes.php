@@ -52,7 +52,7 @@ try {
                 <tr>
                     <td><?php echo htmlspecialchars($subhasta['data_hora']); ?></td>
                     <td><?php echo htmlspecialchars($subhasta['descripcio']); ?></td>
-                    <td><?php echo htmlspecialchars($subhasta['username_subhastador']); ?></td>
+                    <td><?php echo htmlspecialchars($subhasta['subhastador_id']); ?></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>
