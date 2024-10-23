@@ -25,7 +25,7 @@ CREATE TABLE IF NOT EXISTS producte (
     nom VARCHAR(100) NOT NULL,
     descripcio_curta VARCHAR(255) NOT NULL,
     descripcio_llarga VARCHAR(1000) NOT NULL,
-    foto VARCHAR(200) NOT NULL,
+    imatge VARCHAR(200) NOT NULL,
     preu DOUBLE NOT NULL,
     estat ENUM('pendent', 'validat', 'rebutjat', 'assignat', 'venut') DEFAULT 'pendent',
     observacio_subhastador VARCHAR(255),
