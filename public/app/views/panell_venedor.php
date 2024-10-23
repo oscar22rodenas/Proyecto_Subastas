@@ -11,11 +11,8 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['rol'] !== 'venedor') {
 $venedorId = $_SESSION['user_id']; // Obtener el ID del vendedor actual desde la sesión
 $venedorController = new VenedorController();
 $products = $venedorController->getProductsByVenedor($venedorId);
-$messages = $venedorController->getMessagesByVenedor($venedorId);
 
 ?>
-
-
 
 <!DOCTYPE html>
 <html lang="ca">
@@ -31,8 +28,10 @@ $messages = $venedorController->getMessagesByVenedor($venedorId);
 
 <body>
 
+    <!-- Header -->
     <?php include 'header.php'; ?>
 
+    <!-- Productos -->
     <main class="product-main">
         <section class="product-section">
             <?php if (count($products) > 0): ?>
@@ -59,6 +58,7 @@ $messages = $venedorController->getMessagesByVenedor($venedorId);
         </section>
     </main>
 
+    <!-- Footer -->
     <?php include 'footer.php'; ?>
 
 </body>

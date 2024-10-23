@@ -27,7 +27,7 @@ $messages = $venedorController->getMessagesByVendedor($venedorId);
 </head>
 
 <body>
-
+    <!-- Header -->
     <?php include 'header.php'; ?>
 
     <section class="message-section">
@@ -47,9 +47,8 @@ $messages = $venedorController->getMessagesByVendedor($venedorId);
             <p>No tens missatges.</p>
         <?php endif; ?>
     </section>
-
+    <!-- Footer -->
     <?php include 'footer.php'; ?>
-
 </body>
 
 </html>

@@ -1,9 +1,9 @@
-<?php 
+<?php
 require_once '../controllers/SubhastadorController.php';
 require_once '../config/db_connection.php';
-require_once '../controllers/ordenar_productes.php';
 session_start();
 
+// Verificar si el usuario ha iniciado sesión y es un subhastador
 if (!isset($_SESSION['loggedin']) || $_SESSION['rol'] !== 'subhastador') {
     header('Location: ../../index.php');
     exit;
@@ -11,20 +11,11 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['rol'] !== 'subhastador') {
 
 $subhastadorController = new SubhastadorController($conn);
 
+// Obtener el estado seleccionado del filtro
 $estadoFiltro = isset($_POST['estatFilter']) ? $_POST['estatFilter'] : '';
 
-$order = isset($_GET['order']) ? $_GET['order'] : '';
-$direction = isset($_GET['direction']) ? $_GET['direction'] : 'asc';
-
+// Llamar al método del controlador para obtener productos según el estado
 $products = $subhastadorController->getProductsUserName($estadoFiltro);
-
-// Añadir el número de "Me gusta" a cada producto
-foreach ($products as &$producto) {
-    $producto['likes'] = $subhastadorController->getLikesCount($producto['id_producte']);
-}
-
-// Ordenar los productos según el criterio seleccionado (precio o me gusta)
-$products = ordenarProductos($products, $order, $direction);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['product_id'], $_POST['new_state'], $_POST['message'])) {
@@ -52,6 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <body>
 
+    <!-- Header -->
     <?php include 'header.php'; ?>
 
     <section class="filter-section-container">
@@ -79,34 +71,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <th>Imatge</th>
                     <th>Estat</th>
                     <th>Nom</th>
-                    <th class="order-filter">Preu
-                        <?php if ($order === 'price' && $direction === 'asc'): ?>
-                            <a class="order-filter-button" href="?order=price&direction=desc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↓</a>
-                        <?php elseif ($order === 'price' && $direction === 'desc'): ?>
-                            <a class="order-filter-button" href="?order=price&direction=asc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↑</a>
-                        <?php else: ?>
-                            <a class="order-filter-button" href="?order=price&direction=asc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↑</a>
-                            <a class="order-filter-button" href="?order=price&direction=desc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↓</a>
-                        <?php endif; ?>
-                    </th>
+                    <th>Preu</th>
                     <th>Pujat per</th>
-                    <th class="order-filter">Me gusta
-                        <?php if ($order === 'likes' && $direction === 'asc'): ?>
-                            <a href="?order=likes&direction=desc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↓</a>
-                        <?php elseif ($order === 'likes' && $direction === 'desc'): ?>
-                            <a href="?order=likes&direction=asc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↑</a>
-                        <?php else: ?>
-                            <a href="?order=likes&direction=asc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↑</a>
-                            <a href="?order=likes&direction=desc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↓</a>
-                        <?php endif; ?>
-                    </th>
                     <th>Descripció Llarga</th>
                     <th>Descripció Curta</th>
                     <th>Nou Estat</th>
                     <th>Missatge</th>
                     <th>Acció</th>
-                    <!-- Nueva columna de Subastas -->
-                    <th>Subastas</th>
                 </tr>
             </thead>
             <tbody>
@@ -119,7 +90,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <td><?= htmlspecialchars($producto['nom']); ?></td>
                         <td>€<?= htmlspecialchars($producto['preu']); ?></td>
                         <td><?= htmlspecialchars($producto['nom_usuari']); ?></td>
-                        <td><?= htmlspecialchars($producto['likes']); ?></td> <!-- Mostrando los "Me gusta" -->
                         <td>
                             <textarea name="descripcio_llarga" class="expandable"><?= htmlspecialchars($producto['descripcio_llarga'] ?? ''); ?></textarea>
                         </td>
@@ -143,25 +113,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <button type="submit" class="<?= strtolower(htmlspecialchars($producto['estat'])); ?>">Actualitzar</button>
                             </form>
                         </td>
-                        <!-- Nueva columna para Subastas: Solo muestra el desplegable si el estado es 'validat' -->
-                        <td>
-                            <?php if ($producto['estat'] === 'validat'): ?>
-                                <select name="subasta">
-                                    <!-- Aquí irían las opciones de subastas -->
-                                    <!--<option value="subasta1">Subasta 1</option>
-                                    <option value="subasta2">Subasta 2</option>
-                                    <option value="subasta3">Subasta 3</option> -->
-                                </select>
-                            <?php else: ?>
-                                No disponible
-                            <?php endif; ?>
-                        </td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
         </table>
     </main>
 
+    <!-- Footer -->
     <?php include 'footer.php'; ?>
 
 </body>

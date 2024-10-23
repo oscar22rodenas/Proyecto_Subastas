@@ -36,7 +36,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 <!DOCTYPE html>
 <html lang="ca">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -45,11 +44,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <link rel="stylesheet" href="../../assets/css/login.css">
     <link rel="stylesheet" href="../../assets/css/footer.css">
 </head>
-
 <body>
-
+<!-- Header -->
     <?php include 'header.php'; ?>
-
+    <!-- Login Form -->
     <main class="form">
         <section class="login-section">
             <h1>Introdueix el Teu Usuari i Password</h1>
@@ -69,9 +67,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             </form>
         </section>
     </main>
-
+<!-- Footer -->
     <?php include 'footer.php'; ?>
 
 </body>
-
 </html>
