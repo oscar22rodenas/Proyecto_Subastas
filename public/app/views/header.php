@@ -18,7 +18,7 @@
                 <?php elseif ($_SESSION['rol'] == 'venedor'): ?>
                     <li><a href="formulari_producte.php">Pujar Producte</a></li>
                     <li><a href="panell_venedor.php">Panell del Venedor</a></li>
-                    <li><a href="missatges.php">Missatges (<?= count($messages) ?>)</a></li>
+                    <li><a href="missatges.php">Missatges (<?= isset($messages) ? count($messages) : 0 ?>)</a></li>
                 <?php endif; ?>
             <?php endif; ?>
             <div class="auth">
