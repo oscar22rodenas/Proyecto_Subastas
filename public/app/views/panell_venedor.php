@@ -11,8 +11,11 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['rol'] !== 'venedor') {
 $venedorId = $_SESSION['user_id']; // Obtener el ID del vendedor actual desde la sesión
 $venedorController = new VenedorController();
 $products = $venedorController->getProductsByVenedor($venedorId);
+$messages = $venedorController->getMessagesByVenedor($venedorId);
 
 ?>
+
+
 
 <!DOCTYPE html>
 <html lang="ca">
