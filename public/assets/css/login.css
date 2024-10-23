@@ -53,19 +53,7 @@ button {
 .login-section .login-button {
     background-color: #0c9e3d; /* Verde */
     color: white;
-}
-
-.login-section .login-button:hover {
-    background-color: #097b2f;
-}
-
-/* Reset Password Button */
-.login-section .reset-password-button {
-    background-color: white;
-    color: black;
-    border: 2px solid black;
-}
-
-.login-section .reset-password-button:hover {
-    background-color: #f0f0f0;
+    &:hover{
+        background-color: #0e692c;
+    }
 }
