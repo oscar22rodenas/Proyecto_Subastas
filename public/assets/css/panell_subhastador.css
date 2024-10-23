@@ -147,11 +147,19 @@ textarea.expandable:focus {
   .order-filter a:hover {
     color: #f2ffff;
     background-color: transparent;
-    text-decoration: underline;
+    text-decoration: none;
   }
   
   .order-filter a:active {
     color: #f2ffff;
     background-color: transparent;
-    text-decoration: underline;
+    text-decoration: none;
   }
+
+
+  .order-filter-button{
+    font-size: 16px;
+    text-decoration: none;
+  }
+
+  

@@ -32,7 +32,7 @@ class ProductModel {
 
     // Verificar si el usuario ya ha dado "Me gusta" a un producto
     public function hasLikedProduct($productId, $userId) {
-        $stmt = $this->conn->prepare("SELECT COUNT(*) as total_likes FROM likes_producte WHERE id_producte = :productId AND usuari_id = :userId");
+        $stmt = $this->conn->prepare("SELECT COUNT(*) as total_likes FROM likes_producte WHERE producte_id = :productId AND usuari_id = :userId");
         $stmt->bindParam(':productId', $productId);
         $stmt->bindParam(':userId', $userId);
         $stmt->execute();
@@ -41,7 +41,7 @@ class ProductModel {
 
     // Añadir "Me gusta"
     public function addLike($productId, $userId) {
-        $stmt = $this->conn->prepare("INSERT INTO likes_producte (id_producte, usuari_id) VALUES (:productId, :userId)");
+        $stmt = $this->conn->prepare("INSERT INTO likes_producte (producte_id, usuari_id) VALUES (:productId, :userId)");
         $stmt->bindParam(':productId', $productId);
         $stmt->bindParam(':userId', $userId);
         $stmt->execute();
@@ -49,7 +49,7 @@ class ProductModel {
 
     // Eliminar "Me gusta"
     public function removeLike($productId, $userId) {
-        $stmt = $this->conn->prepare("DELETE FROM likes_producte WHERE id_producte = :productId AND usuari_id = :userId");
+        $stmt = $this->conn->prepare("DELETE FROM likes_producte WHERE producte_id = :productId AND usuari_id = :userId");
         $stmt->bindParam(':productId', $productId);
         $stmt->bindParam(':userId', $userId);
         $stmt->execute();
@@ -57,7 +57,7 @@ class ProductModel {
 
     // Obtener el número de "Me gusta" de un producto
     public function getLikesCount($productId) {
-        $stmt = $this->conn->prepare("SELECT COUNT(*) as total_likes FROM likes_producte WHERE id_producte = :productId");
+        $stmt = $this->conn->prepare("SELECT COUNT(*) as total_likes FROM likes_producte WHERE producte_id = :productId");
         $stmt->bindParam(':productId', $productId);
         $stmt->execute();
         return $stmt->fetch(PDO::FETCH_ASSOC)['total_likes'];
@@ -80,7 +80,7 @@ class ProductModel {
 
     // Actualizar el estado del producto
     public function updateProductState($productId, $newState) {
-        $stmt = $this->conn->prepare("UPDATE producte SET estat = :newState WHERE id_producte = :productId");
+        $stmt = $this->conn->prepare("UPDATE producte SET estat = :newState WHERE producte_id = :productId");
         $stmt->bindParam(':newState', $newState);
         $stmt->bindParam(':productId', $productId);
         $stmt->execute();

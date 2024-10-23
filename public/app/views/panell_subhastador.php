@@ -1,7 +1,7 @@
-<?php
+<?php 
 require_once '../controllers/SubhastadorController.php';
 require_once '../config/db_connection.php';
-require_once 'ordernar_productes.php';
+require_once '../controllers/ordenar_productes.php';
 session_start();
 
 if (!isset($_SESSION['loggedin']) || $_SESSION['rol'] !== 'subhastador') {
@@ -81,12 +81,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <th>Nom</th>
                     <th class="order-filter">Preu
                         <?php if ($order === 'price' && $direction === 'asc'): ?>
-                            <a href="?order=price&direction=desc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↓</a>
+                            <a class="order-filter-button" href="?order=price&direction=desc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↓</a>
                         <?php elseif ($order === 'price' && $direction === 'desc'): ?>
-                            <a href="?order=price&direction=asc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↑</a>
+                            <a class="order-filter-button" href="?order=price&direction=asc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↑</a>
                         <?php else: ?>
-                            <a href="?order=price&direction=asc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↑</a>
-                            <a href="?order=price&direction=desc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↓</a>
+                            <a class="order-filter-button" href="?order=price&direction=asc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↑</a>
+                            <a class="order-filter-button" href="?order=price&direction=desc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↓</a>
                         <?php endif; ?>
                     </th>
                     <th>Pujat per</th>
@@ -105,6 +105,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <th>Nou Estat</th>
                     <th>Missatge</th>
                     <th>Acció</th>
+                    <!-- Nueva columna de Subastas -->
+                    <th>Subastas</th>
                 </tr>
             </thead>
             <tbody>
@@ -140,6 +142,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <td>
                             <button type="submit" class="<?= strtolower(htmlspecialchars($producto['estat'])); ?>">Actualitzar</button>
                             </form>
+                        </td>
+                        <!-- Nueva columna para Subastas: Solo muestra el desplegable si el estado es 'validat' -->
+                        <td>
+                            <?php if ($producto['estat'] === 'validat'): ?>
+                                <select name="subasta">
+                                    <!-- Aquí irían las opciones de subastas -->
+                                    <!--<option value="subasta1">Subasta 1</option>
+                                    <option value="subasta2">Subasta 2</option>
+                                    <option value="subasta3">Subasta 3</option> -->
+                                </select>
+                            <?php else: ?>
+                                No disponible
+                            <?php endif; ?>
                         </td>
                     </tr>
                 <?php endforeach; ?>
