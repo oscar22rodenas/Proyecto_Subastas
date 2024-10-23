@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS producte (
     imatge VARCHAR(200) NOT NULL,
     preu DOUBLE NOT NULL,
     estat ENUM('pendent', 'validat', 'rebutjat', 'assignat', 'venut') DEFAULT 'pendent',
-    observacio_subhastador VARCHAR(255),
+    observacions VARCHAR(255),
     usuari_id SMALLINT(4),
     rol_usuari ENUM('comprador', 'venedor') NOT NULL,
     FOREIGN KEY (usuari_id) REFERENCES usuari(id_usuari)
@@ -75,7 +75,7 @@ INSERT INTO usuari (nom, cognom, correu, contrasenya, data_registre, nom_usuari,
 ('subhastador', '3', 'subhastador@copernic.cat', 'subhastador', NOW(), 'subhastador', 'subhastador');
 
 -- Insertar productos en la tabla producte
-INSERT INTO producte (nom, descripcio_curta, descripcio_llarga, foto, preu, estat, observacio_subhastador, usuari_id, rol_usuari) VALUES
+INSERT INTO producte (nom, descripcio_curta, descripcio_llarga, imatge, preu, estat, observacions, usuari_id, rol_usuari) VALUES
 ('Telèfon Intel·ligent', 'Telèfon amb càmera de 48 MP', 'Un smartphone d ultima generació amb 128GB d emmagatzematge i càmera de 48MP.', '../../vagrant_files/images/telefono_inteligente.png', 299.99, 'pendent', 'Opcional', 1, 'venedor'),
 ('Portàtil Gaming', 'Portàtil amb targeta gràfica dedicada', 'Portàtil d alt rendiment amb processador i7, 16GB de RAM i targeta gràfica GTX 1650.', '../../vagrant_files/images/portatil_gaming.png', 899.99, 'pendent', 'Opcional', 2, 'venedor'),
 ('Auriculars Bluetooth', 'Auriculars sense fils amb cancel·lació de soroll', 'Auriculars sense fils amb bateria de 20 hores i cancel·lació activa de soroll.', '../../vagrant_files/images/auriculares_bluetooth.png', 79.99, 'pendent', 'Opcional', 1, 'venedor'),
