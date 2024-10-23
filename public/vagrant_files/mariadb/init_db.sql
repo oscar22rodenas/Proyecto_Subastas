@@ -45,9 +45,9 @@ CREATE TABLE IF NOT EXISTS missatges (
     missatge TEXT,
     estat VARCHAR(50),
     data_hora TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (producto_id) REFERENCES producte(id_producte),
-    FOREIGN KEY (vendedor_id) REFERENCES usuari(id_usuari),
-    FOREIGN KEY (subastador_id) REFERENCES usuari(id_usuari)
+    FOREIGN KEY (producte_id) REFERENCES producte(id_producte),
+    FOREIGN KEY (venedor_id) REFERENCES usuari(id_usuari),
+    FOREIGN KEY (subhastador_id) REFERENCES usuari(id_usuari)
     );
 
 -- Taula de Likes
