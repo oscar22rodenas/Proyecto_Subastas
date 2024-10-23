@@ -1,0 +1,59 @@
+/* 4.2 Tipografía */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    background-color: #f5f5f5;
+}
+
+/* Main Section */
+.main-section {
+    padding: 20px;
+    text-align: center;
+}
+
+.main-section .main-image img {
+    width: 100%;
+    height: auto;
+}
+
+.main-section h1{
+    font-size: 32px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: bold;
+    color: #2C3E50;
+}
+
+.main-section p{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #2C3E50;
+}
+
+/* Secondary Section */
+.secondary-section {
+    padding: 40px;
+    background-color: #F4F4F4;
+    text-align: center;
+}
+.secondary-section h2 {
+    font-size: 24px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: normal;
+    color: #2C3E50;
+}
+    
+.secondary-content {
+    justify-content: center;
+    align-items: center;
+}
+.secondary-content p{
+    font-size: 16px;
+    line-height: 1.5;
+    color: #2C3E50;
+}
+
+

@@ -1,0 +1,74 @@
+-- Eliminar la base de datos si existe
+DROP DATABASE IF EXISTS deal_cash;
+
+-- Crear la base de datos solo si no existe
+CREATE DATABASE IF NOT EXISTS deal_cash;
+
+-- Usar la base de datos recién creada
+USE deal_cash;
+
+-- Crear la tabla 'usuari' solo si no existe
+CREATE TABLE IF NOT EXISTS usuari (
+    id_usuari SMALLINT(4) AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(50) NOT NULL,
+    cognom VARCHAR(50) NOT NULL,
+    correu VARCHAR(100) NOT NULL UNIQUE,
+    contrasenya VARCHAR(50) NOT NULL,
+    data_registre DATETIME NOT NULL,
+    nom_usuari VARCHAR(50) NOT NULL UNIQUE,
+    rol ENUM('comprador', 'venedor', 'subhastador') NOT NULL -- Agregar columna para roles
+    );
+
+-- Crear la tabla 'producte' solo si no existe
+CREATE TABLE IF NOT EXISTS producte (
+    id_producte SMALLINT(4) AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(100) NOT NULL,
+    descripcio_curta VARCHAR(255) NOT NULL,
+    descripcio_llarga VARCHAR(1000) NOT NULL,
+    foto VARCHAR(200) NOT NULL,
+    preu DOUBLE NOT NULL,
+    estat ENUM('pendent', 'validat', 'rebutjat', 'assignat', 'venut') DEFAULT 'pendent',
+    observacio_subhastador VARCHAR(255),
+    usuari_id SMALLINT(4),
+    rol_usuari ENUM('comprador', 'venedor') NOT NULL,
+    FOREIGN KEY (usuari_id) REFERENCES usuari(id_usuari)
+    ON DELETE SET NULL
+    ON UPDATE CASCADE
+    );
+
+-- Crear la tabla 'mensajes' para almacenar mensajes de subhastadores a vendedores
+CREATE TABLE IF NOT EXISTS mensajes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    producto_id SMALLINT(4),
+    vendedor_id SMALLINT(4),
+    subastador_id SMALLINT(4),
+    mensaje TEXT,
+    estado VARCHAR(50),
+    fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (producto_id) REFERENCES producte(id_producte),
+    FOREIGN KEY (vendedor_id) REFERENCES usuari(id_usuari),
+    FOREIGN KEY (subastador_id) REFERENCES usuari(id_usuari)
+    );
+
+-- Insertar usuarios en la tabla usuari
+INSERT INTO usuari (nom, cognom, correu, contrasenya, data_registre, nom_usuari, rol) VALUES
+('venedor1', '1', 'venedor1@copernic.cat', 'venedor1', NOW(), 'venedor1', 'venedor'),
+('venedor2', '2', 'venedor2@copernic.cat', 'venedor2', NOW(), 'venedor2', 'venedor'),
+('subhastador', '3', 'subhastador@copernic.cat', 'subhastador', NOW(), 'subhastador', 'subhastador');
+
+-- Insertar productos en la tabla producte
+INSERT INTO producte (nom, descripcio_curta, descripcio_llarga, foto, preu, estat, observacio_subhastador, usuari_id, rol_usuari) VALUES
+('Telèfon Intel·ligent', 'Telèfon amb càmera de 48 MP', 'Un smartphone d ultima generació amb 128GB d emmagatzematge i càmera de 48MP.', '../../vagrant_files/images/telefono_inteligente.png', 299.99, 'pendent', 'Opcional', 1, 'venedor'),
+('Portàtil Gaming', 'Portàtil amb targeta gràfica dedicada', 'Portàtil d alt rendiment amb processador i7, 16GB de RAM i targeta gràfica GTX 1650.', '../../vagrant_files/images/portatil_gaming.png', 899.99, 'pendent', 'Opcional', 2, 'venedor'),
+('Auriculars Bluetooth', 'Auriculars sense fils amb cancel·lació de soroll', 'Auriculars sense fils amb bateria de 20 hores i cancel·lació activa de soroll.', '../../vagrant_files/images/auriculares_bluetooth.png', 79.99, 'pendent', 'Opcional', 1, 'venedor'),
+('Càmera Reflex', 'Càmera de 24MP amb lents intercanviables', 'Càmera rèflex digital amb 24 megapíxels i capacitat de gravació 4K.', '../../vagrant_files/images/camara_reflex.png', 499.99, 'pendent', 'Opcional', 3, 'venedor'),
+('Smartwatch', 'Rellotge intel·ligent amb monitor de ritme cardíac', 'Rellotge intel·ligent amb GPS, monitor de ritme cardíac i seguiment d activitats.', '../../vagrant_files/images/smartwatch.png', 149.99, 'pendent', 'Opcional', 2, 'venedor'),
+('Màquina d Escriure Vintage', 'Màquina d escriure Underwood', 'Antiga màquina d escriure Underwood de 1920, en excel·lent estat de conservació.', '../../vagrant_files/images/maquina_escribir_vintage.png', 350.00, 'validat', 'Producte validat.', 1, 'venedor'),
+('Rellotge de butxaca antic', 'Rellotge de butxaca de plata', 'Rellotge de butxaca fet a mà en plata, datat en 1885 amb gravats intrincats.', '../../vagrant_files/images/reloj_bolsillo_antiguo.png', 1200.00, 'validat', 'Producte validat.', 2, 'venedor'),
+('Disc de Vinil The Beatles', 'Edat limitada de l àlbum Abbey Road', 'Vinil original d Abbey Road, llançat en 1969, edició limitada en perfecte estat.', '../../vagrant_files/images/vinilo_beatles_abbey_road.png', 200.00, 'validat', 'Producte validat.', 2, 'venedor'),
+('Cartell Publicitari Art Nouveau', 'Cartell de Mucha de 1898', 'Cartell original d Alphonse Mucha de 1898, emmarcat i preservat en condicions òptimes.', '../../vagrant_files/images/cartel_mucha_art_nouveau.png', 2500.00, 'validat', 'Producte validat.', 3, 'venedor'),
+('Espasa Samurai Antiga', 'Katana de l era Edo', 'Katana original de la era Edo (1603-1868), amb empunyadura decorada i fulla forjada a mà.', '../../vagrant_files/images/katana_era_edo.png', 10000.00, 'validat', 'Producte validat.', 1, 'venedor'),
+('Gerro de Porcellana Xinesa', 'Gerro xinès de la dinastia Ming', 'Gerro de porcellana original de la dinastia Ming (1368-1644), amb motius florals pintats a mà.', '../../vagrant_files/images/jarron_porcelana_ming.png', 15000.00, 'validat', 'Producte validat.', 2, 'venedor'),
+('Pòster de Pel·lícula Casablanca', 'Pòster original de Casablanca', 'Pòster original de la pel·lícula Casablanca de 1942, una autèntica peça de col·lecció cinematogràfica.', '../../vagrant_files/images/poster_casablanca.png', 3000.00, 'validat', 'Producte validat.', 3, 'venedor'),
+('Cadira de Disseny Eames', 'Cadira original de Charles i Ray Eames', 'Cadira de disseny clàssic de 1956, feta de fusta contraplacada i cuir, peça icònica del disseny modern.', '../../vagrant_files/images/silla_eames.png', 2500.00, 'validat', 'Producte validat.', 1, 'venedor');
+

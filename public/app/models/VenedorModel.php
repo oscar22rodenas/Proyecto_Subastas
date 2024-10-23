@@ -1,0 +1,35 @@
+<?php
+require_once __DIR__ . '/../config/db_connection.php';
+
+class VenedorModel {
+    private $conn;
+
+    public function __construct() {
+        global $conn; // Usamos la conexión global que viene de db_connection.php
+        $this->conn = $conn;
+    }
+
+    // Obtener productos del vendedor por el ID de usuario
+    public function getProductsByVenedor($venedorId) {
+        $query = "SELECT * FROM producte WHERE usuari_id = :venedorId";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(':venedorId', $venedorId);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    // Método para obtener los mensajes de los productos del vendedor
+    public function getMessagesByVenedor($vendedorId) {
+        $query = "
+            SELECT m.mensaje, m.estado, m.fecha, p.nom AS product_name
+            FROM mensajes m
+            JOIN producte p ON m.producto_id = p.id_producte
+            WHERE m.vendedor_id = :vendedorId
+        ";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(':vendedorId', $vendedorId);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+}
+?>

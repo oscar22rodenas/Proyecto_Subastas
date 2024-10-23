@@ -1,0 +1,32 @@
+@startchen
+left to right direction
+
+entity Usuari {
+  Id : SMALLINT <<key>>
+  Nom : VARCHAR
+  Cognom : VARCHAR
+  Correu : VARCHAR
+  Contrasenya : VARCHAR
+  Data_Registre : DATETIME
+  Nom_Usuari : VARCHAR
+}
+
+entity Producte {
+  Id : SMALLINT <<key>>
+  Nom : VARCHAR
+  Descripcio_curta : VARCHAR
+  Descripcio_llarga : VARCHAR
+  Foto : VARCHAR
+  Preu : DOUBLE
+  Estat : ENUM
+  Usuari_Id : SMALLINT
+  Rol_Usuari : ENUM
+}
+
+relationship Interactua {
+}
+
+Usuari -1- Interactua
+Interactua -N- Producte
+
+@endchen
