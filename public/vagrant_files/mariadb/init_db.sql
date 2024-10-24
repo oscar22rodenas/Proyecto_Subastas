@@ -36,17 +36,16 @@ CREATE TABLE IF NOT EXISTS producte (
     ON UPDATE CASCADE
     );
 
--- Crear la tabla 'mensajes' para almacenar mensajes de subhastadores a vendedores
 CREATE TABLE IF NOT EXISTS missatge (
     id_missatge INT AUTO_INCREMENT PRIMARY KEY,
     producte_id SMALLINT(4),
     venedor_id SMALLINT(4),
     missatge TEXT,
+    estat VARCHAR(50),
     data_hora TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (producte_id) REFERENCES producte(id_producte),
-    FOREIGN KEY (venedor_id) REFERENCES usuari(id_usuari),
+    FOREIGN KEY (venedor_id) REFERENCES usuari(id_usuari)
     );
-
     
 -- Taula de Likes
 CREATE TABLE IF NOT EXISTS likes_producte (
