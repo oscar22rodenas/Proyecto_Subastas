@@ -1,4 +1,8 @@
 <?php
+if (session_status() == PHP_SESSION_NONE) {
+    session_start();
+}
+
 require_once '../controllers/ProductController.php';
 require_once '../config/depuracio_config.php';
 
@@ -19,48 +23,48 @@ $products = $productController->getProducts();
 </head>
 
 <body>
-    <!-- Header -->
-    <?php include 'header.php'; ?>
-    <!-- Main content -->
-    <main class="products-main">
-        <section class="products-section">
-            <h1>Productes</h1>
-            <!-- Buscador y Filtro -->
-            <section class="filter-section">
-                <input type="text" id="searchBar" placeholder="Buscar producto...">
+<!-- Header -->
+<?php include 'header.php'; ?>
+<!-- Main content -->
+<main class="products-main">
+    <section class="products-section">
+        <h1>Productes</h1>
+        <!-- Buscador y Filtro -->
+        <section class="filter-section">
+            <input type="text" id="searchBar" placeholder="Buscar producto...">
 
-                <select id="priceFilter">
-                    <option value="">Filtrar por precio</option>
-                    <option value="0-50">0 - 50 €</option>
-                    <option value="50-100">50 - 100 €</option>
-                    <option value="100-200">100 - 200 €</option>
-                </select>
+            <select id="priceFilter">
+                <option value="">Filtrar por precio</option>
+                <option value="0-50">0 - 50 €</option>
+                <option value="50-100">50 - 100 €</option>
+                <option value="100-200">100 - 200 €</option>
+            </select>
 
-                <button onclick="filterProducts()">Aplicar Filtros</button>
-            </section>
-
-            <div class="product-flex">
-                <?php foreach ($products as $product): ?>
-                    <?php if (DEBUG_VISIBILITY_PRODUCT || $product['validat']): ?>
-                        <div class="product-card">
-                            <div class="product-image">
-                                <img src="<?= $product['foto']; ?>" alt="<?= $product['nom']; ?>">
-                            </div>
-                            <h2 class="titol-tercer"><?= $product['nom']; ?></h2>
-                            <p><?= $product['descripcio_curta']; ?></p>
-                            <p><?= $product['preu']; ?> €</p>
-                        </div>
-                    <?php endif; ?>
-                <?php endforeach; ?>
-            </div>
+            <button onclick="filterProducts()">Aplicar Filtros</button>
         </section>
-    </main>
 
-    <!-- Footer -->
-    <?php include 'footer.php'; ?>
+        <div class="product-flex">
+            <?php foreach ($products as $product): ?>
+                <?php if (DEBUG_VISIBILITY_PRODUCT || $product['validat']): ?>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="<?= $product['foto']; ?>" alt="<?= $product['nom']; ?>">
+                        </div>
+                        <h2 class="titol-tercer"><?= $product['nom']; ?></h2>
+                        <p><?= $product['descripcio_curta']; ?></p>
+                        <p><?= $product['preu']; ?> €</p>
+                    </div>
+                <?php endif; ?>
+            <?php endforeach; ?>
+        </div>
+    </section>
+</main>
 
-    <!-- Enlace al archivo JavaScript externo -->
-    <script src="../../assets/js/script.js"></script>
+<!-- Footer -->
+<?php include 'footer.php'; ?>
+
+<!-- Enlace al archivo JavaScript externo -->
+<script src="../../assets/js/script.js"></script>
 
 </body>
 

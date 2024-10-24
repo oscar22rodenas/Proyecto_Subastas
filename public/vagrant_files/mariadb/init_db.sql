@@ -37,17 +37,32 @@ CREATE TABLE IF NOT EXISTS producte (
     );
 
 -- Crear la tabla 'mensajes' para almacenar mensajes de subhastadores a vendedores
-CREATE TABLE IF NOT EXISTS mensajes (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    producto_id SMALLINT(4),
-    vendedor_id SMALLINT(4),
-    subastador_id SMALLINT(4),
-    mensaje TEXT,
-    estado VARCHAR(50),
-    fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (producto_id) REFERENCES producte(id_producte),
-    FOREIGN KEY (vendedor_id) REFERENCES usuari(id_usuari),
-    FOREIGN KEY (subastador_id) REFERENCES usuari(id_usuari)
+CREATE TABLE IF NOT EXISTS missatge (
+    id_missatge INT AUTO_INCREMENT PRIMARY KEY,
+    producte_id SMALLINT(4),
+    venedor_id SMALLINT(4),
+    missatge TEXT,
+    data_hora TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (producte_id) REFERENCES producte(id_producte),
+    FOREIGN KEY (venedor_id) REFERENCES usuari(id_usuari),
+    );
+
+    
+-- Taula de Likes
+CREATE TABLE IF NOT EXISTS likes_producte (
+    id_like INT AUTO_INCREMENT PRIMARY KEY,
+    producte_id SMALLINT(4) NOT NULL,
+    usuari_id SMALLINT(4) NOT NULL,
+    FOREIGN KEY (producte_id) REFERENCES producte(id_producte) ON DELETE CASCADE,
+    FOREIGN KEY (usuari_id) REFERENCES usuari(id_usuari) ON DELETE CASCADE
+    );
+
+CREATE TABLE IF NOT EXISTS subhasta (
+    id_subhasta SMALLINT(4) AUTO_INCREMENT PRIMARY KEY,
+    data_hora DATETIME NOT NULL,
+    descripcio VARCHAR(255) NOT NULL,
+    subhastador_id SMALLINT(4) NOT NULL,
+    FOREIGN KEY (subhastador_id) REFERENCES usuari(id_usuari) ON DELETE CASCADE
     );
 
 -- Insertar usuarios en la tabla usuari
