@@ -6,7 +6,14 @@
     background-color: #2C3E50;
 }
 
+.main-header .logo {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
 .main-header .logo img {
+    padding-top: 20px;
     width: 150px; /* Ajustar tamaño del logo */
     transition: transform 0.3s ease; /* Transición suave */
     &:hover{

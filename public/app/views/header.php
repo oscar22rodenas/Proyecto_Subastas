@@ -9,10 +9,11 @@ if (session_status() == PHP_SESSION_NONE) {
         <a href="index.php">
             <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
         </a>
+        <div class="title">
+            <h2>Deal Cash</h2>
+        </div>
     </div>
-    <div class="title">
-        <h2>Deal Cash</h2>
-    </div>
+
 
     <nav class="navbar">
         <ul class="navbar-menu">
