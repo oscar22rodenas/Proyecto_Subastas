@@ -30,6 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <!DOCTYPE html>
 <html lang="ca">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -38,47 +39,51 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="../../assets/css/formulari_producte.css">
     <link rel="stylesheet" href="../../assets/css/footer.css">
 </head>
+
 <body>
 
-<!-- Header -->
-<?php include 'header.php'; ?>
-<!-- Formulario -->
-<main>
-    <section class="form-section">
-        <h1>Omple els Següents Camps:</h1>
+    <!-- Header -->
+    <?php include 'header.php'; ?>
+    <!-- Formulario -->
+    <main>
+        <section class="form-section">
+            <h1>Omple els Següents Camps:</h1>
+            <p>
+                Els camps obligatoris van seguits de <strong>*</strong>
+            </p>
+            <?php if ($success): ?>
+                <p>Producto creado con éxito.</p>
+            <?php endif; ?>
 
-        <?php if ($success): ?>
-            <p>Producto creado con éxito.</p>
-        <?php endif; ?>
+            <form action="formulari_producte.php" method="post" enctype="multipart/form-data">
+                <label for="nom">Nom <strong>*</strong></label>
+                <input type="text" id="nom" name="nom" placeholder="100 caracters máxim" required>
 
-        <form action="formulari_producte.php" method="post" enctype="multipart/form-data">
-            <label for="nom">Nom</label>
-            <input type="text" id="nom" name="nom" required>
+                <label for="descripcio-curta">Descripció Curta <strong>*</strong></label>
+                <input type="text" id="descripcio-curta" name="descripcio-curta" placeholder="255 caracters máxim" required>
 
-            <label for="descripcio-curta">Descripció Curta</label>
-            <input type="text" id="descripcio-curta" name="descripcio-curta" required>
+                <label for="imatge">Selecciona la Imatge <strong>*</strong></label>
+                <input type="file" id="imatge" name="imatge" accept="image/*" placeholder="Formats disponibles: JPG, PNG, JPEG" required>
 
-            <label for="imatge">Selecciona la Imatge</label>
-            <input type="file" id="imatge" name="imatge" accept="image/*" required>
+                <label for="descripcio-llarga">Descripció Llarga <strong>*</strong></label>
+                <input type="text" id="descripcio-llarga" name="descripcio-llarga" placeholder="1000 caracters máxim" required>
 
-            <label for="descripcio-llarga">Descripció Llarga</label>
-            <input type="text" id="descripcio-llarga" name="descripcio-llarga" required>
+                <label for="preu">Preu <strong>*</strong></label>
+                <input type="text" id="preu" name="preu" placeholder="10 digits i 2 decimals máxim. Ex. 99.99" required>
 
-            <label for="preu">Preu</label>
-            <input type="text" id="preu" name="preu" required>
+                <label for="observacions">Observacions</label>
+                <input type="text" id="observacions" placeholder="255 caracters máxim" name="observacions">
 
-            <label for="observacions">Observacions</label>
-            <input type="text" id="observacions" name="observacions">
+                <button id="button_submit" type="submit">PUBLICAR PRODUCTE</button>
+            </form>
+        </section>
+    </main>
 
-            <button type="submit">PUBLICAR PRODUCTE</button>
-        </form>
-    </section>
-</main>
+    <!-- Footer -->
+    <?php include 'footer.php'; ?>
 
-<!-- Footer -->
-<?php include 'footer.php'; ?>
-
-<!-- Enlace al archivo JavaScript externo -->
-<script src="../../assets/js/formulari-producte.js?v=1"></script>
+    <!-- Enlace al archivo JavaScript externo -->
+    <script src="../../assets/js/formulari-producte.js"></script>
 </body>
+
 </html>

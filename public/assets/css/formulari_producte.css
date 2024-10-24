@@ -30,6 +30,10 @@ label {
     margin-top: 15px;
 }
 
+strong{
+    color: red;
+}
+
 input[type="text"],
 input[type="file"] {
     width: 100%;
