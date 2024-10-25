@@ -13,7 +13,7 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['rol'] !== 'subhastador') {
 $subhastadorController = new SubhastadorController($conn);
 
 // Obtener el estado seleccionado del filtro
-$estadoFiltro = isset($_GET['estatFilter']) ? $_GET['estatFilter'] : '';v
+$estadoFiltro = isset($_GET['estatFilter']) ? $_GET['estatFilter'] : '';
 
 // Llamar al método del controlador para obtener productos según el estado
 $products = $subhastadorController->getProductsUserName($estadoFiltro);
