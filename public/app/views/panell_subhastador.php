@@ -13,7 +13,7 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['rol'] !== 'subhastador') {
 $subhastadorController = new SubhastadorController($conn);
 
 // Obtener el estado seleccionado del filtro
-$estadoFiltro = isset($_POST['estatFilter']) ? $_POST['estatFilter'] : '';
+$estadoFiltro = isset($_GET['estatFilter']) ? $_GET['estatFilter'] : '';
 
 // Llamar al método del controlador para obtener productos según el estado
 $products = $subhastadorController->getProductsUserName($estadoFiltro);
@@ -62,7 +62,7 @@ $products = ordenarProductos($products, $order, $direction);
             <h1>Tots els productes</h1>
         </div>
         <div class="column-two">
-            <form class="filter-section" method="POST" action="panell_subhastador.php">
+            <form class="filter-section" method="GET" action="panell_subhastador.php">
                 <select id="estatFilter" name="estatFilter">
                     <option value="">Filtrar per estat</option>
                     <option value="validat" <?= $estadoFiltro === 'validat' ? 'selected' : ''; ?>>Validat</option>
@@ -114,7 +114,7 @@ $products = ordenarProductos($products, $order, $direction);
                 <?php foreach ($products as $producto): ?>
                     <tr>
                         <td>
-                            <img src="<?= isset($producto['imatge']) && !is_null($producto['imatge']) ? htmlspecialchars($producto['imatge']) : '../../assets/img/default_image.png'; ?>" alt="Imatge del producte">
+                            <img src="<?= isset($producto['foto']) && !is_null($producto['foto']) ? htmlspecialchars($producto['foto']) : '../../assets/img/default_image.png'; ?>" alt="Imatge del producte">
                         </td>
                         <td><?= htmlspecialchars($producto['estat']); ?></td>
                         <td><?= htmlspecialchars($producto['nom']); ?></td>
