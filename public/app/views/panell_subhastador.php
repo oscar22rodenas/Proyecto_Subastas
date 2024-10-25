@@ -106,7 +106,7 @@ $products = ordenarProductos($products, $order, $direction);
                     <th>Descripció Llarga</th>
                     <th>Descripció Curta</th>
                     <th>Nou Estat</th>
-                    <th>Missatge</th>
+                    <th>Missatge</th>j
                     <th>Acció</th>
                 </tr>
             </thead>
