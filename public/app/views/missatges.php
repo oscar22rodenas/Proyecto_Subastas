@@ -24,6 +24,7 @@ $messages = $venedorController->getMessagesByVendedor($venedorId);
     <link rel="stylesheet" href="../../assets/css/panell_venedor.css">
     <link rel="stylesheet" href="../../assets/css/footer.css">
     <link rel="stylesheet" href="../../assets/css/missatges.css"> <!-- Inclusión del nuevo archivo CSS -->
+    <link rel="icon" href="../../assets/img/favicon.ico" type="image/x-icon">
 </head>
 
 <body>

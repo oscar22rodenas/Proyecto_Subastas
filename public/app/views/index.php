@@ -21,7 +21,7 @@ if (isset($_SESSION['loggedin']) && $_SESSION['rol'] == 'venedor') {
     <link rel="stylesheet" href="../../assets/css/header.css">
     <link rel="stylesheet" href="../../assets/css/index.css">
     <link rel="stylesheet" href="../../assets/css/footer.css">
-    <link rel="icon" href="../../assets/img/logo_deal_cash.png" type="image/png">
+    <link rel="icon" href="../../assets/img/favicon.ico" type="image/x-icon">
 </head>
 
 <body>

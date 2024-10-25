@@ -20,6 +20,7 @@ $products = $productController->getProducts();
     <link rel="stylesheet" href="../../assets/css/header.css">
     <link rel="stylesheet" href="../../assets/css/productes.css">
     <link rel="stylesheet" href="../../assets/css/footer.css">
+    <link rel="icon" href="../../assets/img/favicon.ico" type="image/x-icon">
 </head>
 
 <body>
