@@ -1,7 +1,12 @@
 <?php
+require_once '../controllers/VenedorController.php';
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
+
+$venedorId = $_SESSION['user_id']; // Obtener el ID del vendedor actual desde la sesión
+$venedorController = new VenedorController();
+$messages = $venedorController->getMessagesByVenedor($venedorId);
 ?>
 
 <header class="main-header">
@@ -9,9 +14,9 @@ if (session_status() == PHP_SESSION_NONE) {
         <a href="index.php">
             <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
         </a>
-        <div class="title">
+        <a href="index.php" class="title">
             <h2>Deal Cash</h2>
-        </div>
+        </a>
     </div>
 
 

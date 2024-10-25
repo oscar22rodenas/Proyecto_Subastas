@@ -10,7 +10,7 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['rol'] !== 'venedor') {
 
 $venedorId = $_SESSION['user_id']; // Obtener el ID del vendedor actual desde la sesión
 $venedorController = new VenedorController();
-$messages = $venedorController->getMessagesByVendedor($venedorId);
+$messages = $venedorController->getMessagesByVenedor($venedorId);
 ?>
 
 <!DOCTYPE html>
@@ -37,10 +37,10 @@ $messages = $venedorController->getMessagesByVendedor($venedorId);
             <ul>
                 <?php foreach ($messages as $message): ?>
                     <!-- Añade clases según el estado del mensaje -->
-                    <li class="producte-<?= htmlspecialchars($message['estado']); ?>">
+                    <li class="producte-<?= htmlspecialchars($message['estat']); ?>">
                         <strong>Producte:</strong> <?= htmlspecialchars($message['product_name']); ?><br>
-                        <strong>Estat:</strong> <?= htmlspecialchars($message['estado']); ?><br>
-                        <strong>Missatge:</strong> <?= htmlspecialchars($message['mensaje']); ?><br>
+                        <strong>Estat:</strong> <?= htmlspecialchars($message['estat']); ?><br>
+                        <strong>Missatge:</strong> <?= htmlspecialchars($message['missatge']); ?><br>
                     </li>
                 <?php endforeach; ?>
             </ul>

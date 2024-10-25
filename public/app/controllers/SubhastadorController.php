@@ -39,14 +39,12 @@ class SubhastadorController {
             $stmt->bindParam(':productId', $productId);
             $stmt->execute();
             $vendedorId = $stmt->fetchColumn();
-            $subastadorId = $_SESSION['user_id'];
 
             if ($mensaje != '') {
-                $stmt = $this->conn->prepare("INSERT INTO mensajes (producto_id, vendedor_id, subastador_id, mensaje, estado) 
-                                              VALUES (:productoId, :vendedorId, :subastadorId, :mensaje, :newState)");
+                $stmt = $this->conn->prepare("INSERT INTO missatge (producte_id, venedor_id, missatge, estat) 
+                                              VALUES (:productoId, :vendedorId, :mensaje, :newState)");
                 $stmt->bindParam(':productoId', $productId);
                 $stmt->bindParam(':vendedorId', $vendedorId);
-                $stmt->bindParam(':subastadorId', $subastadorId);
                 $stmt->bindParam(':mensaje', $mensaje);
                 $stmt->bindParam(':newState', $newState);
                 $stmt->execute();

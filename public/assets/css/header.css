@@ -21,9 +21,17 @@
     }
 }
 
+.main-header .title {
+    text-decoration: none;
+    color: #F4F4F4;
+}
+
 .main-header .title h2 {
     font-size: 32px;
     color: #F4F4F4;
+    &:hover {
+        font-size: 36px; /* Aumenta el tamaño de la letra en hover */
+    }
 }
 
 .navbar {
