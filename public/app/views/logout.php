@@ -28,6 +28,7 @@ exit;
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tancant sessió</title>
     <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="icon" href="../../assets/img/favicon.ico" type="image/x-icon">
 </head>
 <body>
     <p>Tancant sessió, si us plau esperi...</p>

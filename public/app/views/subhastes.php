@@ -33,6 +33,9 @@ try {
 <head>
     <meta charset="UTF-8">
     <title>Veure Subhastes</title>
+    <link rel="stylesheet" href="../../assets/css/header.css">
+    <link rel="stylesheet" href="../../assets/css/footer.css">
+    <link rel="icon" href="../../assets/img/favicon.ico" type="image/x-icon">
 </head>
 <body>
 <h1>Subhastes Creats</h1>
