@@ -8,6 +8,18 @@ require_once '../config/depuracio_config.php';
 
 $productController = new ProductController();
 $products = $productController->getProducts();
+
+if (isset($_POST['like_button'])) {
+    $productId = $_POST['product_id'];
+    $userId = $_SESSION['user_id'];
+    if ($productController->hasLikedProduct($productId, $userId)) {
+        $productController->removeLike($productId, $userId);
+    } else {
+        $productController->likeProduct($productId, $userId);
+    }
+    header('Location: productes.php'); 
+    exit;
+}
 ?>
 
 <!DOCTYPE html>
@@ -54,6 +66,15 @@ $products = $productController->getProducts();
                         <h2 class="titol-tercer"><?= $product['nom']; ?></h2>
                         <p><?= $product['descripcio_curta']; ?></p>
                         <p><?= $product['preu']; ?> €</p>
+                        <form method="POST" action="productes.php">
+                        <input type="hidden" name="product_id" value="<?= $product['id_producte']; ?>">
+                        <?php if ($productController->hasLikedProduct($product['id_producte'], $_SESSION['user_id'])): ?>
+                            <button type="submit" name="like_button">Quitar Me Gusta</button>
+                        <?php else: ?>
+                            <button type="submit" name="like_button">Me Gusta</button>
+                        <?php endif; ?>
+                    </form>
+                        <p>Likes: <?= $productController->getLikesCount($product['id_producte']); ?></p>
                     </div>
                 <?php endif; ?>
             <?php endforeach; ?>

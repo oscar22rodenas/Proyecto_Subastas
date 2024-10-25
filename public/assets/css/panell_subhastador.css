@@ -131,3 +131,33 @@ textarea.expandable:focus {
 .column-one, .column-two {
     flex: 1;
 }
+
+.order-filter:link {
+    color: #f2ffff;
+    background-color: transparent;
+    text-decoration: none;
+  }
+  
+  .order-filter:visited {
+    color: #f2ffff;
+    background-color: transparent;
+    text-decoration: none;
+  }
+  
+  .order-filter:hover {
+    color: #f2ffff;
+    background-color: transparent;
+    text-decoration: none;
+  }
+  
+  .order-filter:active {
+    color: #f2ffff;
+    background-color: transparent;
+    text-decoration: none;
+  }
+
+
+  .order-filter-button{
+    font-size: 16px;
+    text-decoration: none;
+  }
