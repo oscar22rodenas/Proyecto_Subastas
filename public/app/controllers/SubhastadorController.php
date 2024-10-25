@@ -114,5 +114,12 @@ class SubhastadorController {
     private function mostrarFormulariCreacio() {
         include 'views/subhasta_form.php';
     }
+
+    public function getLikesCount($productId) {
+        $stmt = $this->conn->prepare("SELECT COUNT(*) as total_likes FROM likes_producte WHERE producte_id = :product_id");
+        $stmt->bindParam(':product_id', $productId);
+        $stmt->execute();
+        return $stmt->fetch(PDO::FETCH_ASSOC)['total_likes'];
+    }
 }
 ?>
