@@ -49,6 +49,28 @@ class ProductController {
         return $this->productModel->insertProduct($nom, $descripcioCurta, $descripcioLlarga, $imatge, $preu, $observacions, $userId, $rol);
     }
 
+    public function likeProduct($productId, $userId) {
+        if (!$this->productModel->hasLikedProduct($productId, $userId)) {
+            $this->productModel->addLike($productId, $userId);
+        }
+    }
+
+    public function getLikesCount($productId) {
+        return $this->productModel->getLikesCount($productId);
+    }
+
+    public function removeLike($productId, $userId) {
+        if ($this->productModel->hasLikedProduct($productId, $userId)) {
+            $this->productModel->removeLike($productId, $userId);
+        }
+    }
+
+    public function hasLikedProduct($productId, $userId) {
+        return $this->productModel->hasLikedProduct($productId, $userId);
+    }
+    
+
+
     /*// Método para obtener productos por usuario
     public function getProductsByUserId($userId) {
         return $this->productModel->getProductsByUserId($userId);

@@ -1,6 +1,7 @@
 <?php
 require_once '../controllers/SubhastadorController.php';
 require_once '../config/db_connection.php';
+require_once '../controllers/ordenar_productes.php';
 session_start();
 
 // Verificar si el usuario ha iniciado sesión y es un subhastador
@@ -27,6 +28,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header('Location: panell_subhastador.php');
     exit;
 }
+
+$order = isset($_GET['order']) ? $_GET['order'] : '';
+$direction = isset($_GET['direction']) ? $_GET['direction'] : 'asc';
+
+foreach ($products as &$product) {
+    $product['likes'] = $subhastadorController->getLikesCount($product['id_producte']);
+}
+
+$products = ordenarProductos($products, $order, $direction);
+
 ?>
 
 <!DOCTYPE html>
@@ -71,8 +82,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <th>Imatge</th>
                     <th>Estat</th>
                     <th>Nom</th>
-                    <th>Preu</th>
+                    <th class="price-filter">Preu
+                        <?php if ($order === 'price' && $direction === 'asc'): ?>
+                            <a class="order-filter" href="?order=price&direction=desc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↑</a>
+                        <?php elseif ($order === 'price' && $direction === 'desc'): ?>
+                            <a class="order-filter" href="?order=price&direction=asc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↓</a>
+                        <?php else: ?>
+                            <a class="order-filter" href="?order=price&direction=asc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↓</a>
+                            <a class="order-filter" href="?order=price&direction=desc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↑</a>
+                        <?php endif; ?>
+                    </th>
                     <th>Pujat per</th>
+                    <th class="likes-filter">Me gusta
+                        <?php if ($order === 'likes' && $direction === 'asc'): ?>
+                            <a class="order-filter" href="?order=likes&direction=desc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↑</a>
+                        <?php elseif ($order === 'likes' && $direction === 'desc'): ?>
+                            <a class="order-filter" href="?order=likes&direction=asc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↓</a>
+                        <?php else: ?>
+                            <a class="order-filter" href="?order=likes&direction=asc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↓</a>
+                            <a class="order-filter" href="?order=likes&direction=desc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↑</a>
+                        <?php endif; ?>
+                    </th>
                     <th>Descripció Llarga</th>
                     <th>Descripció Curta</th>
                     <th>Nou Estat</th>
@@ -90,6 +120,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <td><?= htmlspecialchars($producto['nom']); ?></td>
                         <td>€<?= htmlspecialchars($producto['preu']); ?></td>
                         <td><?= htmlspecialchars($producto['nom_usuari']); ?></td>
+                        <td><?= $subhastadorController->getLikesCount($producto['id_producte']); ?></td> <!-- Mostrar número de "Me gusta" -->
                         <td>
                             <textarea name="descripcio_llarga" class="expandable"><?= htmlspecialchars($producto['descripcio_llarga'] ?? ''); ?></textarea>
                         </td>
