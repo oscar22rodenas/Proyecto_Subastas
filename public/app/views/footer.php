@@ -7,7 +7,9 @@
         </ul>
     </div>
     <div class="footer-section center-section">
-        <img class="footer-logo" src="../../assets/img/logo_deal_cash.png" alt="Footer logo">
+        <a href="index.php">
+            <img class="footer-logo" src="../../assets/img/logo_deal_cash.png" alt="Footer logo">
+        </a>
     </div>
     <div class="footer-section right-section">
         <ul>

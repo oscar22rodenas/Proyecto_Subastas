@@ -26,29 +26,19 @@ if (isset($_SESSION['loggedin']) && $_SESSION['rol'] == 'venedor') {
 
 <body>
 
-    <?php include 'header.php'; ?>
+<?php include 'header.php'; ?>
 
-    <main>
-        <section class="main-section">
-            <div class="main-image">
-                <img src="image-placeholder.png" alt="Imagen principal">
-            </div>
+<main>
+    <section class="hero-section">
+        <div class="hero-content">
             <h1>Benvingut a DealCash</h1>
-            <p>Ens complau presentar-te DealCash, una plataforma en línia dedicada a la compra i venda d'articles a través de subhastes físiques de petit format. Aquí, tant subhastadors com compradors trobaran un espai dinàmic i accessible per gestionar els seus productes i participar activament en emocionants subhastes.</p>
-        </section>
+            <p>Explora les nostres subhastes úniques i emocionants.</p>
+            <a href="productes.php" class="btn-hero">Veure Productes</a>
+        </div>
+    </section>
+</main>
 
-        <section class="secondary-section">
-            <h2>Participa fàcilment en les nostres subhastes</h2>
-            <div class="secondary-content">
-                <p>L'objectiu de DealCash és <b>facilitar l'accés a les subhastes</b> per a tothom, ja siguis un venedor experimentat o un entusiasta que busca la seva pròxima oportunitat de compra. La nostra plataforma està dissenyada perquè qualsevol usuari, tant <b>registrat</b> com <b>no registrat</b>, pugui explorar i participar en les subhastes de manera segura i senzilla.</p>
-                <div class="secondary-image">
-                    <img src="#" alt="Imagen secundaria">
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <?php include 'footer.php'; ?>
+<?php include 'footer.php'; ?>
 
 </body>
 

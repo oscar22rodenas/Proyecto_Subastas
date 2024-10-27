@@ -27,11 +27,15 @@ CREATE TABLE IF NOT EXISTS producte (
     descripcio_llarga VARCHAR(1000) NOT NULL,
     foto VARCHAR(200) NOT NULL,
     preu DOUBLE NOT NULL,
-    estat ENUM('pendent', 'validat', 'rebutjat', 'assignat', 'venut') DEFAULT 'pendent',
+    estat ENUM('pendent', 'validat', 'rebutjat', 'assignat', 'venut', 'assignat a una subhasta', 'retirat') DEFAULT 'pendent',
     observacio_subhastador VARCHAR(255),
     usuari_id SMALLINT(4),
+    subhasta_id SMALLINT(4) NULL,
     rol_usuari ENUM('comprador', 'venedor') NOT NULL,
     FOREIGN KEY (usuari_id) REFERENCES usuari(id_usuari)
+    ON DELETE SET NULL
+    ON UPDATE CASCADE,
+    FOREIGN KEY (subhasta_id) REFERENCES subhasta(id_subhasta)
     ON DELETE SET NULL
     ON UPDATE CASCADE
     );

@@ -17,6 +17,15 @@ class ProductModel {
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    // Obtener productos por usuario
+    public function getProductsByUserId($userId) {
+        $query = "SELECT * FROM producte WHERE usuari_id = :userId";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(':userId', $userId);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
     // Método para insertar un nuevo producto
     public function insertProduct($nom, $descripcioCurta, $descripcioLlarga, $imatge, $preu, $observacions, $usuariId) {
         $query = "INSERT INTO producte (nom, descripcio_curta, descripcio_llarga, foto, preu, estat, observacio_subhastador, usuari_id, rol_usuari) 
@@ -34,7 +43,29 @@ class ProductModel {
 
         return $stmt->execute();
     }
-        public function hasLikedProduct($productId, $userId) {
+
+    // Método para actualizar el estado del producto
+    public function updateProductState($productId, $newState) {
+        $query = "UPDATE producte SET estat = :newState WHERE id_producte = :productId";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(':newState', $newState);
+        $stmt->bindParam(':productId', $productId);
+        return $stmt->execute();
+    }
+
+    // Método para obtener el subhastador por ID de producto
+    public function getSubhastadorByProductId($productId) {
+        $query = "SELECT s.email FROM producte p
+                  JOIN subhasta s ON p.id_subhasta = s.id
+                  WHERE p.id_producte = :productId";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(':productId', $productId);
+        $stmt->execute();
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    // Método para comprobar si un usuario ha dado "Me gusta" a un producto
+    public function hasLikedProduct($productId, $userId) {
         $query = "SELECT * FROM likes_producte WHERE producte_id = :product_id AND usuari_id = :user_id";
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(':product_id', $productId);
@@ -61,6 +92,7 @@ class ProductModel {
         return $stmt->fetch(PDO::FETCH_ASSOC)['total_likes'];
     }
 
+    // Eliminar "Me gusta" de un usuario a un producto
     public function removeLike($productId, $userId) {
         $query = "DELETE FROM likes_producte WHERE producte_id = :product_id AND usuari_id = :user_id";
         $stmt = $this->conn->prepare($query);
@@ -68,5 +100,4 @@ class ProductModel {
         $stmt->bindParam(':user_id', $userId);
         $stmt->execute();
     }
-
 }
