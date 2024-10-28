@@ -20,7 +20,7 @@ class VenedorModel {
 
     // Método para obtener los mensajes de los productos del vendedor
     public function getMessagesByVenedor($venedorId) {
-        $query = "SELECT m.missatge, m.estat, m.data_hora, p.nom AS product_name
+        $query = "SELECT m.id_missatge, m.missatge, m.estat, m.data_hora, p.nom AS product_name
                   FROM missatge m
                   JOIN producte p ON m.producte_id = p.id_producte
                   WHERE m.venedor_id = :venedorId";
@@ -28,6 +28,14 @@ class VenedorModel {
         $stmt->bindParam(':venedorId', $venedorId);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    // Método para eliminar un mensaje por su ID
+    public function deleteMessageById($messageId) {
+        $query = "DELETE FROM missatge WHERE id_missatge = :messageId";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(':messageId', $messageId);
+        return $stmt->execute();
     }
 }
 ?>

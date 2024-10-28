@@ -20,6 +20,7 @@ $messages = $venedorController->getMessagesByVenedor($venedorId);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Missatges del Venedor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="../../assets/css/header.css">
     <link rel="stylesheet" href="../../assets/css/panell_venedor.css">
     <link rel="stylesheet" href="../../assets/css/footer.css">
@@ -37,9 +38,15 @@ $messages = $venedorController->getMessagesByVenedor($venedorId);
         <ul>
             <?php foreach ($messages as $message): ?>
                 <li class="producte-<?= htmlspecialchars($message['estat'] ?? ''); ?>">
-                    <strong>Producte:</strong> <?= htmlspecialchars($message['product_name'] ?? 'Desconegut'); ?><br>
-                    <strong>Estat:</strong> <?= htmlspecialchars($message['estat'] ?? 'Desconegut'); ?><br>
-                    <strong>Missatge:</strong> <?= htmlspecialchars($message['missatge'] ?? ''); ?><br>
+                    <div class="message-content">
+                        <strong>Producte:</strong> <?= htmlspecialchars($message['product_name'] ?? 'Desconegut'); ?><br>
+                        <strong>Estat:</strong> <?= htmlspecialchars($message['estat'] ?? 'Desconegut'); ?><br>
+                        <strong>Missatge:</strong> <?= htmlspecialchars($message['missatge'] ?? ''); ?><br>
+                    </div>
+                    <form method="POST" action="../controllers/eliminar_missatges.php">
+                        <input type="hidden" name="message_id" value="<?= htmlspecialchars($message['id_missatge']); ?>">
+                        <button type="submit" class="delete-button"><i class="fas fa-trash"></i></button>
+                    </form>
                 </li>
             <?php endforeach; ?>
         </ul>
