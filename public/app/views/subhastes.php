@@ -5,6 +5,10 @@ function estaLogueado() {
     return isset($_SESSION['nom_usuari']);
 }
 
+function esSubhastador() {
+    return isset($_SESSION['rol']) && $_SESSION['rol'] === 'subhastador';
+}
+
 if (!estaLogueado()) {
     header("Location: ../views/login.php");
     exit();
@@ -20,6 +24,15 @@ $fechaInicio = isset($_GET['fechaInicio']) ? $_GET['fechaInicio'] : '';
 $fechaFin = isset($_GET['fechaFin']) ? $_GET['fechaFin'] : '';
 
 $subhastes = $controller->listarSubhastes($status, $fechaInicio, $fechaFin);
+
+// Manejo de cambio de estado
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && esSubhastador()) {
+    $subhastaId = $_POST['subhastaId'];
+    $nuevoEstado = $_POST['nuevoEstado'];
+    $controller->cambiarEstadoSubhasta($subhastaId, $nuevoEstado);
+    header("Location: ".$_SERVER['PHP_SELF']);
+    exit();
+}
 ?>
 
 <!DOCTYPE html>
@@ -31,6 +44,7 @@ $subhastes = $controller->listarSubhastes($status, $fechaInicio, $fechaFin);
     <link rel="stylesheet" href="../../assets/css/header.css">
     <link rel="stylesheet" href="../../assets/css/subhastes.css">
     <link rel="stylesheet" href="../../assets/css/footer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="icon" href="../../assets/img/favicon.ico" type="image/x-icon">
 </head>
 <body>
@@ -65,6 +79,10 @@ $subhastes = $controller->listarSubhastes($status, $fechaInicio, $fechaFin);
     <table class="product-table">
         <thead>
         <tr>
+            <?php if (esSubhastador()): ?>
+                <th>Accions</th>
+            <?php endif; ?>
+            <th>Estat</th>
             <th>Data i Hora</th>
             <th>Descripció</th>
             <th>Percentatge</th>
@@ -78,6 +96,20 @@ $subhastes = $controller->listarSubhastes($status, $fechaInicio, $fechaFin);
                 $subhastaAmbProductes = $controller->mostrarSubhastaAmbProductes($subhasta['id_subhasta']);
                 ?>
                 <tr>
+                    <?php if (esSubhastador()): ?>
+                        <td>
+                            <form method="POST" action="">
+                                <input type="hidden" name="subhastaId" value="<?php echo htmlspecialchars($subhasta['id_subhasta']); ?>">
+                                <button type="submit" name="nuevoEstado" value="oberta" class="btn-tick">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                                <button type="submit" name="nuevoEstado" value="tancada" class="btn-cross">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </form>
+                        </td>
+                    <?php endif; ?>
+                    <td><?php echo htmlspecialchars($subhasta['estat'] ?? ''); ?></td>
                     <td><?php echo htmlspecialchars($subhasta['data_hora'] ?? ''); ?></td>
                     <td><?php echo htmlspecialchars($subhasta['descripcio'] ?? ''); ?></td>
                     <td><?php echo htmlspecialchars($subhasta['percentatge'] ?? ''); ?></td>
@@ -96,7 +128,7 @@ $subhastes = $controller->listarSubhastes($status, $fechaInicio, $fechaFin);
             <?php endforeach; ?>
         <?php else: ?>
             <tr>
-                <td colspan="4">No hi ha subhastes disponibles</td>
+                <td colspan="6">No hi ha subhastes disponibles</td>
             </tr>
         <?php endif; ?>
         </tbody>
