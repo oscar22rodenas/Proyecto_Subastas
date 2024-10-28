@@ -49,3 +49,35 @@ body {
     font-size: 14px;
     color: #555;
 }
+
+/* Base styles for the buttons */
+.eliminar-like button, .donar-like button {
+    padding: 10px;
+    border: none;
+    background-color: #ffff;
+    cursor: pointer;
+}
+
+/* Color for the default icon */
+.donar-like .fa-heart, .eliminar-like .fa-heart {
+    color: red !important;
+}
+
+/* Change from regular heart to solid heart on hover for donar-like */
+
+.donar-like:hover .fa-regular::before {
+    content: "\f004"; /* Unicode for solid heart icon */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    color: red;
+    font-size: 1em;
+}
+
+/* Change from solid heart to heart-crack on hover for eliminar-like */
+.eliminar-like:hover .fa-heart::before {
+    content: "\f7a9"; /* Unicode for heart-crack icon */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    color: red;
+    font-size: 1em;
+}

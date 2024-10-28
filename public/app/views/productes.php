@@ -36,65 +36,73 @@ if (isset($_POST['like_button'])) {
 </head>
 
 <body>
-<!-- Header -->
-<?php include 'header.php'; ?>
-<!-- Main content -->
-<main class="products-main">
-<section class="products-section">
-    <h1>Productes</h1>
-    <!-- Buscador y Filtro -->
-    <section class="filter-section">
-        <input type="text" id="searchBar" placeholder="Buscar producto...">
+    <!-- Header -->
+    <?php include 'header.php'; ?>
+    <!-- Main content -->
+    <main class="products-main">
+        <section class="products-section">
+            <h1>Productes</h1>
+            <!-- Buscador y Filtro -->
+            <section class="filter-section">
+                <input type="text" id="searchBar" placeholder="Buscar producto...">
 
-        <select id="priceFilter">
-            <option value="">Filtrar por precio</option>
-            <option value="0-50">0 - 50 €</option>
-            <option value="50-100">50 - 100 €</option>
-            <option value="100-200">100 - 200 €</option>
-        </select>
+                <select id="priceFilter">
+                    <option value="">Filtrar por precio</option>
+                    <option value="0-50">0 - 50 €</option>
+                    <option value="50-100">50 - 100 €</option>
+                    <option value="100-200">100 - 200 €</option>
+                </select>
 
-        <button onclick="filterProducts()">Aplicar Filtros</button>
-    </section>
+                <button onclick="filterProducts()">Aplicar Filtros</button>
+            </section>
 
-    <div class="product-flex">
-        <?php foreach ($products as $product): ?>
-            <?php if (DEBUG_VISIBILITY_PRODUCT || $product['validat']): ?>
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="<?= htmlspecialchars($product['foto']); ?>" alt="<?= htmlspecialchars($product['nom']); ?>">
-                    </div>
-                    <h2 class="titol-tercer"><?= htmlspecialchars($product['nom']); ?></h2>
-                    <p><?= htmlspecialchars($product['descripcio_curta']); ?></p>
-                    <p><?= htmlspecialchars($product['preu']); ?> €</p>
+            <div class="product-flex">
+                <?php foreach ($products as $product): ?>
+                    <?php if (DEBUG_VISIBILITY_PRODUCT || $product['validat']): ?>
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="<?= htmlspecialchars($product['foto']); ?>" alt="<?= htmlspecialchars($product['nom']); ?>">
+                            </div>
+                            <h2 class="titol-tercer"><?= htmlspecialchars($product['nom']); ?></h2>
+                            <p><?= htmlspecialchars($product['descripcio_curta']); ?></p>
+                            <p><?= htmlspecialchars($product['preu']); ?> €</p>
 
-                    <form method="POST" action="productes.php">
-                        <input type="hidden" name="product_id" value="<?= htmlspecialchars($product['id_producte']); ?>">
-                        
-                        <?php
-                            // Verificamos si el usuario está registrado o es invitado
-                            $userId = $_SESSION['user_id'] ?? null;
-                            $guestId = $userId ? null : session_id();
+                            <form method="POST" action="productes.php">
+                                <input type="hidden" name="product_id" value="<?= htmlspecialchars($product['id_producte']); ?>">
 
-                            if ($productController->hasLikedProduct($product['id_producte'], $userId, $guestId)): ?>
-                                <button type="submit" name="like_button">Quitar Me Gusta</button>
-                            <?php else: ?>
-                                <button type="submit" name="like_button">Me Gusta</button>
-                            <?php endif; ?>
-                    </form>
+                                <?php
+                                // Verificamos si el usuario está registrado o es invitado
+                                $userId = $_SESSION['user_id'] ?? null;
+                                $guestId = $userId ? null : session_id();
 
-                    <p>Likes: <?= $productController->getLikesCount($product['id_producte']); ?></p>
-                </div>
-            <?php endif; ?>
-        <?php endforeach; ?>
-    </div>
-</section>
-</main>
+                                if ($productController->hasLikedProduct($product['id_producte'], $userId, $guestId)): ?>
+                                    <a class="eliminar-like">
+                                        <button type="submit" name="like_button">
+                                            <i class="fa-solid fa-heart"></i>
+                                        </button>
+                                    </a>
+                                <?php else: ?>
+                                    <a class="donar-like">
+                                    <button type="submit" name="like_button">
+                                        <i class="fa-regular fa-heart"></i>
+                                    </button>
+                                    </a>
+                                <?php endif; ?>
+                            </form>
 
-<!-- Footer -->
-<?php include 'footer.php'; ?>
+                            <p>Likes: <?= $productController->getLikesCount($product['id_producte']); ?></p>
+                        </div>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            </div>
+        </section>
+    </main>
 
-<!-- Enlace al archivo JavaScript externo -->
-<script src="../../assets/js/script.js"></script>
+    <!-- Footer -->
+    <?php include 'footer.php'; ?>
+
+    <!-- Enlace al archivo JavaScript externo -->
+    <script src="../../assets/js/script.js"></script>
 
 </body>
 
