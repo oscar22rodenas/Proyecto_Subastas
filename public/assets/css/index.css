@@ -11,13 +11,14 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 85vh; /* Ocupa toda la altura de la ventana */
+    height: 95vh; /* Ocupa toda la altura de la ventana */
     background-image: url('../../assets/img/fondo_index.png'); /* Imagen de fondo */
     background-size: cover;
     background-position: center;
     color: #ffffff;
     text-align: center;
     position: relative;
+    z-index: 1;
 }
 
 .hero-section::before {

@@ -10,6 +10,8 @@ body {
 .message-section {
     text-align: left; /* Alinea el texto a la izquierda */
     padding: 20px;
+    min-height: calc(100vh - 275px);
+
 }
 
 .message-section h1 {

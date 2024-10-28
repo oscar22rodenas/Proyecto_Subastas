@@ -10,6 +10,11 @@
     font-size: 14px;
     border-top: 1px solid rgba(255, 255, 255, 0.2);
     box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1); /* Sombra sutil para separación */
+    position: relative;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
 }
 
 .footer-logo {
