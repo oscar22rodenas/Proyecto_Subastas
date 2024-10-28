@@ -14,7 +14,13 @@ class VenedorController {
     }
 
     // Método para obtener los mensajes de los productos del vendedor
-    public function getMessagesByVenedor($vendedorId) {
-        return $this->venedorModel->getMessagesByVenedor($vendedorId);
+    public function getMessagesByVenedor($venedorId) {
+        return $this->venedorModel->getMessagesByVenedor($venedorId);
+    }
+
+    // Método para eliminar un mensaje por su ID
+    public function deleteMessageById($messageId) {
+        return $this->venedorModel->deleteMessageById($messageId);
     }
 }
+?>
