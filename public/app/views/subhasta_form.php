@@ -1,5 +1,7 @@
 <?php
 session_start();
+require_once '../controllers/SubhastadorController.php';
+require_once '../config/db_connection.php';
 
 function esSubhastador() {
     return isset($_SESSION['rol']) && $_SESSION['rol'] == 'subhastador';
@@ -11,6 +13,9 @@ if (!esSubhastador()) {
 }
 
 $username = isset($_SESSION['username']) ? $_SESSION['username'] : '';
+
+$subhastadorController = new SubhastadorController($conn);
+$products = $subhastadorController->getProductsUserName('validat'); // Obtener productos validados.
 ?>
 
 <!DOCTYPE html>
@@ -40,6 +45,13 @@ $username = isset($_SESSION['username']) ? $_SESSION['username'] : '';
                 <input type="number" id="percentatge" name="percentatge" value="10" min="0" max="100" required><br>
 
                 <input type="hidden" name="subhastador_username" value="<?= htmlspecialchars($username); ?>">
+
+                <label for="productes">Selecciona productes per a la subhasta:</label>
+                <select multiple id="productes" name="productes[]">
+                    <?php foreach ($products as $product): ?>
+                        <option value="<?= htmlspecialchars($product['id_producte']); ?>"><?= htmlspecialchars($product['nom']); ?> - €<?= htmlspecialchars($product['preu']); ?></option>
+                    <?php endforeach; ?>
+                </select><br>
 
                 <input type="submit" value="Crear subhasta" class="boto-enviar">
             </form>
