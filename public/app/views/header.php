@@ -16,7 +16,7 @@ if ($venedorId !== null) {
 ?>
 
 <header class="main-header">
-    <div class="logo">
+    <div class="logo-title">
         <a href="index.php">
             <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
         </a>
@@ -30,10 +30,10 @@ if ($venedorId !== null) {
             <li><a href="index.php">Inici</a></li>
             <li><a href="productes.php">Productes</a></li>
             <?php if (isset($_SESSION['loggedin']) && $_SESSION['loggedin']): ?>
+                <li><a href="subhastes.php">Subhastes</a></li> <!-- Mostrar siempre si está logueado -->
                 <?php if ($_SESSION['rol'] == 'subhastador'): ?>
                     <li><a href="panell_subhastador.php">Panell del Subhastador</a></li>
                     <li><a href="subhasta_form.php">Formulari de Subhasta</a></li>
-                    <li><a href="subhastes.php">Subhastes</a></li>
                 <?php elseif ($_SESSION['rol'] == 'venedor'): ?>
                     <li><a href="formulari_producte.php">Pujar Producte</a></li>
                     <li><a href="panell_venedor.php">Panell del Venedor</a></li>

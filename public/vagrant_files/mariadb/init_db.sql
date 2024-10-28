@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS subhasta (
     id_subhasta SMALLINT(4) AUTO_INCREMENT PRIMARY KEY,
     data_hora DATETIME NOT NULL,
     descripcio VARCHAR(255) NOT NULL,
+    percentatge INT NOT NULL DEFAULT 10,
     subhastador_id SMALLINT(4) NOT NULL,
     FOREIGN KEY (subhastador_id) REFERENCES usuari(id_usuari) ON DELETE CASCADE
     );
@@ -40,12 +41,8 @@ CREATE TABLE IF NOT EXISTS producte (
     usuari_id SMALLINT(4),
     subhasta_id SMALLINT(4) NULL,
     rol_usuari ENUM('comprador', 'venedor') NOT NULL,
-    FOREIGN KEY (usuari_id) REFERENCES usuari(id_usuari)
-    ON DELETE SET NULL
-    ON UPDATE CASCADE,
-    FOREIGN KEY (subhasta_id) REFERENCES subhasta(id_subhasta)
-    ON DELETE SET NULL
-    ON UPDATE CASCADE
+    FOREIGN KEY (usuari_id) REFERENCES usuari(id_usuari) ON DELETE CASCADE,
+    FOREIGN KEY (subhasta_id) REFERENCES subhasta(id_subhasta)  ON DELETE CASCADE
     );
 
     CREATE TABLE IF NOT EXISTS missatge (
@@ -55,8 +52,8 @@ CREATE TABLE IF NOT EXISTS producte (
     missatge TEXT,
     estat VARCHAR(50),
     data_hora TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (producte_id) REFERENCES producte(id_producte),
-    FOREIGN KEY (venedor_id) REFERENCES usuari(id_usuari)
+    FOREIGN KEY (producte_id) REFERENCES producte(id_producte)  ON DELETE CASCADE,
+    FOREIGN KEY (venedor_id) REFERENCES usuari(id_usuari)  ON DELETE CASCADE
     );
 
     -- Taula de Likes

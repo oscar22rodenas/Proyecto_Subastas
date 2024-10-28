@@ -20,8 +20,8 @@ class ProductController {
         return $this->productModel->insertProduct($nom, $descripcioCurta, $descripcioLlarga, $imatge, $preu, $observacions, $usuariId);
     }
 
-    public function updateProductState($productId, $newState) {
-        return $this->productModel->updateProductState($productId, $newState);
+    public function deleteProduct($productId) {
+        return $this->productModel->deleteProduct($productId);
     }
 
     public function getSubhastadorByProductId($productId) {
