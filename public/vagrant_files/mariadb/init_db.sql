@@ -60,13 +60,15 @@ CREATE TABLE IF NOT EXISTS producte (
     );
 
     -- Taula de Likes
-CREATE TABLE IF NOT EXISTS likes_producte (
+CREATE TABLE IF NOT EXISTS likes_producte ( 
     id_like INT AUTO_INCREMENT PRIMARY KEY,
     producte_id SMALLINT(4) NOT NULL,
-    usuari_id SMALLINT(4) NOT NULL,
+    usuari_id SMALLINT(4) NULL,
+    guest_id VARCHAR(255) NULL,
     FOREIGN KEY (producte_id) REFERENCES producte(id_producte) ON DELETE CASCADE,
-    FOREIGN KEY (usuari_id) REFERENCES usuari(id_usuari) ON DELETE CASCADE
-    );
+    FOREIGN KEY (usuari_id) REFERENCES usuari(id_usuari) ON DELETE CASCADE,
+    UNIQUE (producte_id, usuari_id, guest_id)
+);
 
 -- Insertar usuarios en la tabla usuari
 INSERT INTO usuari (nom, cognom, correu, contrasenya, data_registre, nom_usuari, rol) VALUES
