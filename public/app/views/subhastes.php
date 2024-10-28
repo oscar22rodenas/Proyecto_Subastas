@@ -1,61 +1,110 @@
 <?php
 session_start();
 
-// Esta función comprobará si el usuario está logueado
 function estaLogueado() {
-    return isset($_SESSION['username']);
+    return isset($_SESSION['nom_usuari']);
 }
 
-// Redirigir al usuario a la página de login si no está logueado
 if (!estaLogueado()) {
     header("Location: ../views/login.php");
     exit();
 }
 
-require '../config/db_connection.php'; // Conecta a la base de datos
+require '../config/db_connection.php';
+require '../controllers/SubhastadorController.php';
 
-try {
-    // Recupera todas las subhastes de la base de datos
-    $sql = "SELECT data_hora, descripcio, username_subhastador FROM subhastes";
-    $stmt = $conn->prepare($sql);
-    $stmt->execute();
+$controller = new SubhastadorController($conn);
 
-    // Recuperar todas las filas como un array asociativo
-    $subhastes = $stmt->fetchAll(PDO::FETCH_ASSOC);
-} catch (PDOException $e) {
-    echo "Error en recuperar les subhastes: " . $e->getMessage();
-    exit();
-}
+$status = isset($_GET['status']) ? $_GET['status'] : 'totes';
+$fechaInicio = isset($_GET['fechaInicio']) ? $_GET['fechaInicio'] : '';
+$fechaFin = isset($_GET['fechaFin']) ? $_GET['fechaFin'] : '';
+
+$subhastes = $controller->listarSubhastes($status, $fechaInicio, $fechaFin);
 ?>
 
 <!DOCTYPE html>
 <html lang="ca">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Veure Subhastes</title>
     <link rel="stylesheet" href="../../assets/css/header.css">
+    <link rel="stylesheet" href="../../assets/css/subhastes.css">
     <link rel="stylesheet" href="../../assets/css/footer.css">
     <link rel="icon" href="../../assets/img/favicon.ico" type="image/x-icon">
 </head>
 <body>
-<h1>Subhastes Creats</h1>
-<table border="1">
-    <thead>
-    <tr>
-        <th>Data i Hora</th>
-        <th>Descripció</th>
-        <th>Subhastador</th>
-    </tr>
-    </thead>
-    <tbody>
-    <?php foreach ($subhastes as $subhasta): ?>
+
+<!-- Header -->
+<?php include 'header.php'; ?>
+
+<section class="filter-section-container">
+    <div class="column-one">
+        <h1>Totes les subhastes</h1>
+    </div>
+    <div class="column-two">
+        <form class="filter-section" method="GET" action="">
+            <select id="status" name="status">
+                <option value="totes" <?= $status === 'totes' ? 'selected' : '' ?>>Totes</option>
+                <option value="obertes" <?= $status === 'obertes' ? 'selected' : '' ?>>Obertes</option>
+                <option value="tancades" <?= $status === 'tancades' ? 'selected' : '' ?>>Tancades</option>
+            </select>
+
+            <label for="fechaInicio">Data Inici:</label>
+            <input type="date" id="fechaInicio" name="fechaInicio" value="<?= htmlspecialchars($fechaInicio) ?>">
+
+            <label for="fechaFin">Data Fi:</label>
+            <input type="date" id="fechaFin" name="fechaFin" value="<?= htmlspecialchars($fechaFin) ?>">
+
+            <button type="submit">Aplicar Filtres</button>
+        </form>
+    </div>
+</section>
+
+<main class="products-section">
+    <table class="product-table">
+        <thead>
         <tr>
-            <td><?php echo htmlspecialchars($subhasta['data_hora']); ?></td>
-            <td><?php echo htmlspecialchars($subhasta['descripcio']); ?></td>
-            <td><?php echo htmlspecialchars($subhasta['username_subhastador']); ?></td>
+            <th>Data i Hora</th>
+            <th>Descripció</th>
+            <th>Estat</th>
+            <th>Productes</th>
         </tr>
-    <?php endforeach; ?>
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+        <?php if (!empty($subhastes)): ?>
+            <?php foreach ($subhastes as $subhasta): ?>
+                <?php
+                $subhastaAmbProductes = $controller->mostrarSubhastaAmbProductes($subhasta['id_subhasta']);
+                ?>
+                <tr>
+                    <td><?php echo htmlspecialchars($subhasta['data_hora'] ?? ''); ?></td>
+                    <td><?php echo htmlspecialchars($subhasta['descripcio'] ?? ''); ?></td>
+                    <td><?php echo htmlspecialchars($subhasta['estat'] ?? ''); ?></td>
+                    <td>
+                        <?php if (!empty($subhastaAmbProductes['productes'])): ?>
+                            <ul>
+                                <?php foreach ($subhastaAmbProductes['productes'] as $producte): ?>
+                                    <li><?php echo htmlspecialchars($producte['nom'] ?? 'Sin nombre'); ?></li>
+                                <?php endforeach; ?>
+                            </ul>
+                        <?php else: ?>
+                            No hi ha productes assignats
+                        <?php endif; ?>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <tr>
+                <td colspan="4">No hi ha subhastes disponibles</td>
+            </tr>
+        <?php endif; ?>
+        </tbody>
+    </table>
+</main>
+
+<!-- Footer -->
+<?php include 'footer.php'; ?>
+
 </body>
 </html>

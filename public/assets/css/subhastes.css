@@ -1,0 +1,161 @@
+/* General */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    background-color: #f5f5f5;
+}
+
+/* Main content */
+.products-section {
+    text-align: center;
+    padding: 20px;
+}
+
+.products-section h1 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+table.product-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    table-layout: auto;
+}
+
+table.product-table th, table.product-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+table.product-table th {
+    background-color: #2c3e50;
+    color: white;
+    font-size: 14px;
+}
+
+table.product-table td {
+    font-size: 12px;
+}
+
+.product-table td img {
+    max-width: 100px;
+    height: auto;
+}
+
+/* Button styles */
+.product-table button.validat {
+    background-color: yellow;
+    color: black;
+}
+
+.product-table button.rebutjat {
+    background-color: red;
+}
+
+.product-table button.assignat {
+    background-color: gray;
+}
+
+.product-table button.pendent {
+    background-color: orange;
+}
+
+.product-table button.venut {
+    background-color: green;
+}
+
+/* Filter section */
+.filter-section {
+    display: flex;
+    justify-content: right;
+    padding-top: 10px;
+    margin-bottom: 10px;
+}
+
+.filter-section select {
+    padding: 6px 10px;
+    font-size: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    min-width: 120px;
+    background-color: white;
+    transition: border-color 0.3s;
+}
+
+.filter-section select:hover {
+    border-color: #2c3e50;
+}
+
+.filter-section button {
+    padding: 6px 10px;
+    font-size: 12px;
+    background-color: #2c3e50;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.filter-section button:hover {
+    background-color: #2c3e50;
+}
+
+/* Textarea expand on click */
+textarea.expandable {
+    width: 100px;
+    height: 50px;
+    overflow: hidden;
+    transition: all 0.3s;
+    resize: none;
+}
+
+textarea.expandable:focus {
+    width: 300px;
+    height: 150px;
+}
+
+.filter-section-container {
+    display: flex !important;
+    padding-left: 20px;
+    padding-top: 20px;
+    padding-right: 20px;
+}
+
+.column-one, .column-two {
+    flex: 1;
+}
+
+.order-filter:link {
+    color: #f2ffff;
+    background-color: transparent;
+    text-decoration: none;
+}
+
+.order-filter:visited {
+    color: #f2ffff;
+    background-color: transparent;
+    text-decoration: none;
+}
+
+.order-filter:hover {
+    color: #f2ffff;
+    background-color: transparent;
+    text-decoration: none;
+}
+
+.order-filter:active {
+    color: #f2ffff;
+    background-color: transparent;
+    text-decoration: none;
+}
+
+.order-filter-button{
+    font-size: 16px;
+    text-decoration: none;
+}
