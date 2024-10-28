@@ -141,7 +141,10 @@ class SubhastadorController {
     // Nueva función para asignar producto a subasta
     public function assignProductToAuction($productId, $auctionId) {
         try {
-            $this->conn->beginTransaction();
+            $inTransaction = $this->conn->inTransaction();
+            if (!$inTransaction) {
+                $this->conn->beginTransaction();
+            }
 
             $newState = 'assignat'; // Utilizamos un valor permitido por el ENUM
             error_log("Intentando asignar el estado: '$newState'");
@@ -153,9 +156,13 @@ class SubhastadorController {
             $stmt->bindParam(':auctionId', $auctionId);
             $stmt->execute();
 
-            $this->conn->commit();
+            if (!$inTransaction) {
+                $this->conn->commit();
+            }
         } catch (Exception $e) {
-            $this->conn->rollBack();
+            if (!$inTransaction) {
+                $this->conn->rollBack();
+            }
             error_log($e->getMessage()); // Registro del error
             throw $e;
         }
@@ -164,7 +171,10 @@ class SubhastadorController {
     // Nueva función para desasignar producto de subasta
     public function unassignProductFromAuction($productId) {
         try {
-            $this->conn->beginTransaction();
+            $inTransaction = $this->conn->inTransaction();
+            if (!$inTransaction) {
+                $this->conn->beginTransaction();
+            }
 
             // Cambiar estado del producto a "pendent"
             $newState = 'pendent'; // Utilizamos un valor permitido por el ENUM
@@ -175,9 +185,13 @@ class SubhastadorController {
             $stmt->bindParam(':productId', $productId);
             $stmt->execute();
 
-            $this->conn->commit();
+            if (!$inTransaction) {
+                $this->conn->commit();
+            }
         } catch (Exception $e) {
-            $this->conn->rollBack();
+            if (!$inTransaction) {
+                $this->conn->rollBack();
+            }
             error_log($e->getMessage()); // Registro del error
             throw $e;
         }
