@@ -16,7 +16,7 @@ if ($venedorId !== null) {
 ?>
 
 <header class="main-header">
-    <div class="logo">
+    <div class="logo-title">
         <a href="index.php">
             <img class="header-logo" src="../../assets/img/logo_deal_cash.png" alt="Logo">
         </a>

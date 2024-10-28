@@ -11,7 +11,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh; /* Ocupa toda la altura de la ventana */
+    height: 85vh; /* Ocupa toda la altura de la ventana */
     background-image: url('../../assets/img/fondo_index.png'); /* Imagen de fondo */
     background-size: cover;
     background-position: center;

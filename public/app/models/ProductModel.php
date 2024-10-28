@@ -45,10 +45,9 @@ class ProductModel {
     }
 
     // Método para actualizar el estado del producto
-    public function updateProductState($productId, $newState) {
-        $query = "UPDATE producte SET estat = :newState WHERE id_producte = :productId";
+    public function deleteProduct($productId) {
+        $query = "DELETE FROM producte WHERE id_producte = :productId";
         $stmt = $this->conn->prepare($query);
-        $stmt->bindParam(':newState', $newState);
         $stmt->bindParam(':productId', $productId);
         return $stmt->execute();
     }

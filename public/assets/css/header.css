@@ -11,7 +11,7 @@
 }
 
 /* Logo y Título */
-.main-header .logo {
+.main-header .logo-title {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -20,11 +20,11 @@
 .header-logo {
     width: 130px;
     height: auto;
+    padding-top: 20px;
     transition: transform 0.3s ease;
-}
-
-.header-logo:hover {
-    transform: scale(1.1);
+    &:hover{
+        transform: scale(1.1);
+    }
 }
 
 .title {
@@ -33,10 +33,9 @@
     font-weight: bold;
     text-decoration: none;
     transition: color 0.3s ease;
-}
-
-.title:hover {
-    color: #FFFFFF;
+    &:hover{
+        color: #ffffff;
+    }
 }
 
 /* Navbar */
@@ -60,11 +59,10 @@
     padding: 5px 10px;
     transition: color 0.3s, background-color 0.3s;
     border-radius: 4px;
-}
-
-.navbar-menu li a:hover {
-    color: #FFFFFF;
+    &:hover{
+        color: #FFFFFF;
     background-color: rgba(255, 255, 255, 0.1);
+    }
 }
 
 /* Botones de Autenticación */
@@ -85,16 +83,14 @@
 
 .login-button {
     background-color: #0c9e3d;
-}
-
-.login-button:hover {
-    background-color: #0e692c;
+    &:hover{
+        background-color: #0e692c;
+    }
 }
 
 .logout-button {
     background-color: #ff0000;
-}
-
-.logout-button:hover {
-    background-color: #a50202;
+    &:hover{
+        background-color: #a50202;
+    }
 }
