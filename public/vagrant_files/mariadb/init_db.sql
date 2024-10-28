@@ -25,8 +25,10 @@ CREATE TABLE IF NOT EXISTS subhasta (
     descripcio VARCHAR(255) NOT NULL,
     percentatge INT NOT NULL DEFAULT 10,
     subhastador_id SMALLINT(4) NOT NULL,
+    estat ENUM('oberta', 'tancada') NOT NULL DEFAULT 'oberta',
     FOREIGN KEY (subhastador_id) REFERENCES usuari(id_usuari) ON DELETE CASCADE
     );
+
 
     -- Crear la tabla 'producte' solo si no existe
 CREATE TABLE IF NOT EXISTS producte (
