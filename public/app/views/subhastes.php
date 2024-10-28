@@ -67,7 +67,7 @@ $subhastes = $controller->listarSubhastes($status, $fechaInicio, $fechaFin);
         <tr>
             <th>Data i Hora</th>
             <th>Descripció</th>
-            <th>Estat</th>
+            <th>Percentatge</th>
             <th>Productes</th>
         </tr>
         </thead>
@@ -80,7 +80,7 @@ $subhastes = $controller->listarSubhastes($status, $fechaInicio, $fechaFin);
                 <tr>
                     <td><?php echo htmlspecialchars($subhasta['data_hora'] ?? ''); ?></td>
                     <td><?php echo htmlspecialchars($subhasta['descripcio'] ?? ''); ?></td>
-                    <td><?php echo htmlspecialchars($subhasta['estat'] ?? ''); ?></td>
+                    <td><?php echo htmlspecialchars($subhasta['percentatge'] ?? ''); ?></td>
                     <td>
                         <?php if (!empty($subhastaAmbProductes['productes'])): ?>
                             <ul>

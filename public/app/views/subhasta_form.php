@@ -36,6 +36,9 @@ $username = isset($_SESSION['username']) ? $_SESSION['username'] : '';
                 <label for="descripcio">Descripció:</label>
                 <textarea id="descripcio" name="descripcio" rows="4" required></textarea><br>
 
+                <label for="percentatge">Percentatge de la venda (%):</label>
+                <input type="number" id="percentatge" name="percentatge" value="10" min="0" max="100" required><br>
+
                 <input type="hidden" name="subhastador_username" value="<?= htmlspecialchars($username); ?>">
 
                 <input type="submit" value="Crear subhasta" class="boto-enviar">
