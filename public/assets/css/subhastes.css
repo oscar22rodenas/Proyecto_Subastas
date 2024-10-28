@@ -159,3 +159,32 @@ textarea.expandable:focus {
     font-size: 16px;
     text-decoration: none;
 }
+
+/* Estilos para los nuevos botones */
+.btn-tick {
+    background-color: green;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.btn-cross {
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.btn-tick:hover, .btn-cross:hover {
+    opacity: 0.8;
+}
+
+.btn-tick i, .btn-cross i {
+    pointer-events: none; /* ensures icons don't capture click events */
+}
