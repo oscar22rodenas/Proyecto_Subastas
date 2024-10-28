@@ -31,7 +31,7 @@ if (isset($_SESSION['loggedin']) && $_SESSION['rol'] == 'venedor') {
 <main>
     <section class="hero-section">
         <div class="hero-content">
-            <h1>Benvingut a DealCash</h1>
+            <h1>Benvingut a Deal Cash</h1>
             <p>Explora les nostres subhastes úniques i emocionants.</p>
             <a href="productes.php" class="btn-hero">Veure Productes</a>
         </div>

@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS subhasta (
     id_subhasta SMALLINT(4) AUTO_INCREMENT PRIMARY KEY,
     data_hora DATETIME NOT NULL,
     descripcio VARCHAR(255) NOT NULL,
-    percentatge INT(3) NOT NULL DEFAULT 10;
+    percentatge INT NOT NULL DEFAULT 10,
     subhastador_id SMALLINT(4) NOT NULL,
     FOREIGN KEY (subhastador_id) REFERENCES usuari(id_usuari) ON DELETE CASCADE
     );
