@@ -28,19 +28,19 @@ class ProductController {
         return $this->productModel->getSubhastadorByProductId($productId);
     }
 
-    public function hasLikedProduct($productId, $userId) {
-        return $this->productModel->hasLikedProduct($productId, $userId);
+    public function hasLikedProduct($productId, $userId = null) {
+        return $this->productModel->hasLikedProduct($productId, $userId, $userId ? null : session_id());
     }
 
-    public function addLike($productId, $userId) {
-        return $this->productModel->addLike($productId, $userId);
+    public function likeProduct($productId, $userId = null) {
+        if ($this->hasLikedProduct($productId, $userId)) {
+            $this->productModel->removeLike($productId, $userId, $userId ? null : session_id());
+        } else {
+            $this->productModel->addLike($productId, $userId, $userId ? null : session_id());
+        }
     }
 
     public function getLikesCount($productId) {
         return $this->productModel->getLikesCount($productId);
-    }
-
-    public function removeLike($productId, $userId) {
-        return $this->productModel->removeLike($productId, $userId);
     }
 }

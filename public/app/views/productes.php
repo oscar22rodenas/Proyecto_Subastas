@@ -9,15 +9,15 @@ require_once '../config/depuracio_config.php';
 $productController = new ProductController();
 $products = $productController->getProducts();
 
+$guestId = session_id();
+
 if (isset($_POST['like_button'])) {
     $productId = $_POST['product_id'];
-    $userId = $_SESSION['user_id'];
-    if ($productController->hasLikedProduct($productId, $userId)) {
-        $productController->removeLike($productId, $userId);
-    } else {
-        $productController->likeProduct($productId, $userId);
-    }
-    header('Location: productes.php'); 
+    $userId = $_SESSION['user_id'] ?? null;
+
+    $productController->likeProduct($productId, $userId);
+
+    header('Location: productes.php');
     exit;
 }
 ?>
@@ -40,46 +40,54 @@ if (isset($_POST['like_button'])) {
 <?php include 'header.php'; ?>
 <!-- Main content -->
 <main class="products-main">
-    <section class="products-section">
-        <h1>Productes</h1>
-        <!-- Buscador y Filtro -->
-        <section class="filter-section">
-            <input type="text" id="searchBar" placeholder="Buscar producto...">
+<section class="products-section">
+    <h1>Productes</h1>
+    <!-- Buscador y Filtro -->
+    <section class="filter-section">
+        <input type="text" id="searchBar" placeholder="Buscar producto...">
 
-            <select id="priceFilter">
-                <option value="">Filtrar por precio</option>
-                <option value="0-50">0 - 50 €</option>
-                <option value="50-100">50 - 100 €</option>
-                <option value="100-200">100 - 200 €</option>
-            </select>
+        <select id="priceFilter">
+            <option value="">Filtrar por precio</option>
+            <option value="0-50">0 - 50 €</option>
+            <option value="50-100">50 - 100 €</option>
+            <option value="100-200">100 - 200 €</option>
+        </select>
 
-            <button onclick="filterProducts()">Aplicar Filtros</button>
-        </section>
-
-        <div class="product-flex">
-            <?php foreach ($products as $product): ?>
-                <?php if (DEBUG_VISIBILITY_PRODUCT || $product['validat']): ?>
-                    <div class="product-card">
-                        <div class="product-image">
-                            <img src="<?= $product['foto']; ?>" alt="<?= $product['nom']; ?>">
-                        </div>
-                        <h2 class="titol-tercer"><?= $product['nom']; ?></h2>
-                        <p><?= $product['descripcio_curta']; ?></p>
-                        <p><?= $product['preu']; ?> €</p>
-                        <form method="POST" action="productes.php">
-                        <input type="hidden" name="product_id" value="<?= $product['id_producte']; ?>">
-                        <?php if ($productController->hasLikedProduct($product['id_producte'], $_SESSION['user_id'])): ?>
-                            <button type="submit" name="like_button">Quitar Me Gusta</button>
-                        <?php else: ?>
-                            <button type="submit" name="like_button">Me Gusta</button>
-                        <?php endif; ?>
-                    </form>
-                        <p>Likes: <?= $productController->getLikesCount($product['id_producte']); ?></p>
-                    </div>
-                <?php endif; ?>
-            <?php endforeach; ?>
-        </div>
+        <button onclick="filterProducts()">Aplicar Filtros</button>
     </section>
+
+    <div class="product-flex">
+        <?php foreach ($products as $product): ?>
+            <?php if (DEBUG_VISIBILITY_PRODUCT || $product['validat']): ?>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="<?= htmlspecialchars($product['foto']); ?>" alt="<?= htmlspecialchars($product['nom']); ?>">
+                    </div>
+                    <h2 class="titol-tercer"><?= htmlspecialchars($product['nom']); ?></h2>
+                    <p><?= htmlspecialchars($product['descripcio_curta']); ?></p>
+                    <p><?= htmlspecialchars($product['preu']); ?> €</p>
+
+                    <form method="POST" action="productes.php">
+                        <input type="hidden" name="product_id" value="<?= htmlspecialchars($product['id_producte']); ?>">
+                        
+                        <?php
+                            // Verificamos si el usuario está registrado o es invitado
+                            $userId = $_SESSION['user_id'] ?? null;
+                            $guestId = $userId ? null : session_id();
+
+                            if ($productController->hasLikedProduct($product['id_producte'], $userId, $guestId)): ?>
+                                <button type="submit" name="like_button">Quitar Me Gusta</button>
+                            <?php else: ?>
+                                <button type="submit" name="like_button">Me Gusta</button>
+                            <?php endif; ?>
+                    </form>
+
+                    <p>Likes: <?= $productController->getLikesCount($product['id_producte']); ?></p>
+                </div>
+            <?php endif; ?>
+        <?php endforeach; ?>
+    </div>
+</section>
 </main>
 
 <!-- Footer -->
