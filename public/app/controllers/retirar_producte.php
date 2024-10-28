@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $result = $productController->updateProductState($productId, $newState);
 
     if ($result) {
-        $_SESSION['message'] = "Producte retirat correctament.";
+        $_SESSION['message'] = "Producte retirat correctamentq.";
     } else {
         $_SESSION['error'] = "Error al retirar el producte.";
     }

@@ -51,7 +51,7 @@ $products = $productController->getProductsByUser($venedorId);
                         if (in_array($product['estat'], $allowedStates)): ?>
                             <?php if (isset($product['id_producte'])): ?>
                                 <!-- Asegúrate de que la ruta de 'action' apunta al archivo correcto -->
-                                <form method="POST" action="../../public/app/controllers/retirar_producte.php">
+                                <form method="POST" action="../../app/controllers/retirar_producte.php">
                                     <input type="hidden" name="product_id" value="<?= htmlspecialchars($product['id_producte']); ?>">
                                     <button type="submit">Retirar de la venda</button>
                                 </form>
