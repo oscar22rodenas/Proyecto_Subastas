@@ -196,5 +196,22 @@ class SubhastadorController {
             throw $e;
         }
     }
+
+    // Nueva función para cambiar el estado de la subhasta
+    public function cambiarEstadoSubhasta($subhastaId, $nuevoEstado) {
+        try {
+            $this->conn->beginTransaction();
+
+            $stmt = $this->conn->prepare("UPDATE subhasta SET estat = :nuevoEstado WHERE id_subhasta = :subhastaId");
+            $stmt->bindParam(':nuevoEstado', $nuevoEstado);
+            $stmt->bindParam(':subhastaId', $subhastaId);
+            $stmt->execute();
+
+            $this->conn->commit();
+        } catch (Exception $e) {
+            $this->conn->rollBack();
+            throw $e;
+        }
+    }
 }
 ?>
