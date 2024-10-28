@@ -19,7 +19,15 @@ CREATE TABLE IF NOT EXISTS usuari (
     rol ENUM('comprador', 'venedor', 'subhastador') NOT NULL -- Agregar columna para roles
     );
 
--- Crear la tabla 'producte' solo si no existe
+CREATE TABLE IF NOT EXISTS subhasta (
+    id_subhasta SMALLINT(4) AUTO_INCREMENT PRIMARY KEY,
+    data_hora DATETIME NOT NULL,
+    descripcio VARCHAR(255) NOT NULL,
+    subhastador_id SMALLINT(4) NOT NULL,
+    FOREIGN KEY (subhastador_id) REFERENCES usuari(id_usuari) ON DELETE CASCADE
+    );
+
+    -- Crear la tabla 'producte' solo si no existe
 CREATE TABLE IF NOT EXISTS producte (
     id_producte SMALLINT(4) AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(100) NOT NULL,
@@ -27,16 +35,20 @@ CREATE TABLE IF NOT EXISTS producte (
     descripcio_llarga VARCHAR(1000) NOT NULL,
     foto VARCHAR(200) NOT NULL,
     preu DOUBLE NOT NULL,
-    estat ENUM('pendent', 'validat', 'rebutjat', 'assignat', 'venut') DEFAULT 'pendent',
+    estat ENUM('pendent', 'validat', 'rebutjat', 'assignat', 'venut', 'assignat a una subhasta', 'retirat') DEFAULT 'pendent',
     observacio_subhastador VARCHAR(255),
     usuari_id SMALLINT(4),
+    subhasta_id SMALLINT(4) NULL,
     rol_usuari ENUM('comprador', 'venedor') NOT NULL,
     FOREIGN KEY (usuari_id) REFERENCES usuari(id_usuari)
+    ON DELETE SET NULL
+    ON UPDATE CASCADE,
+    FOREIGN KEY (subhasta_id) REFERENCES subhasta(id_subhasta)
     ON DELETE SET NULL
     ON UPDATE CASCADE
     );
 
-CREATE TABLE IF NOT EXISTS missatge (
+    CREATE TABLE IF NOT EXISTS missatge (
     id_missatge INT AUTO_INCREMENT PRIMARY KEY,
     producte_id SMALLINT(4),
     venedor_id SMALLINT(4),
@@ -46,22 +58,14 @@ CREATE TABLE IF NOT EXISTS missatge (
     FOREIGN KEY (producte_id) REFERENCES producte(id_producte),
     FOREIGN KEY (venedor_id) REFERENCES usuari(id_usuari)
     );
-    
--- Taula de Likes
+
+    -- Taula de Likes
 CREATE TABLE IF NOT EXISTS likes_producte (
     id_like INT AUTO_INCREMENT PRIMARY KEY,
     producte_id SMALLINT(4) NOT NULL,
     usuari_id SMALLINT(4) NOT NULL,
     FOREIGN KEY (producte_id) REFERENCES producte(id_producte) ON DELETE CASCADE,
     FOREIGN KEY (usuari_id) REFERENCES usuari(id_usuari) ON DELETE CASCADE
-    );
-
-CREATE TABLE IF NOT EXISTS subhasta (
-    id_subhasta SMALLINT(4) AUTO_INCREMENT PRIMARY KEY,
-    data_hora DATETIME NOT NULL,
-    descripcio VARCHAR(255) NOT NULL,
-    subhastador_id SMALLINT(4) NOT NULL,
-    FOREIGN KEY (subhastador_id) REFERENCES usuari(id_usuari) ON DELETE CASCADE
     );
 
 -- Insertar usuarios en la tabla usuari

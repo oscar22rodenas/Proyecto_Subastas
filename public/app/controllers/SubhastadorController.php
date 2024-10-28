@@ -9,6 +9,24 @@ class SubhastadorController {
         $this->conn = $conn;
     }
 
+    // Añadimos un método para listar las subhastes
+    public function listarSubhastes($status = 'totes', $fechaInicio = null, $fechaFin = null) {
+        $subhastaModel = new SubhastaModel($this->conn);
+        return $subhastaModel->obtenirSubhastes($status, $fechaInicio, $fechaFin);
+    }
+
+    // Método para mostrar detalles de una subhasta
+    public function mostrarSubhasta($id) {
+        $subhastaModel = new SubhastaModel($this->conn);
+        return $subhastaModel->obtenirSubhasta($id);
+    }
+
+    // Método para mostrar detalles de una subhasta incluyendo productos asignados
+    public function mostrarSubhastaAmbProductes($id) {
+        $subhastaModel = new SubhastaModel($this->conn);
+        return $subhastaModel->obtenirSubhastaAmbProductes($id);
+    }
+
     public function getProductsUserName($estadoFiltro = '') {
         if (!empty($estadoFiltro)) {
             $stmt = $this->conn->prepare("SELECT p.*, u.nom_usuari 
@@ -118,6 +136,51 @@ class SubhastadorController {
         $stmt->bindParam(':product_id', $productId);
         $stmt->execute();
         return $stmt->fetch(PDO::FETCH_ASSOC)['total_likes'];
+    }
+
+    // Nueva función para asignar producto a subasta
+    public function assignProductToAuction($productId, $auctionId) {
+        try {
+            $this->conn->beginTransaction();
+
+            $newState = 'assignat'; // Utilizamos un valor permitido por el ENUM
+            error_log("Intentando asignar el estado: '$newState'");
+
+            // Cambiar estado del producto a "assignat"
+            $stmt = $this->conn->prepare("UPDATE producte SET estat = :newState, subhasta_id = :auctionId WHERE id_producte = :productId");
+            $stmt->bindParam(':newState', $newState);
+            $stmt->bindParam(':productId', $productId);
+            $stmt->bindParam(':auctionId', $auctionId);
+            $stmt->execute();
+
+            $this->conn->commit();
+        } catch (Exception $e) {
+            $this->conn->rollBack();
+            error_log($e->getMessage()); // Registro del error
+            throw $e;
+        }
+    }
+
+    // Nueva función para desasignar producto de subasta
+    public function unassignProductFromAuction($productId) {
+        try {
+            $this->conn->beginTransaction();
+
+            // Cambiar estado del producto a "pendent"
+            $newState = 'pendent'; // Utilizamos un valor permitido por el ENUM
+            error_log("Intentando asignar el estado: '$newState'");
+
+            $stmt = $this->conn->prepare("UPDATE producte SET estat = :newState, subhasta_id = NULL WHERE id_producte = :productId");
+            $stmt->bindParam(':newState', $newState);
+            $stmt->bindParam(':productId', $productId);
+            $stmt->execute();
+
+            $this->conn->commit();
+        } catch (Exception $e) {
+            $this->conn->rollBack();
+            error_log($e->getMessage()); // Registro del error
+            throw $e;
+        }
     }
 }
 ?>

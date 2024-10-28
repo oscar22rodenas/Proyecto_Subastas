@@ -1,35 +1,74 @@
-/* Footer */
+/* Estilo para el Footer */
 .footer {
     background-color: #2C3E50;
-    padding: 5px; 
     color: #F4F4F4;
+    padding: 10px 20px; /* Ajusta el padding para hacer el footer fino */
     display: flex;
-    justify-content: space-between; /* Espacio entre secciones */
-    align-items: center; /* Centrar verticalmente */
-    text-align: left; /* Ajustar textos a la izquierda */
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40px; /* Altura ajustada para hacerlo fino */
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1); /* Sombra sutil para separación */
 }
 
 .footer-section {
-    list-style-type: none;
-    margin: 0; /* Eliminar márgenes */
-    padding: 0; /* Eliminar padding */
+    display: flex;
+    align-items: center;
+}
+
+.footer-section.left-section {
+    flex: 1;
+}
+
+.footer-section.center-section {
+    display: flex;
+    justify-content: center;
+}
+
+.footer-section.right-section {
+    flex: 1;
+    text-align: right; /* Alinea "Deal Cash™" a la derecha */
 }
 
 .footer-section ul {
     padding: 0;
-    margin: 0; /* Eliminar márgenes */
-    list-style: none; /* Eliminar estilo de lista */
+    margin: 0;
+    list-style: none;
 }
 
 .footer-section ul li {
-    margin-bottom: 2px; /* Reducir margen para hacerlo más compacto */
-    font-size: 16px; /* Ajustar tamaño de la fuente */
+    margin: 0; /* Sin margen para mantenerlo compacto */
 }
 
 .footer-logo {
-    width: 150px; /* Ajustar tamaño del logo */
-    transition: transform 0.3s ease; /* Transición suave */
-    &:hover{
-        transform: scale(1.1); /* Agrandar ligeramente el logo */
+    width: 80px; /* Tamaño reducido del logo */
+    transition: transform 0.3s ease;
+}
+
+.footer-logo:hover {
+    transform: scale(1.1); /* Efecto hover en el logo */
+}
+
+/* Ajuste para pantallas pequeñas */
+@media (max-width: 600px) {
+    .footer {
+        flex-direction: column;
+        text-align: center;
+        height: auto; /* Ajusta la altura en pantallas pequeñas */
+        padding: 10px;
+    }
+
+    .footer-section {
+        margin: 5px 0;
+    }
+
+    .footer-logo {
+        width: 70px;
     }
 }

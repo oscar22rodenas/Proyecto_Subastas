@@ -28,28 +28,27 @@ $messages = $venedorController->getMessagesByVenedor($venedorId);
 </head>
 
 <body>
-    <!-- Header -->
-    <?php include 'header.php'; ?>
+<!-- Header -->
+<?php include 'header.php'; ?>
 
-    <section class="message-section">
-        <h1>Missatges dels Subhastadors</h1>
-        <?php if (count($messages) > 0): ?>
-            <ul>
-                <?php foreach ($messages as $message): ?>
-                    <!-- Añade clases según el estado del mensaje -->
-                    <li class="producte-<?= htmlspecialchars($message['estat']); ?>">
-                        <strong>Producte:</strong> <?= htmlspecialchars($message['product_name']); ?><br>
-                        <strong>Estat:</strong> <?= htmlspecialchars($message['estat']); ?><br>
-                        <strong>Missatge:</strong> <?= htmlspecialchars($message['missatge']); ?><br>
-                    </li>
-                <?php endforeach; ?>
-            </ul>
-        <?php else: ?>
-            <p>No tens missatges.</p>
-        <?php endif; ?>
-    </section>
-    <!-- Footer -->
-    <?php include 'footer.php'; ?>
+<section class="message-section">
+    <h1>Missatges dels Subhastadors</h1>
+    <?php if (count($messages) > 0): ?>
+        <ul>
+            <?php foreach ($messages as $message): ?>
+                <li class="producte-<?= htmlspecialchars($message['estat'] ?? ''); ?>">
+                    <strong>Producte:</strong> <?= htmlspecialchars($message['product_name'] ?? 'Desconegut'); ?><br>
+                    <strong>Estat:</strong> <?= htmlspecialchars($message['estat'] ?? 'Desconegut'); ?><br>
+                    <strong>Missatge:</strong> <?= htmlspecialchars($message['missatge'] ?? ''); ?><br>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    <?php else: ?>
+        <p>No tens missatges.</p>
+    <?php endif; ?>
+</section>
+<!-- Footer -->
+<?php include 'footer.php'; ?>
 </body>
 
 </html>

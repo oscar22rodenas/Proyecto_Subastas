@@ -5,11 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="1210dfed-ed9e-4ae4-982c-7ef4bfa252cb" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/public/assets/js/fontawesome.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/app/views/header.php" beforeDir="false" afterPath="$PROJECT_DIR$/public/app/views/header.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/assets/css/header.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/css/header.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/vagrant_files/mariadb/init_db.sql" beforeDir="false" afterPath="$PROJECT_DIR$/public/vagrant_files/mariadb/init_db.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/app/controllers/retirar_producte.php" beforeDir="false" afterPath="$PROJECT_DIR$/public/app/controllers/retirar_producte.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -68,18 +65,20 @@
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;develop&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;modificaciofinde&quot;,
     &quot;last_opened_file_path&quot;: &quot;C:/Users/viedm/OneDrive/Documentos/GIT/projecte_1_subastas&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;configurable.group.appearance&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\viedm\OneDrive\Documentos\GIT\projecte_1_subastas\public\assets\img" />
       <recent name="C:\Users\viedm\OneDrive\Documentos\GIT\projecte_1_subastas\public\app\models" />
       <recent name="C:\Users\viedm\OneDrive\Documentos\GIT\projecte_1_subastas\public\vagrant_files\images" />
     </key>
@@ -114,10 +113,20 @@
       <workItem from="1729518092605" duration="7722000" />
       <workItem from="1729605353593" duration="3027000" />
       <workItem from="1729707869567" duration="2138000" />
+      <workItem from="1729933118520" duration="2348000" />
+      <workItem from="1729953981435" duration="5797000" />
+      <workItem from="1730049910117" duration="464000" />
+      <workItem from="1730051779338" duration="701000" />
+      <workItem from="1730052807742" duration="1062000" />
+      <workItem from="1730126150852" duration="444000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>
