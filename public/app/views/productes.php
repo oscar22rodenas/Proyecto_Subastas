@@ -80,7 +80,7 @@ if (isset($_POST['like_button'])) {
                             <h2 class="titol-tercer"><?= htmlspecialchars($product['nom']); ?></h2>
                             <p><?= htmlspecialchars($product['descripcio_curta']); ?></p>
                             <p><?= htmlspecialchars($product['preu']); ?> €</p>
-
+                            <p class="text-likes">Likes: <?= $productController->getLikesCount($product['id_producte']); ?></p>
                             <form method="POST" action="productes.php">
                                 <input type="hidden" name="product_id" value="<?= htmlspecialchars($product['id_producte']); ?>">
 
@@ -104,7 +104,6 @@ if (isset($_POST['like_button'])) {
                                 <?php endif; ?>
                             </form>
 
-                            <p>Likes: <?= $productController->getLikesCount($product['id_producte']); ?></p>
                         </div>
                     <?php endif; ?>
                 <?php endforeach; ?>
