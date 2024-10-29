@@ -53,7 +53,7 @@ $products = $productController->getProductsByUser($venedorId);
                                 <!-- Asegúrate de que la ruta de 'action' apunta al archivo correcto -->
                                 <form method="POST" action="../../app/controllers/retirar_producte.php">
                                     <input type="hidden" name="product_id" value="<?= htmlspecialchars($product['id_producte']); ?>">
-                                    <button type="submit" class="remove-button"><i class="fas fa-trash-alt"></i></button>
+                                    <button type="submit" class="remove-button"><i class="fas fa-trash"></i></button>
                                 </form>
                             <?php else: ?>
                                 <p>Error: Clave "id_producte" no encontrada en el producto.</p>
