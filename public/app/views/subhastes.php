@@ -62,6 +62,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && esSubhastador()) {
                 <option value="totes" <?= $status === 'totes' ? 'selected' : '' ?>>Totes</option>
                 <option value="obertes" <?= $status === 'obertes' ? 'selected' : '' ?>>Obertes</option>
                 <option value="tancades" <?= $status === 'tancades' ? 'selected' : '' ?>>Tancades</option>
+                <!-- Añadir la nueva opción para las subhastes iniciades -->
+                <option value="iniciades" <?= $status === 'iniciades' ? 'selected' : '' ?>>Iniciades</option>
             </select>
 
             <label for="fechaInicio">Data Inici:</label>
@@ -100,6 +102,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && esSubhastador()) {
                         <td>
                             <form method="POST" action="">
                                 <input type="hidden" name="subhastaId" value="<?php echo htmlspecialchars($subhasta['id_subhasta']); ?>">
+                                <?php if ($subhasta['estat'] !== 'iniciada'): ?>
+                                    <button type="submit" name="nuevoEstado" value="iniciada" class="btn-start">
+                                        Iniciar
+                                    </button>
+                                <?php endif; ?>
                                 <button type="submit" name="nuevoEstado" value="oberta" class="btn-tick">
                                     <i class="fas fa-check"></i>
                                 </button>

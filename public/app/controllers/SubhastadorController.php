@@ -9,19 +9,16 @@ class SubhastadorController {
         $this->conn = $conn;
     }
 
-    // Añadimos un método para listar las subhastes
     public function listarSubhastes($status = 'totes', $fechaInicio = null, $fechaFin = null) {
         $subhastaModel = new SubhastaModel($this->conn);
         return $subhastaModel->obtenirSubhastes($status, $fechaInicio, $fechaFin);
     }
 
-    // Método para mostrar detalles de una subhasta
     public function mostrarSubhasta($id) {
         $subhastaModel = new SubhastaModel($this->conn);
         return $subhastaModel->obtenirSubhasta($id);
     }
 
-    // Método para mostrar detalles de una subhasta incluyendo productos asignados
     public function mostrarSubhastaAmbProductes($id) {
         $subhastaModel = new SubhastaModel($this->conn);
         return $subhastaModel->obtenirSubhastaAmbProductes($id);
@@ -46,6 +43,13 @@ class SubhastadorController {
 
     public function updateProductState($productId, $newState, $mensaje = '') {
         try {
+            // Lista de estados válidos para la columna `estat` de la tabla `producte`
+            $estadosValidos = ['pendent', 'validat', 'rebutjat', 'assignat', 'venut', 'assignat a una subhasta', 'retirat'];
+
+            if (!in_array($newState, $estadosValidos)) {
+                throw new Exception("Estado no válido: $newState");
+            }
+
             $this->conn->beginTransaction();
 
             $stmt = $this->conn->prepare("UPDATE producte SET estat = :newState WHERE id_producte = :productId");
@@ -71,6 +75,7 @@ class SubhastadorController {
             $this->conn->commit();
         } catch (Exception $e) {
             $this->conn->rollBack();
+            error_log($e->getMessage());
             throw $e;
         }
     }
@@ -92,7 +97,6 @@ class SubhastadorController {
         }
     }
 
-    // Nueva funcionalidad para crear subhastas
     public function crearSubhasta() {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $dataHora = $_POST['dataHora'] ?? '';
@@ -138,7 +142,6 @@ class SubhastadorController {
         return $stmt->fetch(PDO::FETCH_ASSOC)['total_likes'];
     }
 
-    // Nueva función para asignar producto a subasta
     public function assignProductToAuction($productId, $auctionId) {
         try {
             $inTransaction = $this->conn->inTransaction();
@@ -146,10 +149,8 @@ class SubhastadorController {
                 $this->conn->beginTransaction();
             }
 
-            $newState = 'assignat'; // Utilizamos un valor permitido por el ENUM
-            error_log("Intentando asignar el estado: '$newState'");
+            $newState = 'assignat';
 
-            // Cambiar estado del producto a "assignat"
             $stmt = $this->conn->prepare("UPDATE producte SET estat = :newState, subhasta_id = :auctionId WHERE id_producte = :productId");
             $stmt->bindParam(':newState', $newState);
             $stmt->bindParam(':productId', $productId);
@@ -163,12 +164,11 @@ class SubhastadorController {
             if (!$inTransaction) {
                 $this->conn->rollBack();
             }
-            error_log($e->getMessage()); // Registro del error
+            error_log($e->getMessage());
             throw $e;
         }
     }
 
-    // Nueva función para desasignar producto de subasta
     public function unassignProductFromAuction($productId) {
         try {
             $inTransaction = $this->conn->inTransaction();
@@ -176,9 +176,7 @@ class SubhastadorController {
                 $this->conn->beginTransaction();
             }
 
-            // Cambiar estado del producto a "pendent"
-            $newState = 'pendent'; // Utilizamos un valor permitido por el ENUM
-            error_log("Intentando asignar el estado: '$newState'");
+            $newState = 'pendent';
 
             $stmt = $this->conn->prepare("UPDATE producte SET estat = :newState, subhasta_id = NULL WHERE id_producte = :productId");
             $stmt->bindParam(':newState', $newState);
@@ -192,24 +190,33 @@ class SubhastadorController {
             if (!$inTransaction) {
                 $this->conn->rollBack();
             }
-            error_log($e->getMessage()); // Registro del error
+            error_log($e->getMessage());
             throw $e;
         }
     }
 
-    // Nueva función para cambiar el estado de la subhasta
     public function cambiarEstadoSubhasta($subhastaId, $nuevoEstado) {
         try {
             $this->conn->beginTransaction();
 
+            // Verifica si el nuevoEstado es válido
+            $estadoValido = in_array($nuevoEstado, ['oberta', 'tancada', 'iniciada']);
+            if (!$estadoValido) {
+                throw new Exception("Estado no válido: $nuevoEstado");
+            }
+
+            // Mensaje de depuración para verificar el nuevoEstado
+            error_log("Intentando cambiar el estado de la subhasta a: $nuevoEstado");
+
             $stmt = $this->conn->prepare("UPDATE subhasta SET estat = :nuevoEstado WHERE id_subhasta = :subhastaId");
-            $stmt->bindParam(':nuevoEstado', $nuevoEstado);
             $stmt->bindParam(':subhastaId', $subhastaId);
+            $stmt->bindParam(':nuevoEstado', $nuevoEstado);
             $stmt->execute();
 
             $this->conn->commit();
         } catch (Exception $e) {
             $this->conn->rollBack();
+            error_log($e->getMessage());  // Agrega un mensaje al log para depuración
             throw $e;
         }
     }

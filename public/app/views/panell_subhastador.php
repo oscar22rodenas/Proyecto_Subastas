@@ -46,15 +46,14 @@ $products = ordenarProductos($products, $order, $direction);
 
 // Obtener todas las subastas disponibles
 try {
-    $sql = "SELECT id_subhasta, data_hora, descripcio FROM subhasta";
+    $sql = "SELECT id_subhasta, data_hora, descripcio, estat FROM subhasta";
     $stmt = $conn->prepare($sql);
     $stmt->execute();
     $subhastes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    echo "Error en recuperar las subhastes: " . $e->getMessage();
+    echo "Error al recuperar las subhastas: " . $e->getMessage();
     exit();
 }
-
 ?>
 
 <!DOCTYPE html>
@@ -63,7 +62,7 @@ try {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panell subhastador</title>
+    <title>Panell Subhastador</title>
     <link rel="stylesheet" href="../../assets/css/header.css">
     <link rel="stylesheet" href="../../assets/css/panell_subhastador.css">
     <link rel="stylesheet" href="../../assets/css/footer.css">
@@ -85,7 +84,7 @@ try {
                 <option value="">Filtrar per estat</option>
                 <option value="validat" <?= $estadoFiltro === 'validat' ? 'selected' : ''; ?>>Validat</option>
                 <option value="rebutjat" <?= $estadoFiltro === 'rebutjat' ? 'selected' : ''; ?>>Rebutjat</option>
-                <option value="assignat" <?= $estadoFiltro === 'assignat' ? 'selected' : ''; ?>>Asignat</option>
+                <option value="assignat" <?= $estadoFiltro === 'assignat' ? 'selected' : ''; ?>>Assignat</option>
                 <option value="pendent" <?= $estadoFiltro === 'pendent' ? 'selected' : ''; ?>>Pendent</option>
             </select>
             <button type="submit">Aplicar Filtres</button>
@@ -127,35 +126,33 @@ try {
             <th>Missatge</th>
             <th>Acció</th>
             <th>Assignar a Subhasta</th>
-            <th>Desasignar de Subhasta</th>
+            <th>Desassignar de Subhasta</th>
         </tr>
         </thead>
         <tbody>
         <?php foreach ($products as $producto): ?>
             <tr>
-                <td>
-                    <img src="<?= isset($producto['foto']) && !is_null($producto['foto']) ? htmlspecialchars($producto['foto']) : '../../assets/img/default_image.png'; ?>" alt="Imatge del producte">
-                </td>
+                <td><img src="<?= isset($producto['foto']) && !is_null($producto['foto']) ? htmlspecialchars($producto['foto']) : '../../assets/img/default_image.png'; ?>" alt="Imatge del producte"></td>
                 <td><?= htmlspecialchars($producto['estat']); ?></td>
                 <td><?= htmlspecialchars($producto['nom']); ?></td>
                 <td>€<?= htmlspecialchars($producto['preu']); ?></td>
                 <td><?= htmlspecialchars($producto['nom_usuari']); ?></td>
-                <td><?= $subhastadorController->getLikesCount($producto['id_producte']); ?></td> <!-- Mostrar número de "Me gusta" -->
+                <td><?= $subhastadorController->getLikesCount($producto['id_producte']); ?></td>
                 <td>
-                    <textarea name="descripcio_llarga" class="expandable"><?= htmlspecialchars($producto['descripcio_llarga'] ?? ''); ?></textarea>
+                    <form method="post" action="panell_subhastador.php">
+                        <textarea name="descripcio_llarga" class="expandable"><?= htmlspecialchars($producto['descripcio_llarga'] ?? ''); ?></textarea>
                 </td>
                 <td>
                     <textarea name="descripcio_curta" class="expandable"><?= htmlspecialchars($producto['descripcio_curta'] ?? ''); ?></textarea>
                 </td>
                 <td>
-                    <form method="post" action="panell_subhastador.php">
-                        <input type="hidden" name="product_id" value="<?= htmlspecialchars($producto['id_producte']); ?>">
-                        <select name="new_state" required>
-                            <option value="validat" <?= $producto['estat'] === 'validat' ? 'selected' : ''; ?>>Validat</option>
-                            <option value="rebutjat" <?= $producto['estat'] === 'rebutjat' ? 'selected' : ''; ?>>Rebutjat</option>
-                            <option value="assignat" <?= $producto['estat'] === 'assignat' ? 'selected' : ''; ?>>Assignat</option>
-                            <option value="venut" <?= $producto['estat'] === 'venut' ? 'selected' : ''; ?>>Venut</option>
-                        </select>
+                    <input type="hidden" name="product_id" value="<?= htmlspecialchars($producto['id_producte']); ?>">
+                    <select name="new_state" required>
+                        <option value="validat" <?= $producto['estat'] === 'validat' ? 'selected' : ''; ?>>Validat</option>
+                        <option value="rebutjat" <?= $producto['estat'] === 'rebutjat' ? 'selected' : ''; ?>>Rebutjat</option>
+                        <option value="assignat" <?= $producto['estat'] === 'assignat' ? 'selected' : ''; ?>>Assignat</option>
+                        <option value="venut" <?= $producto['estat'] === 'venut' ? 'selected' : ''; ?>>Venut</option>
+                    </select>
                 </td>
                 <td>
                     <textarea name="message" placeholder="Escriu un missatge al venedor (opcional)" class="expandable"></textarea>
@@ -165,23 +162,38 @@ try {
                     </form>
                 </td>
                 <td>
-                    <!-- Formulario para asignar producto a subasta -->
+                    <!-- Formulari per assignar producte a subhasta -->
                     <form method="post" action="panell_subhastador.php">
                         <input type="hidden" name="product_id" value="<?= htmlspecialchars($producto['id_producte']); ?>">
                         <select name="auction_id" required>
                             <option value="">Selecciona una subhasta</option>
                             <?php foreach ($subhastes as $subhasta): ?>
-                                <option value="<?= htmlspecialchars($subhasta['id_subhasta']); ?>"><?= htmlspecialchars($subhasta['descripcio']); ?> (<?= htmlspecialchars($subhasta['data_hora']); ?>)</option>
+                                <?php if ($subhasta['estat'] !== 'iniciada'): ?>
+                                    <option value="<?= htmlspecialchars($subhasta['id_subhasta']); ?>"><?= htmlspecialchars($subhasta['descripcio']); ?> (<?= htmlspecialchars($subhasta['data_hora']); ?>)</option>
+                                <?php endif; ?>
                             <?php endforeach; ?>
                         </select>
                         <button type="submit">Asignar</button>
                     </form>
                 </td>
                 <td>
-                    <!-- Formulario para desasignar producto de subasta -->
+                    <!-- Formulari per desassignar producte de subhasta -->
                     <form method="post" action="panell_subhastador.php">
                         <input type="hidden" name="unassign_product_id" value="<?= htmlspecialchars($producto['id_producte']); ?>">
-                        <button type="submit">Desasignar</button>
+                        <?php
+                        $mostrar_boton = true;
+                        foreach ($subhastes as $subhasta) {
+                            if ($subhasta['estat'] === 'iniciada' && $producto['subhasta_id'] === $subhasta['id_subhasta']) {
+                                echo '<span>No es pot desassignar</span>';
+                                $mostrar_boton = false;
+                                break; // Salir del bucle ya que encontramos una subasta iniciada
+                            }
+                        }
+                        if ($mostrar_boton) {
+                            echo '<button type="submit">Desassignar</button>';
+                        }
+                        ?>
+                    </form>
                     </form>
                 </td>
             </tr>

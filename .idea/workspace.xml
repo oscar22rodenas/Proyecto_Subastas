@@ -6,9 +6,10 @@
   <component name="ChangeListManager">
     <list default="true" id="1210dfed-ed9e-4ae4-982c-7ef4bfa252cb" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/app/views/header.php" beforeDir="false" afterPath="$PROJECT_DIR$/public/app/views/header.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/app/views/panell_venedor.php" beforeDir="false" afterPath="$PROJECT_DIR$/public/app/views/panell_venedor.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/assets/css/panell_venedor.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/css/panell_venedor.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/app/controllers/SubhastadorController.php" beforeDir="false" afterPath="$PROJECT_DIR$/public/app/controllers/SubhastadorController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/app/views/panell_subhastador.php" beforeDir="false" afterPath="$PROJECT_DIR$/public/app/views/panell_subhastador.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/app/views/subhastes.php" beforeDir="false" afterPath="$PROJECT_DIR$/public/app/views/subhastes.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/vagrant_files/mariadb/init_db.sql" beforeDir="false" afterPath="$PROJECT_DIR$/public/vagrant_files/mariadb/init_db.sql" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -67,7 +68,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "panellvenedor",
+    "git-widget-placeholder": "panelsubastas",
     "last_opened_file_path": "C:/Users/viedm/OneDrive/Documentos/GIT/projecte_1_subastas",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
