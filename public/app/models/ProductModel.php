@@ -45,12 +45,14 @@ class ProductModel {
     }
 
     // Método para actualizar el estado del producto
-    public function deleteProduct($productId) {
-        $query = "DELETE FROM producte WHERE id_producte = :productId";
+    public function updateProductState($productId, $newState) {
+        $query = "UPDATE producte SET estat = :newState WHERE id_producte = :productId";
         $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(':newState', $newState);
         $stmt->bindParam(':productId', $productId);
         return $stmt->execute();
     }
+
 
     // Método para obtener el subhastador por ID de producto
     public function getSubhastadorByProductId($productId) {

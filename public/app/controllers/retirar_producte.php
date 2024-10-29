@@ -6,8 +6,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $productId = $_POST['product_id'];
 
     $productController = new ProductController();
+    $newState = 'retirat';
 
-    $result = $productController->deleteProduct($productId);
+    $result = $productController->updateProductState($productId, $newState);
+
 
     if ($result) {
         $_SESSION['message'] = "Producte retirat correctamentq.";

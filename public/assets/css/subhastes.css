@@ -10,7 +10,7 @@ body {
 .products-section {
     text-align: center;
     padding: 20px;
-    min-height: calc(100vh - 365px);
+    min-height: calc(100vh - 362px);
 }
 
 .products-section h1 {
