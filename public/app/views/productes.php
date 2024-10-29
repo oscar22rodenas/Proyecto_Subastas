@@ -7,17 +7,31 @@ require_once '../controllers/ProductController.php';
 require_once '../config/depuracio_config.php';
 
 $productController = new ProductController();
-$products = $productController->getProducts();
+
+// Número máximo de productos por página
+$limit = 15;
+
+// Página actual desde la URL, por defecto es 1
+$page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+$offset = ($page - 1) * $limit;
+
+// Obtener los productos de la página actual
+$products = $productController->getProductsPaginated($limit, $offset);
+
+// Calcular el total de productos y páginas
+$totalProducts = $productController->getTotalProducts();
+$totalPages = ceil($totalProducts / $limit);
 
 $guestId = session_id();
 
+// Lógica para el botón de "me gusta"
 if (isset($_POST['like_button'])) {
     $productId = $_POST['product_id'];
     $userId = $_SESSION['user_id'] ?? null;
 
     $productController->likeProduct($productId, $userId);
 
-    header('Location: productes.php');
+    header('Location: productes.php?page=' . $page);
     exit;
 }
 ?>
@@ -95,6 +109,21 @@ if (isset($_POST['like_button'])) {
                     <?php endif; ?>
                 <?php endforeach; ?>
             </div>
+            <!-- Navegación de paginación -->
+<div class="paginacio">
+    <?php if ($page > 1): ?>
+        <a href="productes.php?page=<?= $page - 1; ?>">←</a>
+    <?php endif; ?>
+
+    <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+        <a href="productes.php?page=<?= $i; ?>" <?= $i === $page ? 'class="actiu"' : ''; ?>><?= $i; ?></a>
+    <?php endfor; ?>
+
+    <?php if ($page < $totalPages): ?>
+        <a href="productes.php?page=<?= $page + 1; ?>">→</a>
+    <?php endif; ?>
+</div>
+
         </section>
     </main>
 

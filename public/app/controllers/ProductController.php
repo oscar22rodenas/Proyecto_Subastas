@@ -43,4 +43,13 @@ class ProductController {
     public function getLikesCount($productId) {
         return $this->productModel->getLikesCount($productId);
     }
+
+    public function getProductsPaginated($limit, $offset) {
+        return $this->productModel->getProductsPaginated($limit, $offset);
+    }
+
+    public function getTotalProducts() {
+        return $this->productModel->getTotalProducts();
+    }
+
 }

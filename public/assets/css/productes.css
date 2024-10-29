@@ -81,3 +81,29 @@ body {
     color: red;
     font-size: 1em;
 }
+
+
+/* Pagination */
+
+.paginacio {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.paginacio a {
+    color: #333;
+    padding: 8px 16px;
+    text-decoration: none;
+    margin: 0 4px;
+    border: 1px solid #ddd;
+}
+
+.paginacio a.actiu {
+    font-weight: bold;
+    background-color: #4CAF50;
+    color: white;
+}
+
+.paginacio a:hover {
+    background-color: #ddd;
+}
