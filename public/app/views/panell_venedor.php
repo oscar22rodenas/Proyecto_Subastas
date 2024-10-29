@@ -37,7 +37,7 @@ $products = $productController->getProductsByUser($venedorId);
             <h1>Tots els Productes</h1>
             <section class="product-flex">
                 <?php foreach ($products as $product): ?>
-                    <div class="product-card">
+                    <div class="product-card <?= 'estado-' . htmlspecialchars($product['estat']); ?>">
                         <div class="product-image">
                             <img src="<?= htmlspecialchars($product['foto']); ?>" alt="<?= htmlspecialchars($product['nom']); ?>">
                         </div>
