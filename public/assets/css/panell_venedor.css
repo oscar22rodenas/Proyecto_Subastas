@@ -44,3 +44,24 @@ body {
 .product-card h2,p{
     margin: 10px 0;
 }
+
+/* Colores de borde según el estado */
+.estado-pendent {
+    border-color: orange;
+}
+
+.estado-validat {
+    border-color: yellow;
+}
+
+.estado-rebutjat {
+    border-color: red;
+}
+
+.estado-assignat {
+    border-color: green;
+}
+
+.estado-assignat_a_una_subhasta {
+    border-color: grey;
+}
