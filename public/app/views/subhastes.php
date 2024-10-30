@@ -1,17 +1,8 @@
 <?php
 session_start();
 
-function estaLogueado() {
-    return isset($_SESSION['nom_usuari']);
-}
-
 function esSubhastador() {
     return isset($_SESSION['rol']) && $_SESSION['rol'] === 'subhastador';
-}
-
-if (!estaLogueado()) {
-    header("Location: ../views/login.php");
-    exit();
 }
 
 require '../config/db_connection.php';

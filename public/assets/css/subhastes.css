@@ -73,9 +73,10 @@ table.product-table td {
 /* Filter section */
 .filter-section {
     display: flex;
-    justify-content: right;
+    justify-content: space-between;
     padding-top: 10px;
     margin-bottom: 10px;
+    align-items: center;
 }
 
 .filter-section select {
