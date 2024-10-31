@@ -8,38 +8,29 @@ require_once '../config/depuracio_config.php';
 
 $productController = new ProductController();
 
-// Número máximo de productos por página
 $limit = 9;
-
-// Página actual desde la URL, por defecto es 1
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
 $offset = ($page - 1) * $limit;
 
-// Inicializar variables de filtrado
 $searchValue = '';
 $priceFilterValue = '';
-
-// Comprobar si se envió el formulario y cargar el filtro
 $filteredProducts = [];
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' || isset($_GET['page'])) {
-    include '../controllers/filter_productes.php'; // Asegúrate de que este archivo está en la misma carpeta
+    include '../controllers/filter_productes.php';
 }
 
-// Obtener los productos filtrados o paginados
 if (!empty($filteredProducts)) {
-    $products = array_slice($filteredProducts, $offset, $limit); // Productos para la página actual
-    $totalProducts = count($filteredProducts); // Total de productos filtrados
+    $products = array_slice($filteredProducts, $offset, $limit);
+    $totalProducts = count($filteredProducts);
 } else {
-    $products = $productController->getProductsPaginated($limit, $offset); // Productos paginados
-    $totalProducts = $productController->getTotalProducts(); // Total de productos sin filtrar
+    $products = $productController->getProductsPaginated($limit, $offset);
+    $totalProducts = $productController->getTotalProducts();
 }
 
-// Calcular el total de páginas
 $totalPages = ceil($totalProducts / $limit);
-
 $guestId = session_id();
 
-// Lógica para el botón de "me gusta"
 if (isset($_POST['like_button'])) {
     $productId = $_POST['product_id'];
     $userId = $_SESSION['user_id'] ?? null;
@@ -65,13 +56,10 @@ if (isset($_POST['like_button'])) {
 </head>
 
 <body>
-    <!-- Header -->
     <?php include 'header.php'; ?>
-    <!-- Main content -->
     <main class="products-main">
         <section class="products-section">
             <h1>Productes</h1>
-            <!-- Buscador y Filtro -->
             <form method="POST" action="productes.php">
                 <section class="filter-section">
                     <input type="text" id="searchBar" name="searchBar" value="<?= htmlspecialchars($searchValue); ?>" placeholder="Buscar producto...">
@@ -99,12 +87,9 @@ if (isset($_POST['like_button'])) {
                             <p class="text-likes">Likes: <?= $productController->getLikesCount($product['id_producte']); ?></p>
                             <form method="POST" action="productes.php">
                                 <input type="hidden" name="product_id" value="<?= htmlspecialchars($product['id_producte']); ?>">
-
                                 <?php
-                                // Verificamos si el usuario está registrado o es invitado
                                 $userId = $_SESSION['user_id'] ?? null;
                                 $guestId = $userId ? null : session_id();
-
                                 if ($productController->hasLikedProduct($product['id_producte'], $userId, $guestId)): ?>
                                     <a class="eliminar-like">
                                         <button type="submit" name="like_button">
@@ -113,9 +98,9 @@ if (isset($_POST['like_button'])) {
                                     </a>
                                 <?php else: ?>
                                     <a class="donar-like">
-                                    <button type="submit" name="like_button">
-                                        <i class="fa-regular fa-heart"></i>
-                                    </button>
+                                        <button type="submit" name="like_button">
+                                            <i class="fa-regular fa-heart"></i>
+                                        </button>
                                     </a>
                                 <?php endif; ?>
                             </form>
@@ -123,7 +108,6 @@ if (isset($_POST['like_button'])) {
                     <?php endif; ?>
                 <?php endforeach; ?>
             </div>
-            <!-- Navegación de paginación -->
             <div class="paginacio">
                 <?php if ($page > 1): ?>
                     <a href="productes.php?page=<?= $page - 1; ?>">←</a>
@@ -137,16 +121,11 @@ if (isset($_POST['like_button'])) {
                     <a href="productes.php?page=<?= $page + 1; ?>">→</a>
                 <?php endif; ?>
             </div>
-
         </section>
     </main>
 
-    <!-- Footer -->
     <?php include 'footer.php'; ?>
-
-    <!-- Enlace al archivo JavaScript externo -->
     <script src="../../assets/js/script.js"></script>
-
 </body>
 
 </html>
