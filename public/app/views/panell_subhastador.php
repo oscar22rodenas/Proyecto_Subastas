@@ -97,7 +97,6 @@ try {
         <thead>
         <tr>
             <th>Imatge</th>
-            <th>Estat</th>
             <th>Nom</th>
             <th class="price-filter">Preu
                 <?php if ($order === 'price' && $direction === 'asc'): ?>
@@ -109,7 +108,9 @@ try {
                     <a class="order-filter" href="?order=price&direction=desc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↑</a>
                 <?php endif; ?>
             </th>
-            <th>Pujat per</th>
+            <th>Descripció Curta</th>
+            <th>Descripció Llarga</th>
+            <th>Observacions</th>
             <th class="likes-filter">Me gusta
                 <?php if ($order === 'likes' && $direction === 'asc'): ?>
                     <a class="order-filter" href="?order=likes&direction=desc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↑</a>
@@ -120,8 +121,8 @@ try {
                     <a class="order-filter" href="?order=likes&direction=desc&estatFilter=<?= htmlspecialchars($estadoFiltro); ?>">↑</a>
                 <?php endif; ?>
             </th>
-            <th>Descripció Llarga</th>
-            <th>Descripció Curta</th>
+            <th>Pujat per</th>
+            <th>Estat</th>
             <th>Nou Estat</th>
             <th>Missatge</th>
             <th>Acció</th>
@@ -133,18 +134,22 @@ try {
         <?php foreach ($products as $producto): ?>
             <tr>
                 <td><img src="<?= isset($producto['foto']) && !is_null($producto['foto']) ? htmlspecialchars($producto['foto']) : '../../assets/img/default_image.png'; ?>" alt="Imatge del producte"></td>
-                <td><?= htmlspecialchars($producto['estat']); ?></td>
                 <td><?= htmlspecialchars($producto['nom']); ?></td>
                 <td>€<?= htmlspecialchars($producto['preu']); ?></td>
-                <td><?= htmlspecialchars($producto['nom_usuari']); ?></td>
-                <td><?= $subhastadorController->getLikesCount($producto['id_producte']); ?></td>
+                <td>
+                    <textarea name="descripcio_curta" class="expandable"><?= htmlspecialchars($producto['descripcio_curta'] ?? ''); ?></textarea>
+                </td>
                 <td>
                     <form method="post" action="panell_subhastador.php">
                         <textarea name="descripcio_llarga" class="expandable"><?= htmlspecialchars($producto['descripcio_llarga'] ?? ''); ?></textarea>
                 </td>
                 <td>
-                    <textarea name="descripcio_curta" class="expandable"><?= htmlspecialchars($producto['descripcio_curta'] ?? ''); ?></textarea>
-                </td>
+                    <form method="post" action="panell_subhastador.php">
+                        <textarea name="observacions" class="expandable"><?= htmlspecialchars($producto['observacions'] ?? ''); ?></textarea>
+                </td>                 
+                <td><?= $subhastadorController->getLikesCount($producto['id_producte']); ?></td>
+                <td><?= htmlspecialchars($producto['nom_usuari']); ?></td>
+                <td><?= htmlspecialchars($producto['estat']); ?></td>
                 <td>
                     <input type="hidden" name="product_id" value="<?= htmlspecialchars($producto['id_producte']); ?>">
                     <select name="new_state" required>

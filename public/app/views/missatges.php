@@ -33,7 +33,7 @@ $messages = $venedorController->getMessagesByVenedor($venedorId);
 <?php include 'header.php'; ?>
 
 <section class="message-section">
-    <h1>Missatges dels Subhastadors</h1>
+    <h1>Missatges dels subhastadors</h1>
     <?php if (count($messages) > 0): ?>
         <ul>
             <?php foreach ($messages as $message): ?>

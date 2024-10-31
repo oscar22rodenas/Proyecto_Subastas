@@ -32,11 +32,11 @@ if ($venedorId !== null) {
             <li><a href="subhastes.php">Subhastes</a></li> <!-- Mostrar siempre -->
             <?php if (isset($_SESSION['loggedin']) && $_SESSION['loggedin']): ?>
                 <?php if ($_SESSION['rol'] == 'subhastador'): ?>
-                    <li><a href="panell_subhastador.php">Panell del Subhastador</a></li>
-                    <li><a href="subhasta_form.php">Formulari de Subhasta</a></li>
+                    <li><a href="panell_subhastador.php">Panell subhastador</a></li>
+                    <li><a href="subhasta_form.php">Formulari de subhasta</a></li>
                 <?php elseif ($_SESSION['rol'] == 'venedor'): ?>
-                    <li><a href="formulari_producte.php">Pujar Producte</a></li>
-                    <li><a href="panell_venedor.php">Panell del Venedor</a></li>
+                    <li><a href="formulari_producte.php">Pujar producte</a></li>
+                    <li><a href="panell_venedor.php">Panell venedor</a></li>
                     <?php if ($venedorId !== null): ?>
                         <li><a href="missatges.php">
                                 <i class="fa-solid fa-envelope"></i> (<?= count($messages) ?>)

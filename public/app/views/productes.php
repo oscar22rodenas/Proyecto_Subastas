@@ -9,7 +9,7 @@ require_once '../config/depuracio_config.php';
 $productController = new ProductController();
 
 // Número máximo de productos por página
-$limit = 15;
+$limit = 12;
 
 // Página actual desde la URL, por defecto es 1
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;

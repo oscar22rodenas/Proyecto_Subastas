@@ -176,7 +176,7 @@ class SubhastadorController {
                 $this->conn->beginTransaction();
             }
 
-            $newState = 'pendent';
+            $newState = 'validat';
 
             $stmt = $this->conn->prepare("UPDATE producte SET estat = :newState, subhasta_id = NULL WHERE id_producte = :productId");
             $stmt->bindParam(':newState', $newState);
