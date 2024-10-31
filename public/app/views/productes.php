@@ -9,17 +9,32 @@ require_once '../config/depuracio_config.php';
 $productController = new ProductController();
 
 // Número máximo de productos por página
-$limit = 12;
+$limit = 9;
 
 // Página actual desde la URL, por defecto es 1
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
 $offset = ($page - 1) * $limit;
 
-// Obtener los productos de la página actual
-$products = $productController->getProductsPaginated($limit, $offset);
+// Inicializar variables de filtrado
+$searchValue = '';
+$priceFilterValue = '';
 
-// Calcular el total de productos y páginas
-$totalProducts = $productController->getTotalProducts();
+// Comprobar si se envió el formulario y cargar el filtro
+$filteredProducts = [];
+if ($_SERVER['REQUEST_METHOD'] === 'POST' || isset($_GET['page'])) {
+    include '../controllers/filter_productes.php'; // Asegúrate de que este archivo está en la misma carpeta
+}
+
+// Obtener los productos filtrados o paginados
+if (!empty($filteredProducts)) {
+    $products = array_slice($filteredProducts, $offset, $limit); // Productos para la página actual
+    $totalProducts = count($filteredProducts); // Total de productos filtrados
+} else {
+    $products = $productController->getProductsPaginated($limit, $offset); // Productos paginados
+    $totalProducts = $productController->getTotalProducts(); // Total de productos sin filtrar
+}
+
+// Calcular el total de páginas
 $totalPages = ceil($totalProducts / $limit);
 
 $guestId = session_id();
@@ -57,18 +72,19 @@ if (isset($_POST['like_button'])) {
         <section class="products-section">
             <h1>Productes</h1>
             <!-- Buscador y Filtro -->
-            <section class="filter-section">
-                <input type="text" id="searchBar" placeholder="Buscar producto...">
-
-                <select id="priceFilter">
-                    <option value="">Filtrar por precio</option>
-                    <option value="0-50">0 - 50 €</option>
-                    <option value="50-100">50 - 100 €</option>
-                    <option value="100-200">100 - 200 €</option>
-                </select>
-
-                <button onclick="filterProducts()">Aplicar Filtros</button>
-            </section>
+            <form method="POST" action="productes.php">
+                <section class="filter-section">
+                    <input type="text" id="searchBar" name="searchBar" value="<?= htmlspecialchars($searchValue); ?>" placeholder="Buscar producto...">
+                    <select id="priceFilter" name="priceFilter">
+                        <option value="">Filtrar por precio</option>
+                        <option value="0-50" <?= $priceFilterValue === '0-50' ? 'selected' : ''; ?>>0 - 50 €</option>
+                        <option value="50-100" <?= $priceFilterValue === '50-100' ? 'selected' : ''; ?>>50 - 100 €</option>
+                        <option value="100-200" <?= $priceFilterValue === '100-200' ? 'selected' : ''; ?>>100 - 200 €</option>
+                        <option value="+200" <?= $priceFilterValue === '+200' ? 'selected' : ''; ?>>Más de 200 €</option>
+                    </select>
+                    <button type="submit">Aplicar Filtros</button>
+                </section>
+            </form>
 
             <div class="product-flex">
                 <?php foreach ($products as $product): ?>
@@ -103,25 +119,24 @@ if (isset($_POST['like_button'])) {
                                     </a>
                                 <?php endif; ?>
                             </form>
-
                         </div>
                     <?php endif; ?>
                 <?php endforeach; ?>
             </div>
             <!-- Navegación de paginación -->
-<div class="paginacio">
-    <?php if ($page > 1): ?>
-        <a href="productes.php?page=<?= $page - 1; ?>">←</a>
-    <?php endif; ?>
+            <div class="paginacio">
+                <?php if ($page > 1): ?>
+                    <a href="productes.php?page=<?= $page - 1; ?>">←</a>
+                <?php endif; ?>
 
-    <?php for ($i = 1; $i <= $totalPages; $i++): ?>
-        <a href="productes.php?page=<?= $i; ?>" <?= $i === $page ? 'class="actiu"' : ''; ?>><?= $i; ?></a>
-    <?php endfor; ?>
+                <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+                    <a href="productes.php?page=<?= $i; ?>" <?= $i === $page ? 'class="actiu"' : ''; ?>><?= $i; ?></a>
+                <?php endfor; ?>
 
-    <?php if ($page < $totalPages): ?>
-        <a href="productes.php?page=<?= $page + 1; ?>">→</a>
-    <?php endif; ?>
-</div>
+                <?php if ($page < $totalPages): ?>
+                    <a href="productes.php?page=<?= $page + 1; ?>">→</a>
+                <?php endif; ?>
+            </div>
 
         </section>
     </main>

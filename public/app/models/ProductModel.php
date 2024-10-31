@@ -53,7 +53,6 @@ class ProductModel {
         return $stmt->execute();
     }
 
-
     // Método para obtener el subhastador por ID de producto
     public function getSubhastadorByProductId($productId) {
         $query = "SELECT s.email FROM producte p
@@ -129,4 +128,11 @@ class ProductModel {
         return $stmt->fetch(PDO::FETCH_ASSOC)['total'];
     }
 
+    public function getAllProducts() {
+        $query = "SELECT * FROM producte"; // Obtener todos los productos
+        $stmt = $this->conn->prepare($query);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }    
 }
+?>
