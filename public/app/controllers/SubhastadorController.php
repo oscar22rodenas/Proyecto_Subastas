@@ -220,5 +220,42 @@ class SubhastadorController {
             throw $e;
         }
     }
+
+    public function registrarVentaProducto($productId, $importe) {
+        try {
+            $stmt = $this->conn->prepare("UPDATE producte SET estat = 'venut', importe = :importe WHERE id_producte = :productId");
+            $stmt->bindParam(':importe', $importe);
+            $stmt->bindParam(':productId', $productId);
+            $stmt->execute();
+        } catch (Exception $e) {
+            error_log($e->getMessage());
+            throw $e;
+        }
+    }
+
+    // Método para marcar como rebutjat
+    public function marcarProducteComRebutjat($productId) {
+        try {
+            $stmt = $this->conn->prepare("UPDATE producte SET estat = 'rebutjat' WHERE id_producte = :productId");
+            $stmt->bindParam(':productId', $productId);
+            $stmt->execute();
+        } catch (Exception $e) {
+            error_log($e->getMessage());
+            throw $e;
+        }
+    }
+}
+
+// Manejador de peticiones POST para marcar un producto como rebutjat
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['marcarComoRebutjat']) && isset($_POST['product_id'])) {
+    $controller = new SubhastadorController($conn);
+    $productId = $_POST['product_id'];
+
+    try {
+        $controller->marcarProducteComRebutjat($productId);
+        echo "Producto marcado como rebutjat exitosamente";
+    } catch (Exception $e) {
+        echo "Error al marcar como rebutjat: " . $e->getMessage();
+    }
 }
 ?>
