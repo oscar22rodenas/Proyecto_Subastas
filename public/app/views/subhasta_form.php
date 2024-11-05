@@ -35,7 +35,7 @@ $products = $subhastadorController->getProductsUserName('validat'); // Obtener p
     <?php include 'header.php'; ?>
     <main>
         <section class="seccio-formulari">
-            <h1>Crear Subhasta</h1>
+            <h1>Crear subhasta</h1>
             <form method="POST" action="../models/CrearSubhastaModel.php" class="formulari">
                 <label for="dataHora">Data i hora:</label>
                 <input type="datetime-local" id="dataHora" name="dataHora" required>
