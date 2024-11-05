@@ -66,44 +66,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['dni']) && isset($_POS
     <link rel="stylesheet" href="../../assets/css/footer.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="icon" href="../../assets/img/favicon.ico" type="image/x-icon">
-    <style>
-        .popup {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.7);
-            display: none;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .popup-content {
-            background-color: #fff;
-            padding: 20px;
-            border-radius: 5px;
-            text-align: center;
-        }
-
-        .popup h3, .popup h4 {
-            margin: 0 0 10px 0;
-        }
-
-        .popup-close, .popup-si, .popup-no, .popup-submit {
-            margin-top: 10px;
-            padding: 5px 10px;
-            background-color: #4CAF50;
-            color: #fff;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        .popup-close {
-            background-color: #f44336;
-        }
-    </style>
 </head>
 <body>
 
@@ -158,7 +120,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['dni']) && isset($_POS
                             <form method="POST" action="">
                                 <input type="hidden" name="subhastaId" value="<?php echo htmlspecialchars($subhasta['id_subhasta']); ?>">
                                 <?php if ($subhasta['estat'] !== 'iniciada'): ?>
-                                    <button type="submit" name="nuevoEstado" value="iniciada" class="btn-start">Iniciar</button>
+                                    <button type="submit" name="nuevoEstado" value="iniciada" class="btn-start"><i class="fas fa-lock"></i></button>
                                 <?php endif; ?>
                                 <button type="submit" name="nuevoEstado" value="oberta" class="btn-tick"><i class="fas fa-check"></i></button>
                                 <button type="submit" name="nuevoEstado" value="tancada" class="btn-cross"><i class="fas fa-times"></i></button>
@@ -182,7 +144,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['dni']) && isset($_POS
                                 <?php endforeach; ?>
                             </ul>
                             <?php if (esSubhastador() && $subhasta['estat'] === 'iniciada'): ?>
-                                <button class="submit-button" type="button" data-subhasta-id="<?php echo $subhasta['id_subhasta']; ?>">Submit</button>
+                                <button class="submit-button" type="button" data-subhasta-id="<?php echo $subhasta['id_subhasta']; ?>">
+                                    <i class="fa-solid fa-calendar-check"></i>
+                                </button>
                             <?php endif; ?>
                         <?php else: ?>
                             No hi ha productes assignats
