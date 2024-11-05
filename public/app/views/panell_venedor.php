@@ -34,7 +34,7 @@ $products = $productController->getProductsByUser($venedorId);
 <main class="product-main">
     <section class="product-section">
         <?php if (count($products) > 0): ?>
-            <h1>Tots els Productes</h1>
+            <h1>Els meus productes</h1>
             <section class="product-flex">
                 <?php foreach ($products as $product): ?>
                     <div class="product-card <?= 'estado-' . htmlspecialchars($product['estat']); ?>">

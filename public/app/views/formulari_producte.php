@@ -48,10 +48,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <!-- Formulario -->
     <main>
         <section class="form-section">
-            <h1>Omple els Següents Camps:</h1>
-            <p>
-                Els camps obligatoris van seguits de <strong>*</strong>
-            </p>
+            <h1>Omple els següents camps:</h1>
+            <p>Els camps obligatoris van seguits de <strong>*</strong></p>
             <?php if ($success): ?>
                 <p>Producto creado con éxito.</p>
             <?php endif; ?>
