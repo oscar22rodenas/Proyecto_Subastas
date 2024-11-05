@@ -82,3 +82,35 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator {
         background-color: #0c9e3d;
     }
 }
+
+
+
+#productes {
+    width: 100%;
+    max-width: 500px;
+    height: 300px;
+    padding: 10px;
+    font-size: 16px;
+    background-color: #f9f9f9;
+    color: #333;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    outline: none;
+    overflow-y: auto;
+}
+
+#productes option {
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+}
+
+#productes option:hover {
+    background-color: #e6f7ff;
+    color: #000;
+}
+
+#productes option:checked {
+    color: black;
+    background-color: #d2d2d2;
+}

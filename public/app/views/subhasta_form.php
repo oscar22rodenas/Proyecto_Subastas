@@ -59,6 +59,8 @@ $products = $subhastadorController->getProductsUserName('validat'); // Obtener p
         </section>
     </main>
     <?php include 'footer.php'; ?>
+
+    <script src="../../assets/js/select-multiple.js"></script>
 </body>
 
 </html>
