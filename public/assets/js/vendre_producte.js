@@ -47,8 +47,8 @@ function showUsersList(productId) {
         <h4>Selecciona un usuari:</h4>
         <ul>
             <!-- TODO: Añadir usuarios de la base de datos aquí -->
-            <li>Usuario 1</li>
-            <li>Usuario 2</li>
+            <li>Venedor 1</li>
+            <li>Venedor 2</li>
         </ul>
         <button class="popup-close">Cerrar</button>
     `;
