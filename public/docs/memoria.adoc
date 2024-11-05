@@ -34,18 +34,26 @@ La plataforma està dirigida a:
 
 == 2. DISSENY DE BASE DE DADES
 
-image:://www.plantuml.com/plantuml/png/bP71JeD048Rl-nJx0XoycgOf5Xg9W0s2Lp9PHjY8kytiS236TtSHGw36Gu_xVpFX-vc3Oo1M7HhHunjBjf9qsx5iDA5YROqGQ5ZpA2it06dvAQHC6dalNx8mJPEybBlTEuxxlSzp--71QrWS7yF2lu-sDNyY8Xok8iC43iq8cpm2Xhh0LZicz2GAoxXCidZ-K3txh3Q-5jKpsMPGZ3V9HkWKwOlIjbO3CVm7-nwetTAJPRi9pdF7wBbwI2VVs36m3-AyolnpLg-lpKvFFsA5xPToyuPlHjZ3T0xNwOjC32E1uW5yGmz_fuExO8N4QYh8W-Md2750qqmd_mO0[]
+image:://www.plantuml.com/plantuml/png/ZLFDRXen4Bxp5DPUQAL6LQzH58K6sY01GR14lQ71Ew9k5XkDnqYqwWFrEVfYCRiOhu6LSlDyOy_Fztr-i0p4RbDsKBFYlLXO1wJ4duuGms9vZ6x5VDmRZOQJNDpTlUB-jwd9sRZ4o-zsUDJR-RZHxFM5n0HkZD8Cu55lOS4xmF3SePhPPdGP_gzV90FnuEwKHmalfYPqiU3oMByeIlDPajG6Ef-4jqTQZmUhLlz1CjLvcFdRoTiEILJECaOzWpn-pRjevMajbAPfNJ4q9OiIw1rclrcs2J0j2Qe_xpuEZeiEx0CVDfhYxf0pTLMKAe2gYFXol6l-WpMghK6FYxk4b20S1f4OA5-oug0FHj2FAyiqWuEeyuZKSbuDU_BOT5WfkO-Ij8kGTKbb3uh4iKOAsk1roSnJl6jI7K8AbsCyrAtky0RbVB1ZppIUswy9qFWqOFXvdblF6rCDrAlQ9VdXl7eU-ThP_6xGyir6kQ9VGDjeME8hriqRX6_JcB6r7H8qhU993TakiPZQagpGghDnA0b5DLHQIMLFzVVxEYDx4icRcv4Dib4uuTbMxSgbOJiybfJiGprJi5dmctM2Q_RhagZ-V-_QmMZVA7x1aY2y7OL84gVJQktl_CDgllsMfk6EXaXb8f-_q2Ufs8EFO3wi9joZS0[]
 
 == 3. SKETCHING D'INTERFÍCIES
 
+=== 
+
 == 4. GUIA D'ESTIL
+
+*Paleta de Colors a Figma*: https://www.figma.com/design/B5vP3fEbEHRZzsgFKAj1Wr/GUIA-D'ESTILS?node-id=0-1&t=UNoiU0DJ1icUK6mF-1
 
 === 4.1 Paleta de Colors
 
 - *Color Primari* (Blau fosc - `#2C3E50`): Per a la barra de navegació, encapçalaments, i botons d'acció principal. El blau fosc transmet professionalitat i confiança.
+
 - *Color Secundari* (Verd - `#0C9E3D`): Utilitzat en botons d'acció positiva, com "Pujar Producte" o "Participar en la Subhasta". El verd indica èxit i accions positives.
+
 - *Fons i Superfícies* (Blanc - `#F4F4F4` i Gris clar - `#F0F0F0`): Els fons neutres permeten que els elements destacats siguin més visibles.
+
 - *Error* (Vermell - `#F44336`): Per a indicacions d'error, com camps de formulari no vàlids o missatges d'error.
+
 - *Text* (Blau fosc - `#2C3E50`): Utilitzat per al cos del text, garantint una lectura clara.
 
 === 4.2 Tipografia
@@ -53,42 +61,57 @@ image:://www.plantuml.com/plantuml/png/bP71JeD048Rl-nJx0XoycgOf5Xg9W0s2Lp9PHjY8k
 ==== 4.2.1 Títols
 
 - *Títol Principal (H1 - 32px, ROBOTO)*: Ideal per als encapçalaments més destacats com "Sessions de Subhastes".
+
   - Color: Blau fosc (`#2C3E50`)
+
   - Estil: *Bold*
 
 - *Títol Secundari (H2 - 24px, ROBOTO)*: Per a subcategories o seccions.
+
   - Color: Blau fosc (`#2C3E50`)
+
   - Estil: *Regular*
 
 - *Títol Tercer (H3 - 18px, EB Garamond)*: Per a subtítols menors o seccions dins de les pàgines.
+
   - Color: Blau fosc (`#2C3E50`)
+
   - Estil: *Regular*
 
 ==== 4.2.2 Cos del Text
 
 - *Cos Principal (16px, EB Garamond)*: Text principal de descripcions de productes i informació rellevant.
+
   - Color: Blau fosc (`#2C3E50`)
+
   - Estil: *Regular*
 
 - *Cos Secundari o Descripcions (14px, EB Garamond)*: Per a textos menys destacats com comentaris o informació addicional.
+
   - Color: Gris clar (`#F4F4F4`)
+
   - Estil: *Regular*
 
 ==== 4.2.3 Cites i Testimonis
 
 - *Cites (16px, ROBOTO)*: Les cites o textos destacats s'usarien en cursiva per donar un toc formal.
+
   - Color: Gris clar (`#F4F4F4`)
+
   - Estil: *Cursiva*
 
 ==== 4.2.4 Paraules Resaltades
 
 - *Paraules Resaltades (16px, EB Garamond)*: Paraules clau o termes destacats dins del text.
+
   - Color: Verd (`#0C9E3D`)
+
   - Estil: *Bold*
 
 ==== 4.2.5 Text Menor
 
 - *Text Menor (12px, EB Garamond)*: Per a etiquetes petites o notes, com per exemple, en formularis.
+
   - Color: Gris clar (`#F4F4F4`)
 
 === 4.3 Iconografia
@@ -98,8 +121,11 @@ image:://www.plantuml.com/plantuml/png/bP71JeD048Rl-nJx0XoycgOf5Xg9W0s2Lp9PHjY8k
 Mides d'Icones:
 
 - *Petites (16px)*: En accions secundàries.
+
 - *Mitjanes (24px)*: Per a botons o accions destacades.
+
 - *Grans (32px)*: Per a icones molt importants dins de la interfície.
+
 - *Icones en Botons*: Botons com "Pujar Producte" poden incloure icones, com una fletxa amunt al costat del text.
 
 === 4.4 Botons
@@ -107,55 +133,83 @@ Mides d'Icones:
 Els botons han de tenir comportaments visuals clars i ser fàcilment identificables:
 
 - *Botó Principal (Verd - `#0C9E3D`)*:
+  
   - Text: Blanc (`#F4F4F4`)
+
   - Hover: Taronja més intens (`#FF794D`)
+  
   - Mides: Mitjà (150px x 45px)
 
 - *Botó Secundari (Gris clar - `#F4F4F4`)*:
+
   - Text: Negre (`#333333`)
+
   - Hover: Gris més fosc (`#ecf0f1`)
+
   - Mides: Petit (120px x 40px)
 
 - *Botó d’Error o Cancel·lació (Vermell - `#F44336`)*:
+
   - Text: Blanc (`#FFFFFF`)
+
   - Hover: Vermell més fosc.
 
 === 4.5 Enllaços
 
 - *Normal*: Blau fosc (`#2C3E50`), subratllat.
+
 - *Hover*: Blau més clar.
+
 - *Visitats*: Blau fosc sense subratllat.
 
 === 4.6 Elements de Formulari
 
 - *Camps de text*:
+  
   - Normal: Fons blanc (`#FFFFFF`), vora gris (`#CCCCCC`).
+  
   - En edició: Vora blava (`#2196F3`).
+  
   - Error: Vora vermella (`#F44336`).
+  
   - Inactiu: Fons gris clar (`#F0F0F0`), text gris.
 
 - *Checkbox i Selectors*:
+  
   - Normal: Quadrat gris clar (`#CCCCCC`).
+  
   - Seleccionat: Quadrat verd (`#0C9E3D`).
 
 === 4.7 Gràfics i Targetes
 
 - *Targetes de productes*:
+
   - Normal: Fons blanc, vora subtil gris clar.
+
   - Hover: Llum a la vora, lleugera ombra.
+
   - Mides: Variable segons la informació del producte.
+
   - Animacions: Petites transicions suaus en passar per sobre d’un element, com l’augment lleuger de l'ombra en les targetes o els botons per indicar interactivitat.
 
 == 5. CONFECCIÓ DE MANUAL D'INSTALACIÓ
+
 El manual d'instal·lació de la plataforma Deal Cash estableix els passos necessaris per a la configuració del sistema de subhastes en els entorns de desenvolupament i producció. A continuació, es detallen els requisits i la configuració:
 
 === 5.1 Requisits previs
+
 - **Sistema Operatiu**: Debian 12 sense interfície gràfica.
+
 - **Software Necessari**:
+
   - Apache Server.
+
   - PHP 8.x.x.
+
   - Openssh-server per a connexió remota.
-  - Base de dades (per exemple, MySQL o PostgreSQL).
+
+  - Base de dades (MariaDB).
+
   - Client Git.
 
 === 5.2 Configuració del servidor
@@ -168,7 +222,7 @@ El manual d'instal·lació de la plataforma Deal Cash estableix els passos neces
 
 === 5.3 Clonació del repositori
 
-- Clonar el projecte des del repositori Git a una carpeta del perfil d'usuari (`git clone [URL del repositori]`).
+- Clonar el projecte des del repositori Git a una carpeta del perfil d'usuari (`git clone https://gitlab.com/parmi_project/projecte_1_subastas.git`).
 
 - Moure el codi font a la carpeta predeterminada d'Apache per a servir l'aplicació.
 
@@ -190,7 +244,7 @@ Aquest manual d'usuari descriu les funcions principals de la plataforma Deal Cas
 
 === 6.1 Accés a la plataforma
 
-- Accediu a la URL del servidor (p. ex., `http://[IP_del_servidor]`) per a entrar a l'aplicació.
+- Accediu a la URL del servidor (Màquina de Desplegament de Producció: `http://192.168.50.172`, Màquina de Desplegament de Desenvolupament: `http://192.168.50.171`) per a entrar a l'aplicació.
 
 - Inicieu sessió amb les credencials predefinides per a venedors i subhastadors, segons el rol.
 
@@ -222,18 +276,21 @@ Aquest manual d'usuari descriu les funcions principals de la plataforma Deal Cas
 
 == 7. LÍNIES FUTURES
 
+- Fer més mes coses amb JavaScript.
 
+- Que es puguin registrar el usuaris.
 
 == 8. GLOSSARI
 
-Aquí se pueden definir términos clave del proyecto para ayudar al lector a entender el contexto:
+- *Subhasta*: Procés de venda pública de productes al millor postor, on els compradors fan licitacions.
 
-- *Subhasta*: Proceso de venta pública de productos al mejor postor, donde los compradores realizan pujas.
 - *Venedor*: Usuari registrat que posa a la venda productes per a la subhasta.
-- *Subhastador*: Usuari responsable de gestionar i validar els productes, així com organitzar i supervisar les subhastes.
-- *Sessió de Subhasta*: Un esdeveniment programat on es posen a la venda els productes aprovats pels subhastadors.
-- *Producte Desert*: Producte que no ha estat venut durant una subhasta.
 
+- *Subhastador*: Usuari responsable de gestionar i validar els productes, així com organitzar i supervisar les subhastes.
+
+- *Sessió de Subhasta*: Un esdeveniment programat on es posen a la venda els productes aprovats pels subhastadors.
+
+- *Producte Desert*: Producte que no ha estat venut durant una subhasta.
 
 == 9. PRESENTACIÓ DEL PROJECTE
 
@@ -250,3 +307,16 @@ Aquí se pueden definir términos clave del proyecto para ayudar al lector a ent
   - Participació en subhastes tant per usuaris registrats com no registrats.
 
 - *Impacte previst*: La plataforma busca facilitar la participació en subhastes i crear una experiència d’usuari interactiva i segura, millorant l'accés a mercats de productes diversos.
+
+
+== 10. ENLLAÇOS DE REFERÈNCIA
+
+- https://blog.ahierro.es/como-configurar-virtual-hosts-en-apache-y-ubuntu/
+
+- https://geekytheory.com/tutorial-vagrant-1-que-es-y-como-usarlo/
+
+- https://www.ionos.es/digitalguide/paginas-web/desarrollo-web/tutorial-de-gitlab/
+
+- https://www.ionos.es/digitalguide/paginas-web/desarrollo-web/instalar-php/
+
+- https://www.figma.com/community/file/923140611594993345
