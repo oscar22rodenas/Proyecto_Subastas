@@ -8,7 +8,7 @@ require_once '../config/depuracio_config.php';
 
 $productController = new ProductController();
 
-$limit = 9;
+$limit = 12;
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
 $offset = ($page - 1) * $limit;
 
@@ -58,22 +58,24 @@ if (isset($_POST['like_button'])) {
 <body>
     <?php include 'header.php'; ?>
     <main class="products-main">
-        <section class="products-section">
+        <section class="product-section">
             <h1>Productes</h1>
             <form method="POST" action="productes.php">
-                <section class="filter-section">
                     <input type="text" id="searchBar" name="searchBar" value="<?= htmlspecialchars($searchValue); ?>" placeholder="Buscar producto...">
                     <select id="priceFilter" name="priceFilter">
                         <option value="">Filtrar por precio</option>
-                        <option value="0-50" <?= $priceFilterValue === '0-50' ? 'selected' : ''; ?>>0 - 50 €</option>
-                        <option value="50-100" <?= $priceFilterValue === '50-100' ? 'selected' : ''; ?>>50 - 100 €</option>
-                        <option value="100-200" <?= $priceFilterValue === '100-200' ? 'selected' : ''; ?>>100 - 200 €</option>
-                        <option value="+200" <?= $priceFilterValue === '+200' ? 'selected' : ''; ?>>Más de 200 €</option>
+                        <option value="0-99.99" <?= $priceFilterValue === '0-99.99' ? 'selected' : ''; ?>>0 - 99.99€</option>
+                        <option value="100-199.99" <?= $priceFilterValue === '100-199.99' ? 'selected' : ''; ?>>100 - 199.99€</option>
+                        <option value="200-299.99" <?= $priceFilterValue === '200-299.99' ? 'selected' : ''; ?>>200 - 299.99€</option>
+                        <option value="300-399.99" <?= $priceFilterValue === '300-399.99' ? 'selected' : ''; ?>>300 - 399.99€</option>
+                        <option value="400-499.99" <?= $priceFilterValue === '400-499.99' ? 'selected' : ''; ?>>400 - 499.99€</option>
+                        <option value="+500" <?= $priceFilterValue === '+500' ? 'selected' : ''; ?>>Más de 500€</option>
                     </select>
                     <button type="submit">Aplicar Filtros</button>
-                </section>
             </form>
+        </section>
 
+        <section class="products-section">
             <div class="product-flex">
                 <?php foreach ($products as $product): ?>
                     <?php if (DEBUG_VISIBILITY_PRODUCT || $product['validat']): ?>
@@ -83,7 +85,7 @@ if (isset($_POST['like_button'])) {
                             </div>
                             <h2 class="titol-tercer"><?= htmlspecialchars($product['nom']); ?></h2>
                             <p><?= htmlspecialchars($product['descripcio_curta']); ?></p>
-                            <p><?= htmlspecialchars($product['preu']); ?> €</p>
+                            <p><?= htmlspecialchars($product['preu']); ?>€</p>
                             <p class="text-likes">Likes: <?= $productController->getLikesCount($product['id_producte']); ?></p>
                             <form method="POST" action="productes.php">
                                 <input type="hidden" name="product_id" value="<?= htmlspecialchars($product['id_producte']); ?>">

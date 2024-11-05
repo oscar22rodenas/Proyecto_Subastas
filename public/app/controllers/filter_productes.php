@@ -32,8 +32,8 @@ $filteredProducts = array_filter($products, function($product) use ($searchValue
     $priceMatch = true;
 
     if (!empty($priceFilterValue)) {
-        if ($priceFilterValue === '+200') {
-            $priceMatch = $price > 200;
+        if ($priceFilterValue === '+500') {
+            $priceMatch = $price > 500;
         } else {
             list($minPrice, $maxPrice) = explode('-', $priceFilterValue);
             $priceMatch = $price >= (float)$minPrice && $price <= (float)$maxPrice;

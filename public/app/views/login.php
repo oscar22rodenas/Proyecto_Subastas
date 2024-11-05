@@ -52,18 +52,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <!-- Login Form -->
 <main class="form">
     <section class="login-section">
-        <h1>Introdueix el teu Usuari i Password</h1>
+        <h1>Introdueix el teu usuari i contrasenya</h1>
         <form action="login.php" method="post">
             <?php if (isset($error)): ?>
                 <p class="error"><?= htmlspecialchars($error); ?></p>
             <?php endif; ?>
             <div class="input-container">
                 <label for="username">Usuari</label>
-                <input type="text" id="username" name="username" placeholder="Nom" required>
+                <input type="text" id="username" name="username" placeholder="Escriu el teu usuari" required>
             </div>
             <div class="input-container">
                 <label for="password">Contrasenya</label>
-                <input type="password" id="password" name="password" placeholder="Password" required>
+                <input type="password" id="password" name="password" placeholder="Escriu la teva contrasenya" required>
             </div>
             <button type="submit" class="login-button">Inicia Sessió</button>
         </form>
