@@ -61,8 +61,8 @@ body {
     text-decoration: none;
     border-radius: 5px;
     transition: background-color 0.3s ease;
-}
 
-.btn-hero:hover {
-    background-color: #218838; /* Color más oscuro al pasar el cursor */
+    &:hover {
+        background-color: #218838; /* Color más oscuro al pasar el cursor */
+    }
 }

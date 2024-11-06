@@ -9,7 +9,6 @@ body {
         color: #2C3E50;
     }
 }
-
 /* Formulario */
 .form-section {
     text-align: left;
@@ -70,9 +69,6 @@ button {
     }
 }
 
-button:hover {
-    background-color: #097b2f;
-}
 
 input[type="file"]::file-selector-button {
     background-color: #2c3e50;
