@@ -80,13 +80,14 @@ class SubhastadorController {
         }
     }
 
-    public function updateProductDescriptions($productId, $descripcio_llarga, $descripcio_curta) {
+    public function updateProductDescriptions($productId, $descripcio_llarga, $descripcio_curta, $observacions) {
         try {
             $this->conn->beginTransaction();
 
-            $stmt = $this->conn->prepare("UPDATE producte SET descripcio_llarga = :descripcio_llarga, descripcio_curta = :descripcio_curta WHERE id_producte = :productId");
+            $stmt = $this->conn->prepare("UPDATE producte SET descripcio_llarga = :descripcio_llarga, descripcio_curta = :descripcio_curta, observacio_subhastador = :observacions WHERE id_producte = :productId");
             $stmt->bindParam(':descripcio_llarga', $descripcio_llarga);
             $stmt->bindParam(':descripcio_curta', $descripcio_curta);
+            $stmt->bindParam(':observacions', $observacions);
             $stmt->bindParam(':productId', $productId);
             $stmt->execute();
 
