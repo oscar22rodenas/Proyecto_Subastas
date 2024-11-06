@@ -12,14 +12,18 @@ $limit = 12;
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
 $offset = ($page - 1) * $limit;
 
-$searchValue = '';
-$priceFilterValue = '';
+$searchValue = isset($_GET['searchBar']) ? trim($_GET['searchBar']) : '';
+$priceFilterValue = isset($_GET['priceFilter']) ? trim($_GET['priceFilter']) : '';
 $filteredProducts = [];
 
-if ($_SERVER['REQUEST_METHOD'] === 'GET' || isset($_GET['page'])) {
-    $searchValue = isset($_GET['searchBar']) ? trim($_GET['searchBar']) : '';
-    $priceFilterValue = isset($_GET['priceFilter']) ? trim($_GET['priceFilter']) : '';
-    include '../controllers/filter_productes.php';
+function normalizeText($text) {
+    return strtolower(iconv('UTF-8', 'ASCII//TRANSLIT', $text));
+}
+
+$searchValue = normalizeText($searchValue);
+
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    $filteredProducts = $productController->filterProducts($searchValue, $priceFilterValue);
 }
 
 if ($filteredProducts) {
@@ -34,7 +38,7 @@ $totalPages = ceil($totalProducts / $limit);
 $guestId = session_id();
 
 if (isset($_POST['like_button'])) {
-    $productId = $_POST['product_id'];
+    $productId = filter_input(INPUT_POST, 'product_id', FILTER_VALIDATE_INT);
     $userId = $_SESSION['user_id'] ?? null;
 
     $productController->likeProduct($productId, $userId);
@@ -46,7 +50,6 @@ if (isset($_POST['like_button'])) {
 
 <!DOCTYPE html>
 <html lang="ca">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -56,7 +59,6 @@ if (isset($_POST['like_button'])) {
     <link rel="stylesheet" href="../../assets/css/footer.css">
     <link rel="icon" href="../../assets/img/favicon.ico" type="image/x-icon">
 </head>
-
 <body>
     <?php include 'header.php'; ?>
     <main class="products-main">
@@ -80,7 +82,7 @@ if (isset($_POST['like_button'])) {
         <section class="products-section">
             <div class="product-flex">
                 <?php if (empty($products)): ?>
-                    <p>No hay productos disponibles.</p>
+                    <p>No se encontraron productos que coincidan con la búsqueda.</p>
                 <?php else: ?>
                     <?php foreach ($products as $product): ?>
                         <?php if (DEBUG_VISIBILITY_PRODUCT): ?>
@@ -116,6 +118,7 @@ if (isset($_POST['like_button'])) {
                     <?php endforeach; ?>
                 <?php endif; ?>
             </div>
+            <?php if (!empty($products)): ?>
             <div class="paginacio">
                 <?php if ($page > 1): ?>
                     <a href="productes.php?page=<?= $page - 1; ?>">←</a>
@@ -129,11 +132,11 @@ if (isset($_POST['like_button'])) {
                     <a href="productes.php?page=<?= $page + 1; ?>">→</a>
                 <?php endif; ?>
             </div>
+            <?php endif; ?>
         </section>
     </main>
 
     <?php include 'footer.php'; ?>
     <script src="../../assets/js/script.js"></script>
 </body>
-
 </html>

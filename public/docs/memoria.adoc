@@ -3,7 +3,7 @@ Autor: *Deal Cash*
 Data: 8 d'Octubre, 2024
 :toc: left
 :sectnums:
-
+:imagesdir: images
 == 1. INTRODUCCIÓ
 
 === Membres de l’equip de treball
@@ -38,7 +38,11 @@ image:://www.plantuml.com/plantuml/png/ZLFDRXen4Bxp5DPUQAL6LQzH58K6sY01GR14lQ71E
 
 == 3. SKETCHING D'INTERFÍCIES
 
-=== 
+image::1730922271026.jpg[]
+image::1730922271020.jpg[]
+image::1730922271031.jpg[]
+image::1730922271016.jpg[]
+image::1730922271011.jpg[]
 
 == 4. GUIA D'ESTIL
 
@@ -279,6 +283,8 @@ Aquest manual d'usuari descriu les funcions principals de la plataforma Deal Cas
 - Fer més mes coses amb JavaScript.
 
 - Que es puguin registrar el usuaris.
+
+- Que quan un producte sigui rebutjat s'elimini automaticament.
 
 == 8. GLOSSARI
 
