@@ -1,7 +1,8 @@
 <?php
 session_start();
 
-function esSubhastador() {
+function esSubhastador()
+{
     return isset($_SESSION['rol']) && $_SESSION['rol'] === 'subhastador';
 }
 
@@ -50,13 +51,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['dni']) && isset($_POS
     $importe = $_POST['import'];
     $productId = $_POST['productId'];
 
-    $controller->registrarVentaProductoConInfo($productId, $importe, $dni, $name);
     header("Location: " . $_SERVER['PHP_SELF']);
     exit();
 }
 ?>
 <!DOCTYPE html>
 <html lang="ca">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -67,16 +68,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['dni']) && isset($_POS
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="icon" href="../../assets/img/favicon.ico" type="image/x-icon">
 </head>
+
 <body>
 
-<!-- Header -->
-<?php include 'header.php'; ?>
+    <!-- Header -->
+    <?php include 'header.php'; ?>
 
-<section class="filter-section-container">
-    <div class="column-one">
-        <h1>Totes les subhastes</h1>
-    </div>
-    <div class="column-two">
+    <section class="filter-section-container">
+        <h1>Subhastes</h1>
         <form class="filter-section" method="GET" action="">
             <select id="status" name="status">
                 <option value="totes" <?= $status === 'totes' ? 'selected' : '' ?>>Totes</option>
@@ -93,85 +92,85 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['dni']) && isset($_POS
 
             <button type="submit">Aplicar Filtres</button>
         </form>
-    </div>
-</section>
+    </section>
 
-<main class="products-section">
-    <table class="product-table">
-        <thead>
-        <tr>
-            <?php if (esSubhastador()): ?>
-                <th>Accions</th>
-            <?php endif; ?>
-            <th>Estat</th>
-            <th>Data i Hora</th>
-            <th>Descripció</th>
-            <th>Percentatge</th>
-            <th>Productes</th>
-        </tr>
-        </thead>
-        <tbody>
-        <?php if (!empty($subhastes)): ?>
-            <?php foreach ($subhastes as $subhasta): ?>
-                <?php $subhastaAmbProductes = $controller->mostrarSubhastaAmbProductes($subhasta['id_subhasta']); ?>
+    <main class="products-section">
+        <table class="product-table">
+            <thead>
                 <tr>
                     <?php if (esSubhastador()): ?>
-                        <td>
-                            <form method="POST" action="">
-                                <input type="hidden" name="subhastaId" value="<?php echo htmlspecialchars($subhasta['id_subhasta']); ?>">
-                                <?php if ($subhasta['estat'] !== 'iniciada'): ?>
-                                    <button type="submit" name="nuevoEstado" value="iniciada" class="btn-start"><i class="fas fa-lock"></i></button>
-                                <?php endif; ?>
-                                <button type="submit" name="nuevoEstado" value="oberta" class="btn-tick"><i class="fas fa-check"></i></button>
-                                <button type="submit" name="nuevoEstado" value="tancada" class="btn-cross"><i class="fas fa-times"></i></button>
-                            </form>
-                        </td>
+                        <th>Accions</th>
                     <?php endif; ?>
-                    <td><?php echo htmlspecialchars($subhasta['estat'] ?? ''); ?></td>
-                    <td><?php echo htmlspecialchars($subhasta['data_hora'] ?? ''); ?></td>
-                    <td><?php echo htmlspecialchars($subhasta['descripcio'] ?? ''); ?></td>
-                    <td><?php echo htmlspecialchars($subhasta['percentatge'] ?? ''); ?></td>
-                    <td>
-                        <?php if (!empty($subhastaAmbProductes['productes'])): ?>
-                            <ul>
-                                <?php foreach ($subhastaAmbProductes['productes'] as $producte): ?>
-                                    <li>
-                                        <?php echo htmlspecialchars($producte['nom'] ?? 'Sin nombre'); ?>
-                                        <?php if (esSubhastador() && $subhasta['estat'] === 'iniciada'): ?>
-                                            <input type="checkbox" class="venta-checkbox" data-product-id="<?php echo $producte['id_producte']; ?>" data-product-name="<?php echo htmlspecialchars($producte['nom']); ?>">
-                                        <?php endif; ?>
-                                    </li>
-                                <?php endforeach; ?>
-                            </ul>
-                            <?php if (esSubhastador() && $subhasta['estat'] === 'iniciada'): ?>
-                                <button class="submit-button" type="button" data-subhasta-id="<?php echo $subhasta['id_subhasta']; ?>">
-                                    <i class="fa-solid fa-calendar-check"></i>
-                                </button>
-                            <?php endif; ?>
-                        <?php else: ?>
-                            No hi ha productes assignats
-                        <?php endif; ?>
-                    </td>
+                    <th>Estat</th>
+                    <th>Data i Hora</th>
+                    <th>Descripció</th>
+                    <th>Percentatge</th>
+                    <th>Productes</th>
                 </tr>
-            <?php endforeach; ?>
-        <?php else: ?>
-            <tr>
-                <td colspan="6">No hi ha subhastes disponibles</td>
-            </tr>
-        <?php endif; ?>
-        </tbody>
-    </table>
-</main>
+            </thead>
+            <tbody>
+                <?php if (!empty($subhastes)): ?>
+                    <?php foreach ($subhastes as $subhasta): ?>
+                        <?php $subhastaAmbProductes = $controller->mostrarSubhastaAmbProductes($subhasta['id_subhasta']); ?>
+                        <tr>
+                            <?php if (esSubhastador()): ?>
+                                <td>
+                                    <form method="POST" action="">
+                                        <input type="hidden" name="subhastaId" value="<?php echo htmlspecialchars($subhasta['id_subhasta']); ?>">
+                                        <?php if ($subhasta['estat'] !== 'iniciada'): ?>
+                                            <button type="submit" name="nuevoEstado" value="iniciada" class="btn-start"><i class="fas fa-lock"></i></button>
+                                        <?php endif; ?>
+                                        <button type="submit" name="nuevoEstado" value="oberta" class="btn-tick"><i class="fas fa-check"></i></button>
+                                        <button type="submit" name="nuevoEstado" value="tancada" class="btn-cross"><i class="fas fa-times"></i></button>
+                                    </form>
+                                </td>
+                            <?php endif; ?>
+                            <td><?php echo htmlspecialchars($subhasta['estat'] ?? ''); ?></td>
+                            <td><?php echo htmlspecialchars($subhasta['data_hora'] ?? ''); ?></td>
+                            <td><?php echo htmlspecialchars($subhasta['descripcio'] ?? ''); ?></td>
+                            <td><?php echo htmlspecialchars($subhasta['percentatge'] ?? ''); ?></td>
+                            <td>
+                                <?php if (!empty($subhastaAmbProductes['productes'])): ?>
+                                    <ul>
+                                        <?php foreach ($subhastaAmbProductes['productes'] as $producte): ?>
+                                            <li>
+                                                <?php echo htmlspecialchars($producte['nom'] ?? 'Sin nombre'); ?>
+                                                <?php if (esSubhastador() && $subhasta['estat'] === 'iniciada'): ?>
+                                                    <input type="checkbox" class="venta-checkbox" data-product-id="<?php echo $producte['id_producte']; ?>" data-product-name="<?php echo htmlspecialchars($producte['nom']); ?>">
+                                                <?php endif; ?>
+                                            </li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                    <?php if (esSubhastador() && $subhasta['estat'] === 'iniciada'): ?>
+                                        <button class="submit-button" type="button" data-subhasta-id="<?php echo $subhasta['id_subhasta']; ?>">
+                                            <i class="fa-solid fa-calendar-check"></i>
+                                        </button>
+                                    <?php endif; ?>
+                                <?php else: ?>
+                                    No hi ha productes assignats
+                                <?php endif; ?>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <tr>
+                        <td colspan="6">No hi ha subhastes disponibles</td>
+                    </tr>
+                <?php endif; ?>
+            </tbody>
+        </table>
+    </main>
 
-<!-- Footer -->
-<?php include 'footer.php'; ?>
+    <!-- Footer -->
+    <?php include 'footer.php'; ?>
 
-<!-- incluir script external -->
-<script src="../../assets/js/vendre_producte.js"></script>
+    <!-- incluir script external -->
+    <script src="../../assets/js/vendre_producte.js"></script>
 
-<div id="product-popup" class="popup" style="display:none;">
-    <div class="popup-content"></div>
-</div>
+    <div id="product-popup" class="popup" style="display:none;">
+        <div class="popup-content"></div>
+    </div>
 
 </body>
+
 </html>
