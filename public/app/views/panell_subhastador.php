@@ -18,12 +18,13 @@ $estadoFiltro = isset($_GET['estatFilter']) ? $_GET['estatFilter'] : '';
 // Llamar al método del controlador para obtener productos según el estado
 $products = $subhastadorController->getProductsUserName($estadoFiltro);
 
+// Verificar y procesar solicitudes POST
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['product_id'], $_POST['new_state'], $_POST['message'])) {
         $subhastadorController->updateProductState($_POST['product_id'], $_POST['new_state'], $_POST['message']);
     }
-    if (isset($_POST['product_id'], $_POST['descripcio_llarga'], $_POST['descripcio_curta'])) {
-        $subhastadorController->updateProductDescriptions($_POST['product_id'], $_POST['descripcio_llarga'], $_POST['descripcio_curta']);
+    if (isset($_POST['product_id'], $_POST['descripcio_llarga'], $_POST['descripcio_curta'], $_POST['observacions'])) {
+        $subhastadorController->updateProductDescriptions($_POST['product_id'], $_POST['descripcio_llarga'], $_POST['descripcio_curta'], $_POST['observacions']);
     }
     if (isset($_POST['product_id'], $_POST['auction_id'])) {
         $subhastadorController->assignProductToAuction($_POST['product_id'], $_POST['auction_id']);
@@ -32,9 +33,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $subhastadorController->unassignProductFromAuction($_POST['unassign_product_id']);
     }
     header('Location: panell_subhastador.php');
-    exit;
+    exit();
 }
 
+// Ordenar productos
 $order = isset($_GET['order']) ? $_GET['order'] : '';
 $direction = isset($_GET['direction']) ? $_GET['direction'] : 'asc';
 
@@ -142,7 +144,7 @@ try {
                     </td>
                     <td>
                         <form method="post" action="panell_subhastador.php">
-                            <textarea name="observacions" class="expandable"><?= htmlspecialchars($producto['observacions'] ?? ''); ?></textarea>
+                            <textarea name="observacions" class="expandable"><?= htmlspecialchars($producto['observacio_subhastador'] ?? ''); ?></textarea> <!-- Campo proveniente de la base de datos -->
                     </td>
                     <td><?= $subhastadorController->getLikesCount($producto['id_producte']); ?></td>
                     <td><?= htmlspecialchars($producto['nom_usuari']); ?></td>
@@ -164,7 +166,6 @@ try {
                     <td>
                         <!-- Formulari per assignar producte a subhasta -->
                         <?php
-                        // Definir $subhasta antes de usarla
                         $subhastaAsignada = null;
                         foreach ($subhastes as $subhasta) {
                             if ($subhasta['id_subhasta'] == $producto['subhasta_id']) {
@@ -200,11 +201,11 @@ try {
                                 if ($subhasta['estat'] === 'iniciada' && $producto['subhasta_id'] === $subhasta['id_subhasta']) {
                                     echo '<p>No es pot desassignar (subhasta iniciada)</p>';
                                     $mostrar_boton = false;
-                                    break; // Salir del bucle ya que encontramos una subasta iniciada
+                                    break;
                                 } else if ($producto['estat'] !== 'assignat') {
                                     echo '<p>No es pot desassignar <br>(no assignat)</p>';
                                     $mostrar_boton = false;
-                                    break; // Salir del bucle ya que encontramos un producto no asignado
+                                    break;
                                 }
                             }
                             if ($mostrar_boton) {
