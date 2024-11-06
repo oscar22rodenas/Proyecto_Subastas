@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     document.addEventListener('click', function(event) {
-        if (event.target.classList.contains('popup-close')) {
+        if (event.target.classList.contains('popup-close') || event.target.closest('.popup-close')) {
             hidePopup();
         } else if (event.target.classList.contains('popup-si')) {
             showUsersList(event.target.dataset.productId);
@@ -28,11 +28,11 @@ function showPopup(productId, productName) {
     const popup = document.getElementById('product-popup');
     const popupContent = popup.querySelector('.popup-content');
     popupContent.innerHTML = `
-        <h3>Producte: ${productName}</h3>
-        <p>Usuari registrat?</p>
+        <button class="popup-close"><i class="fas fa-times"></i></button>
+        <h3>${productName}</h3>
+        <p>Usuari registrat a la base de dades</p>
         <button class="popup-si" data-product-id="${productId}">Sí</button>
         <button class="popup-no" data-product-id="${productId}">No</button>
-        <button class="popup-close">Cerrar</button>
     `;
     popup.style.display = 'flex';
 }
@@ -44,27 +44,33 @@ function hidePopup() {
 function showUsersList(productId) {
     const popupContent = document.querySelector('.popup-content');
     popupContent.innerHTML = `
+        <button class="popup-close"><i class="fas fa-times"></i></button>
         <h4>Selecciona un usuari:</h4>
         <ul>
             <!-- TODO: Añadir usuarios de la base de datos aquí -->
             <li>Venedor 1</li>
             <li>Venedor 2</li>
         </ul>
-        <button class="popup-close">Cerrar</button>
     `;
 }
 
 function showDniNameFields(productId) {
     const popupContent = document.querySelector('.popup-content');
     popupContent.innerHTML = `
-        <label for="dni">DNI:</label>
-        <input type="text" id="dni" name="dni" required>
-        <label for="name">Nom:</label>
-        <input type="text" id="name" name="name" required>
-        <label for="import">Import:</label>
-        <input type="text" id="import" name="import" required>
-        <button type="button" class="popup-submit" data-product-id="${productId}">Submit</button>
-        <button class="popup-close">Cerrar</button>
+        <button class="popup-close"><i class="fas fa-times"></i></button>
+        <div class="form-group">
+            <label for="dni">DNI</label>
+            <input type="text" id="dni" name="dni" required>
+        </div>
+        <div class="form-group">
+            <label for="name">Nom</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+            <label for="import">Import</label>
+            <input type="text" id="import" name="import" required>
+        </div>
+        <button type="button" class="popup-submit" data-product-id="${productId}">Enviar</button>
     `;
 }
 

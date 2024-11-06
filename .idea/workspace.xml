@@ -5,12 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="1210dfed-ed9e-4ae4-982c-7ef4bfa252cb" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/public/app/controllers/GuardarVentaController.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/app/controllers/RecollirUsuarisController.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/js/vendre_producte.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/app/controllers/SubhastadorController.php" beforeDir="false" afterPath="$PROJECT_DIR$/public/app/controllers/SubhastadorController.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/public/app/views/subhastes.php" beforeDir="false" afterPath="$PROJECT_DIR$/public/app/views/subhastes.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/css/subhastes.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/css/subhastes.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/js/vendre_producte.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/js/vendre_producte.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -69,7 +67,7 @@
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;subastas__r20&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;subhastes&quot;,
     &quot;last_opened_file_path&quot;: &quot;C:/Users/viedm/OneDrive/Documentos/GIT/projecte_1_subastas&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
@@ -128,6 +126,7 @@
       <workItem from="1730385562628" duration="7920000" />
       <workItem from="1730393972117" duration="1491000" />
       <workItem from="1730817014119" duration="2022000" />
+      <workItem from="1730826986337" duration="3821000" />
     </task>
     <servers />
   </component>

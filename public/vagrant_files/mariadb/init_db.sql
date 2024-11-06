@@ -7,6 +7,15 @@ CREATE DATABASE IF NOT EXISTS deal_cash;
 -- Usar la base de datos recién creada
 USE deal_cash;
 
+-- Crear el usuario 'grup8' con la contraseña 'abc.123'
+CREATE USER 'grup8'@'localhost' IDENTIFIED BY 'abc.123';
+
+-- Otorgar todos los permisos en la base de datos 'deal_cash' al usuario 'grup8'
+GRANT ALL PRIVILEGES ON deal_cash.* TO 'grup8'@'localhost';
+
+-- Aplicar los cambios
+FLUSH PRIVILEGES;
+
 -- Crear la tabla 'usuari' solo si no existe
 CREATE TABLE IF NOT EXISTS usuari (
     id_usuari SMALLINT(4) AUTO_INCREMENT PRIMARY KEY,
@@ -25,7 +34,7 @@ CREATE TABLE IF NOT EXISTS subhasta (
     descripcio VARCHAR(255) NOT NULL,
     percentatge INT NOT NULL DEFAULT 10,
     subhastador_id SMALLINT(4) NOT NULL,
-    estat ENUM('oberta', 'tancada', 'iniciada') NOT NULL DEFAULT 'oberta',
+    estat ENUM('oberta', 'tancada', 'iniciada', 'finalitzada') NOT NULL DEFAULT 'oberta',
     FOREIGN KEY (subhastador_id) REFERENCES usuari(id_usuari) ON DELETE CASCADE
     );
 
@@ -38,7 +47,7 @@ CREATE TABLE IF NOT EXISTS producte (
     descripcio_llarga VARCHAR(1000) NOT NULL,
     foto VARCHAR(200) NOT NULL,
     preu DOUBLE NOT NULL,
-    estat ENUM('pendent', 'validat', 'rebutjat', 'assignat', 'venut', 'assignat a una subhasta', 'retirat') DEFAULT 'pendent',
+    estat ENUM('pendent', 'validat', 'rebutjat', 'assignat', 'venut', 'retirat') DEFAULT 'pendent',
     observacio_subhastador VARCHAR(255),
     usuari_id SMALLINT(4),
     subhasta_id SMALLINT(4) NULL,
@@ -99,3 +108,19 @@ INSERT INTO producte (nom, descripcio_curta, descripcio_llarga, foto, preu, esta
 ('Mapa del Món del Segle XVII', 'Mapa antic del món', 'Mapa del món creat al segle XVII, emmarcat i en molt bon estat de conservació, amb detallades il·lustracions de continents.', '../../vagrant_files/images/mapa_mundo_antiguo.png', 110.00, 'validat', 'Producte validat.', 1, 'venedor'),
 ('Joc d Escacs d Ivori', 'Escacs de marfil del segle XVIII', 'Joc d escacs elaborat en marfil tallat a mà del segle XVIII, amb peces detallades i tauler de fusta noble.', '../../vagrant_files/images/ajedrez_marfil.png', 200.00, 'validat', 'Producte validat.', 1, 'venedor'),
 ('Medalla Olímpica d Or 1936', 'Medalla olímpica de Berlín 1936', 'Medalla d or original de les Olimpíades de Berlín 1936, una peça única i històrica de col·lecció.', '../../vagrant_files/images/medalla_olimpica_1936.png', 500.00, 'validat', 'Producte validat.', 1, 'venedor');
+
+
+INSERT INTO subhasta (data_hora, descripcio, percentatge, subhastador_id, estat) VALUES
+('2023-10-01 10:00:00', 'Subhasta de Octubre', 10, 3, 'oberta'),
+('2023-11-01 10:00:00', 'Subhasta de Noviembre', 10, 3, 'tancada'),
+('2023-12-01 10:00:00', 'Subhasta de Diciembre', 10, 3, 'iniciada');
+
+
+-- Asignar productos a la subhasta de Octubre (ID 1)
+UPDATE producte SET subhasta_id = 1, estat = 'assignat' WHERE id_producte IN (1, 2);
+
+-- Asignar productos a la subhasta de Noviembre (ID 2)
+UPDATE producte SET subhasta_id = 2, estat = 'assignat' WHERE id_producte IN (3, 4);
+
+-- Asignar productos a la subhasta de Diciembre (ID 3)
+UPDATE producte SET subhasta_id = 3, estat = 'assignat' WHERE id_producte IN (5, 6);
