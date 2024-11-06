@@ -80,13 +80,14 @@ class SubhastadorController {
         }
     }
 
-    public function updateProductDescriptions($productId, $descripcio_llarga, $descripcio_curta) {
+    public function updateProductDescriptions($productId, $descripcio_llarga, $descripcio_curta, $observacions) {
         try {
             $this->conn->beginTransaction();
 
-            $stmt = $this->conn->prepare("UPDATE producte SET descripcio_llarga = :descripcio_llarga, descripcio_curta = :descripcio_curta WHERE id_producte = :productId");
+            $stmt = $this->conn->prepare("UPDATE producte SET descripcio_llarga = :descripcio_llarga, descripcio_curta = :descripcio_curta, observacio_subhastador = :observacions WHERE id_producte = :productId");
             $stmt->bindParam(':descripcio_llarga', $descripcio_llarga);
             $stmt->bindParam(':descripcio_curta', $descripcio_curta);
+            $stmt->bindParam(':observacions', $observacions);
             $stmt->bindParam(':productId', $productId);
             $stmt->execute();
 
@@ -195,28 +196,50 @@ class SubhastadorController {
         }
     }
 
-    public function cambiarEstadoSubhasta($subhastaId, $nuevoEstado) {
+    public function cambiarEstadoSubhasta($subhastaId, $nuevoEstado, $productosVendidos = []) {
         try {
             $this->conn->beginTransaction();
 
             // Verifica si el nuevoEstado es válido
-            $estadoValido = in_array($nuevoEstado, ['oberta', 'tancada', 'iniciada']);
+            $estadoValido = in_array($nuevoEstado, ['oberta', 'tancada', 'iniciada', 'finalitzada']);
             if (!$estadoValido) {
                 throw new Exception("Estado no válido: $nuevoEstado");
             }
 
-            // Mensaje de depuración para verificar el nuevoEstado
-            error_log("Intentando cambiar el estado de la subhasta a: $nuevoEstado");
-
+            // Actualiza el estado de la subasta
             $stmt = $this->conn->prepare("UPDATE subhasta SET estat = :nuevoEstado WHERE id_subhasta = :subhastaId");
             $stmt->bindParam(':subhastaId', $subhastaId);
             $stmt->bindParam(':nuevoEstado', $nuevoEstado);
             $stmt->execute();
 
+            if ($nuevoEstado === 'finalitzada') {
+                // Actualiza el estado de los productos asociados
+                $stmtVendidos = $this->conn->prepare("UPDATE producte SET estat = 'venut' WHERE id_producte = :productId AND subhasta_id = :subhastaId");
+                $stmtRebutjats = $this->conn->prepare("UPDATE producte SET estat = 'rebutjat' WHERE id_producte = :productId AND subhasta_id = :subhastaId");
+
+                foreach ($productosVendidos as $productId) {
+                    $stmtVendidos->bindParam(':productId', $productId);
+                    $stmtVendidos->bindParam(':subhastaId', $subhastaId);
+                    $stmtVendidos->execute();
+                }
+
+                // Cambia el estado a 'rebutjat' para los productos que no están en la lista de vendidos
+                if (!empty($productosVendidos)) {
+                    $placeholders = implode(',', array_fill(0, count($productosVendidos), '?'));
+                    $stmtNoVendidos = $this->conn->prepare("UPDATE producte SET estat = 'rebutjat' WHERE subhasta_id = ? AND id_producte NOT IN ($placeholders)");
+                    $params = array_merge([$subhastaId], $productosVendidos);
+                    $stmtNoVendidos->execute($params);
+                } else {
+                    // Si no hay productos vendidos, marca todos como 'rebutjat'
+                    $stmtNoVendidos = $this->conn->prepare("UPDATE producte SET estat = 'rebutjat' WHERE subhasta_id = ?");
+                    $stmtNoVendidos->execute([$subhastaId]);
+                }
+            }
+
             $this->conn->commit();
         } catch (Exception $e) {
             $this->conn->rollBack();
-            error_log($e->getMessage());  // Agrega un mensaje al log para depuración
+            error_log($e->getMessage());
             throw $e;
         }
     }
@@ -256,6 +279,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['marcarComoRebutjat'])
         echo "Producto marcado como rebutjat exitosamente";
     } catch (Exception $e) {
         echo "Error al marcar como rebutjat: " . $e->getMessage();
+    }
+}
+
+// Manojador para cambiar el estado de la subasta y los productos
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cambiarEstadoSubhasta']) && isset($_POST['subhasta_id']) && isset($_POST['nuevo_estado'])) {
+    $controller = new SubhastadorController($conn);
+    $subhastaId = $_POST['subhasta_id'];
+    $nuevoEstado = $_POST['nuevo_estado'];
+    $productosVendidos = isset($_POST['productosVendidos']) ? $_POST['productosVendidos'] : [];
+
+    try {
+        $controller->cambiarEstadoSubhasta($subhastaId, $nuevoEstado, $productosVendidos);
+        echo "Estado de la subasta y de los productos actualizado exitosamente";
+    } catch (Exception $e) {
+        echo "Error al actualizar el estado de la subasta y de los productos: " . $e->getMessage();
     }
 }
 ?>
