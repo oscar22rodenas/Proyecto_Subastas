@@ -4,6 +4,9 @@ body {
     padding: 0;
     font-family: 'Roboto', sans-serif;
     background-color: #f4f4f4;
+    ::placeholder{
+        color: #2C3E50;
+    }
 }
 
 /* Filter section */
@@ -101,7 +104,7 @@ table.product-table td {
 .product-table select, .product-table button {
     border: none;
     font-size: 10px;
-    padding: 8px 16px;
+    padding: 8px 13px;
     border-radius: 4px;
     text-decoration: none;
     color: #2C3E50;
@@ -134,7 +137,7 @@ table.product-table td {
 }
 
 .product-table td.assignat p{
-    background-color: gray;
+    background-color: purple;
     padding: 5px;
     color: #f4f4f4;
 }

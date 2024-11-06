@@ -146,20 +146,39 @@ try {
                             </td>
                             <td><?= $subhastadorController->getLikesCount($producto['id_producte']); ?></td>
                             <td><?= htmlspecialchars($producto['nom_usuari']); ?></td>
-                            <td class="<?= strtolower(htmlspecialchars($producto['estat'])); ?>"><p><?= htmlspecialchars($producto['estat']); ?></p></td>
+                            <td class="<?= strtolower(htmlspecialchars($producto['estat'])); ?>">
+                                <p><?= htmlspecialchars($producto['estat']); ?></p>
+                            </td>
                             <td>
-                                <input type="hidden" name="product_id" value="<?= htmlspecialchars($producto['id_producte']); ?>">
-                                <select name="new_state" required>
-                                    <option value="pendent" <?= $producto['estat'] === 'pendent' ? 'selected' : ''; ?>>Pendent</option>
-                                    <option value="validat" <?= $producto['estat'] === 'validat' ? 'selected' : ''; ?>>Validat</option>
-                                    <option value="rebutjat" <?= $producto['estat'] === 'rebutjat' ? 'selected' : ''; ?>>Rebutjat</option>
-                                </select>
+                                <form method="post" action="panell_subhastador.php">
+                                    <input type="hidden" name="product_id" value="<?= htmlspecialchars($producto['id_producte']); ?>">
+                                    <select name="new_state" required>
+                                        <option value="pendent" <?= $producto['estat'] === 'pendent' ? 'selected' : ''; ?>>Pendent</option>
+                                        <option value="validat" <?= $producto['estat'] === 'validat' ? 'selected' : ''; ?>>Validat</option>
+                                        <option value="rebutjat" <?= $producto['estat'] === 'rebutjat' ? 'selected' : ''; ?>>Rebutjat</option>
+                                    </select>
                             </td>
                             <td>
                                 <textarea name="message" placeholder="Escriu un missatge al venedor (opcional)" class="expandable"></textarea>
                             </td>
                             <td>
-                                <button type="submit" class="<?= strtolower(htmlspecialchars($producto['estat'])); ?>">Actualitzar</button>
+                                <!-- Formulari per assignar producte a subhasta -->
+                                <?php
+                                // Definir $subhasta antes de usarla
+                                $subhastaAsignada = null;
+                                foreach ($subhastes as $subhasta) {
+                                    if ($subhasta['id_subhasta'] == $producto['subhasta_id']) {
+                                        $subhastaAsignada = $subhasta;
+                                        break;
+                                    }
+                                }
+                                ?>
+                                <?php if ($producto['subhasta_id'] === null || $subhastaAsignada['estat'] !== 'iniciada'): ?>
+                                    <button type="submit">Actualitzar</button>
+                                <?php else: ?>
+                                    <p>Producte assignat a una subhasta iniciada</p>
+                                <?php endif; ?>
+                                </form>
                             </td>
                             <td>
                                 <!-- Formulari per assignar producte a subhasta -->

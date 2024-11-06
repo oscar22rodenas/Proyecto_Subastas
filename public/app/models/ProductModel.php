@@ -1,4 +1,4 @@
-<?php 
+<?php
 require_once '../config/db_connection.php';
 
 class ProductModel {
@@ -10,14 +10,14 @@ class ProductModel {
     }
 
     public function getProducts() {
-        $query = "SELECT * FROM producte WHERE estat = 'validat'";
+        $query = "SELECT * FROM producte WHERE estat IN ('validat', 'assignat')";
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function getProductsByUserId($userId) {
-        $query = "SELECT * FROM producte WHERE usuari_id = :userId";
+        $query = "SELECT * FROM producte WHERE usuari_id = :userId AND estat IN ('validat', 'assignat')";
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(':userId', $userId);
         $stmt->execute();
@@ -104,7 +104,7 @@ class ProductModel {
     }
 
     public function getProductsPaginated($limit, $offset) {
-        $query = "SELECT * FROM producte WHERE estat = 'validat' LIMIT :limit OFFSET :offset";
+        $query = "SELECT * FROM producte WHERE estat IN ('validat', 'assignat') LIMIT :limit OFFSET :offset";
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(':limit', $limit, PDO::PARAM_INT);
         $stmt->bindParam(':offset', $offset, PDO::PARAM_INT);
@@ -113,14 +113,14 @@ class ProductModel {
     }
 
     public function getTotalProducts() {
-        $query = "SELECT COUNT(*) as total FROM producte WHERE estat = 'validat'";
+        $query = "SELECT COUNT(*) as total FROM producte WHERE estat IN ('validat', 'assignat')";
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
         return $stmt->fetch(PDO::FETCH_ASSOC)['total'];
     }
 
     public function getAllProducts() {
-        $query = "SELECT * FROM producte";
+        $query = "SELECT * FROM producte WHERE estat IN ('validat', 'assignat')";
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);

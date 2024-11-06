@@ -13,9 +13,9 @@ $searchValue = '';
 $priceFilterValue = '';
 
 // Comprobar si se envió el formulario
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $searchValue = isset($_POST['searchBar']) ? trim($_POST['searchBar']) : '';
-    $priceFilterValue = isset($_POST['priceFilter']) ? $_POST['priceFilter'] : '';
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    $searchValue = isset($_GET['searchBar']) ? trim($_GET['searchBar']) : '';
+    $priceFilterValue = isset($_GET['priceFilter']) ? $_GET['priceFilter'] : '';
 }
 
 // Obtener todos los productos

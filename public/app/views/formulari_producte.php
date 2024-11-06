@@ -73,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <label for="observacions">Observacions</label>
                 <input type="text" id="observacions" placeholder="255 caracters máxim" name="observacions">
 
-                <button id="button_submit" type="submit">PUBLICAR PRODUCTE</button>
+                <button id="button_submit" type="submit">Publicar producte</button>
             </form>
         </section>
     </main>
