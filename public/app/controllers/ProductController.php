@@ -15,6 +15,11 @@ class ProductController
         return $this->productModel->getProducts();
     }
 
+    public function filterProducts($searchValue, $priceFilterValue)
+    {
+        return $this->productModel->filterProducts($searchValue, $priceFilterValue);
+    }
+
     public function getProductsByUser($userId)
     {
         return $this->productModel->getProductsByUserId($userId);

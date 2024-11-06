@@ -16,6 +16,37 @@ class ProductModel {
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    public function filterProducts($searchValue, $priceFilterValue) {
+        $query = "SELECT * FROM producte WHERE estat IN ('validat', 'assignat')";
+
+        if ($searchValue) {
+            $searchValue = '%' . strtolower($searchValue) . '%';
+            $query .= " AND LOWER(nom) LIKE :searchValue";
+        }
+
+        if ($priceFilterValue) {
+            if ($priceFilterValue === '+500') {
+                $query .= " AND preu > 500";
+            } else {
+                list($minPrice, $maxPrice) = explode('-', $priceFilterValue);
+                $query .= " AND preu BETWEEN :minPrice AND :maxPrice";
+            }
+        }
+
+        $stmt = $this->conn->prepare($query);
+
+        if ($searchValue) {
+            $stmt->bindParam(':searchValue', $searchValue);
+        }
+        if ($priceFilterValue && $priceFilterValue !== '+500') {
+            $stmt->bindParam(':minPrice', $minPrice, PDO::PARAM_INT);
+            $stmt->bindParam(':maxPrice', $maxPrice, PDO::PARAM_INT);
+        }
+
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
     public function getProductsByUserId($userId) {
         $query = "SELECT * FROM producte WHERE usuari_id = :userId AND estat IN ('validat', 'assignat')";
         $stmt = $this->conn->prepare($query);
