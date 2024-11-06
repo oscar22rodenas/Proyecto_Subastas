@@ -137,12 +137,35 @@ document.addEventListener('DOMContentLoaded', function() {
         })
             .then(response => response.json())
             .then(data => {
-                // Ignorar el mensaje, simplemente cerrar el popup
                 hidePopup();
+                actualizarProductosVendidos(productId);
             })
             .catch(error => {
-                // Ignorar errores, simplemente cerrar el popup
                 hidePopup();
             });
+    }
+
+    function actualizarProductosVendidos(productId) {
+        let productosVendidos = document.getElementById('productosVendidos');
+        let vendidos = productosVendidos.value ? JSON.parse(productosVendidos.value) : [];
+        vendidos.push(productId);
+        productosVendidos.value = JSON.stringify(vendidos);
+    }
+
+    const finalizarSubhastaForm = document.getElementById('finalizar-subhasta-form');
+    if (finalizarSubhastaForm) {
+        finalizarSubhastaForm.addEventListener('submit', function(event) {
+            const checkboxes = document.querySelectorAll('.venta-checkbox');
+            let vendidos = [];
+
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    vendidos.push(checkbox.getAttribute('data-product-id'));
+                }
+            });
+
+            let productosVendidosInput = document.getElementById('productosVendidos');
+            productosVendidosInput.value = JSON.stringify(vendidos);
+        });
     }
 });

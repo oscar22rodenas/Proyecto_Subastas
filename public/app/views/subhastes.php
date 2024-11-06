@@ -26,9 +26,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && esSubhastador()) {
         exit();
     }
 
-    if (isset($_POST['finalizarSubhasta']) && isset($_POST['subhastaId'])) {
+    if (isset($_POST['finalizarSubhasta']) && isset($_POST['subhastaId']) && isset($_POST['productosVendidos'])) {
         $subhastaId = $_POST['subhastaId'];
-        $controller->cambiarEstadoSubhasta($subhastaId, 'finalitzada');
+        $productosVendidos = json_decode($_POST['productosVendidos'], true); // Lista de IDs de productos vendidos
+        $controller->cambiarEstadoSubhasta($subhastaId, 'finalitzada', $productosVendidos);
         header("Location: " . $_SERVER['PHP_SELF']);
         exit();
     }
@@ -151,9 +152,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['dni']) && isset($_POS
                                 <?php endforeach; ?>
                             </ul>
                             <?php if (esSubhastador() && $subhasta['estat'] === 'iniciada'): ?>
-                                <form method="POST" action="">
+                                <form method="POST" action="" id="finalizar-subhasta-form">
                                     <input type="hidden" name="subhastaId" value="<?php echo htmlspecialchars($subhasta['id_subhasta']); ?>">
                                     <input type="hidden" name="finalizarSubhasta" value="true">
+                                    <input type="hidden" name="productosVendidos" id="productosVendidos">
                                     <button class="submit-button" type="submit">
                                         <i class="fa-solid fa-calendar-check"></i>
                                     </button>
