@@ -4,7 +4,10 @@ Data: 8 d'Octubre, 2024
 :toc: left
 :sectnums:
 :imagesdir: images
-== 1. INTRODUCCIÓ
+
+<<<
+
+== INTRODUCCIÓ
 
 === Membres de l’equip de treball
 - **Pau Aranda**
@@ -32,23 +35,41 @@ La plataforma està dirigida a:
 - **Usuaris registrats**: Persones que participen activament en subhastes, comprant o venent articles.
 - **Usuaris no registrats**: Persones que volen explorar les subhastes sense participar directament, observant els productes i la demanda.
 
-== 2. DISSENY DE BASE DE DADES
+<<<
 
-image:://www.plantuml.com/plantuml/png/ZLFDRXen4Bxp5DPUQAL6LQzH58K6sY01GR14lQ71Ew9k5XkDnqYqwWFrEVfYCRiOhu6LSlDyOy_Fztr-i0p4RbDsKBFYlLXO1wJ4duuGms9vZ6x5VDmRZOQJNDpTlUB-jwd9sRZ4o-zsUDJR-RZHxFM5n0HkZD8Cu55lOS4xmF3SePhPPdGP_gzV90FnuEwKHmalfYPqiU3oMByeIlDPajG6Ef-4jqTQZmUhLlz1CjLvcFdRoTiEILJECaOzWpn-pRjevMajbAPfNJ4q9OiIw1rclrcs2J0j2Qe_xpuEZeiEx0CVDfhYxf0pTLMKAe2gYFXol6l-WpMghK6FYxk4b20S1f4OA5-oug0FHj2FAyiqWuEeyuZKSbuDU_BOT5WfkO-Ij8kGTKbb3uh4iKOAsk1roSnJl6jI7K8AbsCyrAtky0RbVB1ZppIUswy9qFWqOFXvdblF6rCDrAlQ9VdXl7eU-ThP_6xGyir6kQ9VGDjeME8hriqRX6_JcB6r7H8qhU993TakiPZQagpGghDnA0b5DLHQIMLFzVVxEYDx4icRcv4Dib4uuTbMxSgbOJiybfJiGprJi5dmctM2Q_RhagZ-V-_QmMZVA7x1aY2y7OL84gVJQktl_CDgllsMfk6EXaXb8f-_q2Ufs8EFO3wi9joZS0[]
+== DISSENY DE BASE DE DADES
 
-== 3. SKETCHING D'INTERFÍCIES
+image::plantulm.jpg[]
+
+<<<
+
+== SKETCHING D'INTERFÍCIES
 
 image::1730922271026.jpg[]
+
+<<<
+
 image::1730922271020.jpg[]
+
+<<<
+
 image::1730922271031.jpg[]
+
+<<<
+
 image::1730922271016.jpg[]
+
+<<<
+
 image::1730922271011.jpg[]
 
-== 4. GUIA D'ESTIL
+<<<
 
-*Paleta de Colors a Figma*: https://www.figma.com/design/B5vP3fEbEHRZzsgFKAj1Wr/GUIA-D'ESTILS?node-id=0-1&t=UNoiU0DJ1icUK6mF-1
+== GUIA D'ESTIL
 
-=== 4.1 Paleta de Colors
+https://www.figma.com/design/B5vP3fEbEHRZzsgFKAj1Wr/GUIA-D'ESTILS?node-id=0-1&t=UNoiU0DJ1icUK6mF-1[Guía de Estilos en Figma]
+
+=== Paleta de Colors
 
 - *Color Primari* (Blau fosc - `#2C3E50`): Per a la barra de navegació, encapçalaments, i botons d'acció principal. El blau fosc transmet professionalitat i confiança.
 
@@ -60,9 +81,9 @@ image::1730922271011.jpg[]
 
 - *Text* (Blau fosc - `#2C3E50`): Utilitzat per al cos del text, garantint una lectura clara.
 
-=== 4.2 Tipografia
+=== Tipografia
 
-==== 4.2.1 Títols
+==== Títols
 
 - *Títol Principal (H1 - 32px, ROBOTO)*: Ideal per als encapçalaments més destacats com "Sessions de Subhastes".
 
@@ -82,7 +103,7 @@ image::1730922271011.jpg[]
 
   - Estil: *Regular*
 
-==== 4.2.2 Cos del Text
+==== Cos del Text
 
 - *Cos Principal (16px, EB Garamond)*: Text principal de descripcions de productes i informació rellevant.
 
@@ -96,7 +117,7 @@ image::1730922271011.jpg[]
 
   - Estil: *Regular*
 
-==== 4.2.3 Cites i Testimonis
+==== Cites i Testimonis
 
 - *Cites (16px, ROBOTO)*: Les cites o textos destacats s'usarien en cursiva per donar un toc formal.
 
@@ -104,7 +125,7 @@ image::1730922271011.jpg[]
 
   - Estil: *Cursiva*
 
-==== 4.2.4 Paraules Resaltades
+==== Paraules Resaltades
 
 - *Paraules Resaltades (16px, EB Garamond)*: Paraules clau o termes destacats dins del text.
 
@@ -112,13 +133,13 @@ image::1730922271011.jpg[]
 
   - Estil: *Bold*
 
-==== 4.2.5 Text Menor
+==== Text Menor
 
 - *Text Menor (12px, EB Garamond)*: Per a etiquetes petites o notes, com per exemple, en formularis.
 
   - Color: Gris clar (`#F4F4F4`)
 
-=== 4.3 Iconografia
+=== Iconografia
 
 - *Icones de Validació (verd/vermell)*: Per indicar si un producte ha estat acceptat o rebutjat. Color verd per a validacions (`#0C9E3D`) i vermell per a errors (`#F44336`).
 
@@ -132,7 +153,7 @@ Mides d'Icones:
 
 - *Icones en Botons*: Botons com "Pujar Producte" poden incloure icones, com una fletxa amunt al costat del text.
 
-=== 4.4 Botons
+=== Botons
 
 Els botons han de tenir comportaments visuals clars i ser fàcilment identificables:
 
@@ -158,7 +179,7 @@ Els botons han de tenir comportaments visuals clars i ser fàcilment identificab
 
   - Hover: Vermell més fosc.
 
-=== 4.5 Enllaços
+=== Enllaços
 
 - *Normal*: Blau fosc (`#2C3E50`), subratllat.
 
@@ -166,7 +187,7 @@ Els botons han de tenir comportaments visuals clars i ser fàcilment identificab
 
 - *Visitats*: Blau fosc sense subratllat.
 
-=== 4.6 Elements de Formulari
+=== Elements de Formulari
 
 - *Camps de text*:
   
@@ -184,7 +205,7 @@ Els botons han de tenir comportaments visuals clars i ser fàcilment identificab
   
   - Seleccionat: Quadrat verd (`#0C9E3D`).
 
-=== 4.7 Gràfics i Targetes
+=== Gràfics i Targetes
 
 - *Targetes de productes*:
 
@@ -196,11 +217,13 @@ Els botons han de tenir comportaments visuals clars i ser fàcilment identificab
 
   - Animacions: Petites transicions suaus en passar per sobre d’un element, com l’augment lleuger de l'ombra en les targetes o els botons per indicar interactivitat.
 
-== 5. CONFECCIÓ DE MANUAL D'INSTALACIÓ
+<<<
+
+== CONFECCIÓ DE MANUAL D'INSTALACIÓ
 
 El manual d'instal·lació de la plataforma Deal Cash estableix els passos necessaris per a la configuració del sistema de subhastes en els entorns de desenvolupament i producció. A continuació, es detallen els requisits i la configuració:
 
-=== 5.1 Requisits previs
+=== Requisits previs
 
 - **Sistema Operatiu**: Debian 12 sense interfície gràfica.
 
@@ -216,7 +239,7 @@ El manual d'instal·lació de la plataforma Deal Cash estableix els passos neces
 
   - Client Git.
 
-=== 5.2 Configuració del servidor
+=== Configuració del servidor
 
 - Configuració de dos entorns en Isard: desenvolupament i producció, amb un "hostname" diferenciat per identificar-los.
 
@@ -224,35 +247,37 @@ El manual d'instal·lació de la plataforma Deal Cash estableix els passos neces
 
 - Assignació manual d'IP en les interfícies de xarxa segons les especificacions per a la xarxa local.
 
-=== 5.3 Clonació del repositori
+=== Clonació del repositori
 
 - Clonar el projecte des del repositori Git a una carpeta del perfil d'usuari (`git clone https://gitlab.com/parmi_project/projecte_1_subastas.git`).
 
 - Moure el codi font a la carpeta predeterminada d'Apache per a servir l'aplicació.
 
-=== 5.4 Instal·lació de la base de dades
+=== Instal·lació de la base de dades
 
 - Executar el script SQL proporcionat en el fitxer `app/config/db_connection.php` per a inicialitzar la base de dades amb les dades de prova (usuaris, productes, etc.).
 
-=== 5.5 Configuració de variables d'entorn
+=== Configuració de variables d'entorn
 
 - Especifiqueu les variables de configuració al fitxer `depuracio_config.php` per al mode de depuració i visibilitat dels productes abans de la validació.
 
-=== 5.6 Comandes per a iniciar i reiniciar el sistema
+=== Comandes per a iniciar i reiniciar el sistema
 
 - Reinicieu el servidor Apache i la base de dades després de configurar totes les opcions.
 
-== 6. CONFECCIÓ DEL MANUAL D'USUARI
+<<<
+
+== CONFECCIÓ DEL MANUAL D'USUARI
 
 Aquest manual d'usuari descriu les funcions principals de la plataforma Deal Cash per a cadascun dels tipus d'usuaris, incloent-hi usuaris registrats i no registrats, i les seves respectives accions:
 
-=== 6.1 Accés a la plataforma
+=== Accés a la plataforma
 
 - Accediu a la URL del servidor (Màquina de Desplegament de Producció: `http://192.168.50.172`, Màquina de Desplegament de Desenvolupament: `http://192.168.50.171`) per a entrar a l'aplicació.
 
 - Inicieu sessió amb les credencials predefinides per a venedors i subhastadors, segons el rol.
 
-=== 6.2 Rols i funcionalitats
+=== Rols i funcionalitats
 
 - **Venedor**:
 
@@ -266,19 +291,21 @@ Aquest manual d'usuari descriu les funcions principals de la plataforma Deal Cas
 
   - Gestió de sessions de subhasta, assignació de productes, i actualització d'estat durant la subhasta.
 
-=== 6.3 Gestió de productes
+=== Gestió de productes
 
 - Afegiu productes amb detalls com nom, descripció, preu mínim, i observacions.
 
 - Visualització de l'estat actual del producte i la seva visibilitat per als usuaris.
 
-=== 6.4 Interacció en la subhasta
+=== Interacció en la subhasta
 
 - Iniciar i finalitzar sessions de subhasta. Els productes en subhasta poden ser marcats com venuts o deserts, amb notificacions sobre el seu estat final.
 
 - **Registre de compradors**: Només es requereixen nom i DNI per registrar compradors abans de la venda de cada producte en subhasta.
 
-== 7. LÍNIES FUTURES
+<<<
+
+== LÍNIES FUTURES
 
 - Fer més mes coses amb JavaScript.
 
@@ -286,7 +313,9 @@ Aquest manual d'usuari descriu les funcions principals de la plataforma Deal Cas
 
 - Que quan un producte sigui rebutjat s'elimini automaticament.
 
-== 8. GLOSSARI
+<<<
+
+== GLOSSARI
 
 - *Subhasta*: Procés de venda pública de productes al millor postor, on els compradors fan licitacions.
 
@@ -298,7 +327,9 @@ Aquest manual d'usuari descriu les funcions principals de la plataforma Deal Cas
 
 - *Producte Desert*: Producte que no ha estat venut durant una subhasta.
 
-== 9. PRESENTACIÓ DEL PROJECTE
+<<<
+
+== PRESENTACIÓ DEL PROJECTE
 
 - *Nom del projecte*: Deal Cash.
 
@@ -314,8 +345,9 @@ Aquest manual d'usuari descriu les funcions principals de la plataforma Deal Cas
 
 - *Impacte previst*: La plataforma busca facilitar la participació en subhastes i crear una experiència d’usuari interactiva i segura, millorant l'accés a mercats de productes diversos.
 
+<<<
 
-== 10. ENLLAÇOS DE REFERÈNCIA
+== ENLLAÇOS DE REFERÈNCIA
 
 - https://blog.ahierro.es/como-configurar-virtual-hosts-en-apache-y-ubuntu/
 
