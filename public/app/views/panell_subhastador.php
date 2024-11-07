@@ -163,88 +163,88 @@ try {
                                 <textarea name="message" placeholder="Escriu un missatge al venedor (opcional)" class="expandable"></textarea>
                             </td>
                             <td>
-                                <!-- Formulari per assignar producte a subhasta -->
-                                <?php
-                                // Definir $subhasta antes de usarla
-                                $subhastaAsignada = null;
-                                foreach ($subhastes as $subhasta) {
-                                    if ($subhasta['id_subhasta'] == $producto['subhasta_id']) {
-                                        $subhastaAsignada = $subhasta;
-                                        break;
-                                    }
-                                }
-                                ?>
-                                <?php if (($producto['subhasta_id'] === null) || ($subhastaAsignada['estat'] !== 'iniciada' && $subhastaAsignada['estat'] !== 'finalitzada')): ?>
-                                    <button type="submit">Actualitzar</button>
-                                <?php else: ?>
-                                    <?php if ($subhastaAsignada['estat'] === 'iniciada'): ?>
-                                        <p>Producte assignat a una subhasta iniciada</p>
-                                    <?php elseif ($subhastaAsignada['estat'] === 'finalitzada'): ?>
-                                        <p>Producte assignat a una subhasta finalitzada</p>
-                                    <?php endif; ?>
-                                <?php endif; ?>
-                                </form>
-                            </td>
-                            <td>
-                                <!-- Formulari per assignar producte a subhasta -->
-                                <?php
-                                // Definir $subhasta antes de usarla
-                                $subhastaAsignada = null;
-                                foreach ($subhastes as $subhasta) {
-                                    if ($subhasta['id_subhasta'] == $producto['subhasta_id']) {
-                                        $subhastaAsignada = $subhasta;
-                                        break;
-                                    }
-                                }
-                                ?>
-                                <?php if (($producto['subhasta_id'] === null) || ($subhastaAsignada['estat'] !== 'iniciada' && $subhastaAsignada['estat'] !== 'finalitzada')): ?>
-                                    <form method="post" action="panell_subhastador.php">
-                                        <input type="hidden" name="product_id" value="<?= htmlspecialchars($producto['id_producte']); ?>">
-                                        <select name="auction_id" required>
-                                            <option value="">Selecciona una subhasta</option>
-                                            <?php foreach ($subhastes as $subhasta): ?>
-                                                <?php if ($subhasta['estat'] !== 'iniciada'): ?>
-                                                    <option value="<?= htmlspecialchars($subhasta['id_subhasta']); ?>"><?= htmlspecialchars($subhasta['descripcio']); ?> (<?= htmlspecialchars($subhasta['data_hora']); ?>)</option>
-                                                <?php endif; ?>
-                                            <?php endforeach; ?>
-                                        </select>
-                                        <button type="submit">Asignar</button>
-                                    </form>
-                                <?php else: ?>
-                                    <?php if ($subhastaAsignada['estat'] === 'iniciada'): ?>
-                                        <p>El producte ja està assignat a una subhasta iniciada.</p>
-                                    <?php elseif ($subhastaAsignada['estat'] === 'finalitzada'): ?>
-                                        <p>El producte ja està assignat a una subhasta finalitzada.</p>
-                                    <?php endif; ?>
-                                <?php endif; ?>
-                            </td>
-                            <td>
-                                <!-- Formulari per desassignar producte de subhasta -->
-                                <form method="post" action="panell_subhastador.php">
-                                    <input type="hidden" name="unassign_product_id" value="<?= htmlspecialchars($producto['id_producte']); ?>">
-                                    <?php
-                                    $mostrar_boton = true;
-                                    foreach ($subhastes as $subhasta) {
-                                        if ($subhasta['estat'] === 'iniciada' && $producto['subhasta_id'] === $subhasta['id_subhasta']) {
-                                            echo '<p>No es pot desassignar (subhasta iniciada)</p>';
-                                            $mostrar_boton = false;
-                                            break; // Salir del bucle ya que encontramos una subasta iniciada
-                                        } else if ($subhasta['estat'] === 'finalitzada' && $producto['subhasta_id'] === $subhasta['id_subhasta']) {
-                                            echo '<p>No es pot desassignar (subhasta finalitzada)</p>';
-                                            $mostrar_boton = false;
-                                            break; // Salir del bucle ya que encontramos una subasta finalizada
-                                        } else if ($producto['estat'] !== 'assignat') {
-                                            echo '<p>No es pot desassignar <br>(no assignat)</p>';
-                                            $mostrar_boton = false;
-                                            break; // Salir del bucle ya que encontramos un producto no asignado
-                                        }
-                                    }
-                                    if ($mostrar_boton) {
-                                        echo '<button type="submit">Desassignar</button>';
-                                    }
-                                    ?>
-                                </form>
-                            </td>
+    <!-- Formulari per assignar producte a subhasta -->
+    <?php
+    // Definir $subhasta antes de usarla
+    $subhastaAsignada = null;
+    foreach ($subhastes as $subhasta) {
+        if ($subhasta['id_subhasta'] == $producto['subhasta_id']) {
+            $subhastaAsignada = $subhasta;
+            break;
+        }
+    }
+    ?>
+    <?php if (($producto['subhasta_id'] === null) || ($subhastaAsignada['estat'] !== 'iniciada' && $subhastaAsignada['estat'] !== 'finalitzada')): ?>
+        <button type="submit">Actualitzar</button>
+    <?php else: ?>
+        <?php if ($subhastaAsignada['estat'] === 'iniciada'): ?>
+            <p>Producte assignat a una subhasta iniciada</p>
+        <?php elseif ($subhastaAsignada['estat'] === 'finalitzada'): ?>
+            <p>Producte assignat a una subhasta finalitzada</p>
+        <?php endif; ?>
+    <?php endif; ?>
+    </form>
+</td>
+<td>
+    <!-- Formulari per assignar producte a subhasta -->
+    <?php
+    // Definir $subhasta antes de usarla
+    $subhastaAsignada = null;
+    foreach ($subhastes as $subhasta) {
+        if ($subhasta['id_subhasta'] == $producto['subhasta_id']) {
+            $subhastaAsignada = $subhasta;
+            break;
+        }
+    }
+    ?>
+    <?php if (($producto['subhasta_id'] === null) || ($subhastaAsignada['estat'] !== 'iniciada' && $subhastaAsignada['estat'] !== 'finalitzada')): ?>
+        <form method="post" action="panell_subhastador.php">
+            <input type="hidden" name="product_id" value="<?= htmlspecialchars($producto['id_producte']); ?>">
+            <select name="auction_id" required>
+                <option value="">Selecciona una subhasta</option>
+                <?php foreach ($subhastes as $subhasta): ?>
+                    <?php if ($subhasta['estat'] !== 'iniciada'): ?>
+                        <option value="<?= htmlspecialchars($subhasta['id_subhasta']); ?>"><?= htmlspecialchars($subhasta['descripcio']); ?> (<?= htmlspecialchars($subhasta['data_hora']); ?>)</option>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            </select>
+            <button type="submit">Asignar</button>
+        </form>
+    <?php else: ?>
+        <?php if ($subhastaAsignada['estat'] === 'iniciada'): ?>
+            <p>El producte ja està assignat a una subhasta iniciada.</p>
+        <?php elseif ($subhastaAsignada['estat'] === 'finalitzada'): ?>
+            <p>El producte ja està assignat a una subhasta finalitzada.</p>
+        <?php endif; ?>
+    <?php endif; ?>
+</td>
+<td>
+    <!-- Formulari per desassignar producte de subhasta -->
+    <form method="post" action="panell_subhastador.php">
+        <input type="hidden" name="unassign_product_id" value="<?= htmlspecialchars($producto['id_producte']); ?>">
+        <?php
+        $mostrar_boton = true;
+        foreach ($subhastes as $subhasta) {
+            if ($subhasta['estat'] === 'iniciada' && $producto['subhasta_id'] === $subhasta['id_subhasta']) {
+                echo '<p>No es pot desassignar (subhasta iniciada)</p>';
+                $mostrar_boton = false;
+                break; // Salir del bucle ya que encontramos una subasta iniciada
+            } else if ($subhasta['estat'] === 'finalitzada' && $producto['subhasta_id'] === $subhasta['id_subhasta']) {
+                echo '<p>No es pot desassignar (subhasta finalitzada)</p>';
+                $mostrar_boton = false;
+                break; // Salir del bucle ya que encontramos una subasta finalizada
+            } else if ($producto['estat'] !== 'assignat') {
+                echo '<p>No es pot desassignar <br>(no assignat)</p>';
+                $mostrar_boton = false;
+                break; // Salir del bucle ya que encontramos un producto no asignado
+            }
+        }
+        if ($mostrar_boton) {
+            echo '<button type="submit">Desassignar</button>';
+        }
+        ?>
+    </form>
+</td>
                         </tr>
                     <?php endif ?>
                 <?php endforeach; ?>
