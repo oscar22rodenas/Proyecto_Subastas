@@ -19,14 +19,15 @@ Aquí s'indicaràn les màquines que estarem utilitzant, i algunes dades necesà
 
 === Màquina per fer el desplegament de Producció
 
-Nom: Client Projecte 2DAWT - Alumnat (Pau Aranda Minguet)
-
-IP: 192.168.50.172
-
-=== Màquina per fer el desplegament de Desenvolupament
 Nom: Client Projecte 2DAWT - Alumnat (Fernando Viedma Maza)
 
 IP: 192.168.50.171
+
+=== Màquina per fer el desplegament de Desenvolupament
+
+Nom: Client Projecte 2DAWT - Alumnat (Pau Aranda Minguet)
+
+IP: 192.168.50.172
 
 == Autors i Reconeixement
 Apreciem el suport de tots els nostres companys i professors durant el desenvolupament d'aquest projecte.
