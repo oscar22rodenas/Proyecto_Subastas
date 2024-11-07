@@ -6,8 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="1210dfed-ed9e-4ae4-982c-7ef4bfa252cb" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/app/controllers/SubhastadorController.php" beforeDir="false" afterPath="$PROJECT_DIR$/public/app/controllers/SubhastadorController.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/assets/css/panell_venedor.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/css/panell_venedor.css" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -44,7 +42,7 @@
 }</component>
   <component name="GitLabMergeRequestsSettings">{
   &quot;selectedUrlAndAccountId&quot;: {
-    &quot;first&quot;: &quot;git@gitlab.com:parmi_project/projecte_1_subastas.git&quot;,
+    &quot;first&quot;: &quot;https://gitlab.com/parmi_project/projecte_1_subastas.git&quot;,
     &quot;second&quot;: &quot;dc9a90b3-e0fa-46f3-ae12-ce25221e7c48&quot;
   }
 }</component>
@@ -67,7 +65,7 @@
   "keyToString": {
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "git-widget-placeholder": "develop",
-    "last_opened_file_path": "C:/Users/viedm/OneDrive/Documentos/GIT/projecte_1_subastas",
+    "last_opened_file_path": "C:/Users/viedm/OneDrive/Escritorio/Varios/projecte_1_subastas",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -128,6 +126,8 @@
       <workItem from="1730826986337" duration="3821000" />
       <workItem from="1730916420773" duration="5437000" />
       <workItem from="1730967435059" duration="2401000" />
+      <workItem from="1731003355822" duration="2002000" />
+      <workItem from="1731010180104" duration="175000" />
     </task>
     <servers />
   </component>
