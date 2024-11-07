@@ -30,8 +30,8 @@ if ($filteredProducts) {
     $products = array_slice($filteredProducts, $offset, $limit);
     $totalProducts = count($filteredProducts);
 } else {
-    $products = $productController->getProductsPaginated($limit, $offset);
-    $totalProducts = $productController->getTotalProducts();
+    $products = [];
+    $totalProducts = 0;
 }
 
 $totalPages = ceil($totalProducts / $limit);
@@ -60,65 +60,65 @@ if (isset($_POST['like_button'])) {
     <link rel="icon" href="../../assets/img/favicon.ico" type="image/x-icon">
 </head>
 <body>
-    <?php include 'header.php'; ?>
-    <main class="products-main">
-        <section class="product-section">
-            <h1>Productes</h1>
-            <form method="GET" action="productes.php">
-                <input type="text" id="searchBar" name="searchBar" value="<?= htmlspecialchars($searchValue); ?>" placeholder="Buscar producto...">
-                <select id="priceFilter" name="priceFilter">
-                    <option value="">Filtrar por precio</option>
-                    <option value="0-99.99" <?= $priceFilterValue === '0-99.99' ? 'selected' : ''; ?>>0 - 99.99€</option>
-                    <option value="100-199.99" <?= $priceFilterValue === '100-199.99' ? 'selected' : ''; ?>>100 - 199.99€</option>
-                    <option value="200-299.99" <?= $priceFilterValue === '200-299.99' ? 'selected' : ''; ?>>200 - 299.99€</option>
-                    <option value="300-399.99" <?= $priceFilterValue === '300-399.99' ? 'selected' : ''; ?>>300 - 399.99€</option>
-                    <option value="400-499.99" <?= $priceFilterValue === '400-499.99' ? 'selected' : ''; ?>>400 - 499.99€</option>
-                    <option value="+500" <?= $priceFilterValue === '+500' ? 'selected' : ''; ?>>Más de 500€</option>
-                </select>
-                <button type="submit">Aplicar Filtros</button>
-            </form>
-        </section>
+<?php include 'header.php'; ?>
+<main class="products-main">
+    <section class="product-filter">
+        <h1>Productes</h1>
+        <form method="GET" action="productes.php">
+            <input type="text" id="searchBar" name="searchBar" value="<?= htmlspecialchars($searchValue); ?>" placeholder="Buscar producto...">
+            <select id="priceFilter" name="priceFilter">
+                <option value="">Filtrar por precio</option>
+                <option value="0-99.99" <?= $priceFilterValue === '0-99.99' ? 'selected' : ''; ?>>0 - 99.99€</option>
+                <option value="100-199.99" <?= $priceFilterValue === '100-199.99' ? 'selected' : ''; ?>>100 - 199.99€</option>
+                <option value="200-299.99" <?= $priceFilterValue === '200-299.99' ? 'selected' : ''; ?>>200 - 299.99€</option>
+                <option value="300-399.99" <?= $priceFilterValue === '300-399.99' ? 'selected' : ''; ?>>300 - 399.99€</option>
+                <option value="400-499.99" <?= $priceFilterValue === '400-499.99' ? 'selected' : ''; ?>>400 - 499.99€</option>
+                <option value="+500" <?= $priceFilterValue === '+500' ? 'selected' : ''; ?>>Más de 500€</option>
+            </select>
+            <button type="submit">Aplicar Filtros</button>
+        </form>
+    </section>
 
-        <section class="products-section">
-            <div class="product-flex">
-                <?php if (empty($products)): ?>
-                    <p>No se encontraron productos que coincidan con la búsqueda.</p>
-                <?php else: ?>
-                    <?php foreach ($products as $product): ?>
-                        <?php if (DEBUG_VISIBILITY_PRODUCT): ?>
-                            <div class="product-card">
-                                <div class="product-image">
-                                    <img src="<?= htmlspecialchars($product['foto']); ?>" alt="<?= htmlspecialchars($product['nom']); ?>">
-                                </div>
-                                <h2 class="titol-tercer"><?= htmlspecialchars($product['nom']); ?></h2>
-                                <p><?= htmlspecialchars($product['descripcio_curta']); ?></p>
-                                <p><?= htmlspecialchars($product['preu']); ?>€</p>
-                                <p class="text-likes">Likes: <?= $productController->getLikesCount($product['id_producte']); ?></p>
-                                <form method="POST" action="productes.php">
-                                    <input type="hidden" name="product_id" value="<?= htmlspecialchars($product['id_producte']); ?>">
-                                    <?php
-                                    $userId = $_SESSION['user_id'] ?? null;
-                                    $guestId = $userId ? null : session_id();
-                                    if ($productController->hasLikedProduct($product['id_producte'], $userId, $guestId)): ?>
-                                        <a class="eliminar-like">
-                                            <button type="submit" name="like_button">
-                                                <i class="fa-solid fa-heart"></i>
-                                            </button>
-                                        </a>
-                                    <?php else: ?>
-                                        <a class="donar-like">
-                                            <button type="submit" name="like_button">
-                                                <i class="fa-regular fa-heart"></i>
-                                            </button>
-                                        </a>
-                                    <?php endif; ?>
-                                </form>
+    <section class="products-section">
+        <div class="product-flex">
+            <?php if (empty($products)): ?>
+                <p class="no-results">No s'han trobat productes relacionats amb la teva búsqueda.</p>
+            <?php else: ?>
+                <?php foreach ($products as $product): ?>
+                    <?php if (DEBUG_VISIBILITY_PRODUCT): ?>
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="<?= htmlspecialchars($product['foto']); ?>" alt="<?= htmlspecialchars($product['nom']); ?>">
                             </div>
-                        <?php endif; ?>
-                    <?php endforeach; ?>
-                <?php endif; ?>
-            </div>
-            <?php if (!empty($products)): ?>
+                            <h2 class="titol-tercer"><?= htmlspecialchars($product['nom']); ?></h2>
+                            <p><?= htmlspecialchars($product['descripcio_curta']); ?></p>
+                            <p><?= htmlspecialchars($product['preu']); ?>€</p>
+                            <p class="text-likes">Likes: <?= $productController->getLikesCount($product['id_producte']); ?></p>
+                            <form method="POST" action="productes.php">
+                                <input type="hidden" name="product_id" value="<?= htmlspecialchars($product['id_producte']); ?>">
+                                <?php
+                                $userId = $_SESSION['user_id'] ?? null;
+                                $guestId = $userId ? null : session_id();
+                                if ($productController->hasLikedProduct($product['id_producte'], $userId, $guestId)): ?>
+                                    <div class="eliminar-like">
+                                    <button type="submit" name="like_button">
+                                        <i class="fa-solid fa-heart"></i>
+                                    </button>
+                                    </div>
+                                <?php else: ?>
+                                    <div class="donar-like">
+                                    <button type="submit" name="like_button">
+                                        <i class="fa-regular fa-heart"></i>
+                                    </button>
+                                    </div>
+                                <?php endif; ?>
+                            </form>
+                        </div>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            <?php endif; ?>
+        </div>
+        <?php if (!empty($products)): ?>
             <div class="paginacio">
                 <?php if ($page > 1): ?>
                     <a href="productes.php?page=<?= $page - 1; ?>">←</a>
@@ -132,11 +132,10 @@ if (isset($_POST['like_button'])) {
                     <a href="productes.php?page=<?= $page + 1; ?>">→</a>
                 <?php endif; ?>
             </div>
-            <?php endif; ?>
-        </section>
-    </main>
-
-    <?php include 'footer.php'; ?>
-    <script src="../../assets/js/script.js"></script>
+        <?php endif; ?>
+    </section>
+</main>
+<?php include 'footer.php'; ?>
+<script src="../../assets/js/script.js"></script>
 </body>
 </html>

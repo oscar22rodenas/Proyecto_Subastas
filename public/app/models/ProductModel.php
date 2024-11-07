@@ -48,7 +48,7 @@ class ProductModel {
     }
 
     public function getProductsByUserId($userId) {
-        $query = "SELECT * FROM producte WHERE usuari_id = :userId AND estat IN ('validat', 'assignat')";
+        $query = "SELECT * FROM producte WHERE usuari_id = :userId AND estat IN ('validat', 'assignat','pendent', 'venut')";
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(':userId', $userId);
         $stmt->execute();
@@ -155,6 +155,6 @@ class ProductModel {
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
-    }    
+    }
 }
 ?>

@@ -9,21 +9,20 @@ body {
     }
 }
 
-/** IMATGE **/
-.product-section {
+.product-filter {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 20px 40px;
 }
-.product-section h1 {
+.product-filter h1 {
     font-size: 32px;
     font-weight: bold;
     color: #2c3e50;
     margin-bottom: 20px;
 }
 
-.product-section input, .product-section select, .product-section button {
+.product-filter input, .product-filter select, .product-filter button {
     border: none;
     font-size: 0.9em;
     padding: 8px 16px;
@@ -38,11 +37,11 @@ body {
     outline: none;
 }
 
-.product-section select, .product-section button{
+.product-filter select, .product-filter button{
     cursor: pointer;
 }
 
-.product-section button {
+.product-filter button {
     background-color: #2C3E50;
     color: #f5f5f5;
     &:hover{
@@ -54,6 +53,13 @@ body {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-around;
+    min-height: calc(100vh - 357px);
+}
+.product-flex .no-results {
+    margin: 40px auto;
+    text-align: center;
+    font-size: 24px;
+    color: #2C3E50;
 }
 
 .product-card {
@@ -95,7 +101,7 @@ body {
 
 .product-card h2 {
     margin: 10px 0;
-    font-size: 16px;
+    font-size: 24px;
     color: #2C3E50;
 }
 
