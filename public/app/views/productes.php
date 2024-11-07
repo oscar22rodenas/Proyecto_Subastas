@@ -62,7 +62,7 @@ if (isset($_POST['like_button'])) {
 <body>
 <?php include 'header.php'; ?>
 <main class="products-main">
-    <section class="product-section">
+    <section class="product-filter">
         <h1>Productes</h1>
         <form method="GET" action="productes.php">
             <input type="text" id="searchBar" name="searchBar" value="<?= htmlspecialchars($searchValue); ?>" placeholder="Buscar producto...">
@@ -82,7 +82,7 @@ if (isset($_POST['like_button'])) {
     <section class="products-section">
         <div class="product-flex">
             <?php if (empty($products)): ?>
-                <p>No s'han trobat productes relacionats amb la teva búsqueda.</p>
+                <p class="no-results">No s'han trobat productes relacionats amb la teva búsqueda.</p>
             <?php else: ?>
                 <?php foreach ($products as $product): ?>
                     <?php if (DEBUG_VISIBILITY_PRODUCT): ?>
