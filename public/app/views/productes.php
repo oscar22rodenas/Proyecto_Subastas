@@ -100,13 +100,17 @@ if (isset($_POST['like_button'])) {
                                 $userId = $_SESSION['user_id'] ?? null;
                                 $guestId = $userId ? null : session_id();
                                 if ($productController->hasLikedProduct($product['id_producte'], $userId, $guestId)): ?>
+                                    <div class="eliminar-like">
                                     <button type="submit" name="like_button">
                                         <i class="fa-solid fa-heart"></i>
                                     </button>
+                                    </div>
                                 <?php else: ?>
+                                    <div class="donar-like">
                                     <button type="submit" name="like_button">
                                         <i class="fa-regular fa-heart"></i>
                                     </button>
+                                    </div>
                                 <?php endif; ?>
                             </form>
                         </div>
