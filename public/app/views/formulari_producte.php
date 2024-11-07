@@ -62,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <input type="text" id="descripcio-curta" name="descripcio-curta" placeholder="255 caracters máxim" required>
 
                 <label for="imatge">Selecciona la imatge <strong>*</strong></label>
-                <input type="file" id="imatge" name="imatge" accept="image/jpg, image/jpeg', 'image/png" required>
+                <input type="file" id="imatge" name="imatge" accept="image/*" required>
 
                 <label for="descripcio-llarga">Descripció llarga <strong>*</strong></label>
                 <input type="text" id="descripcio-llarga" name="descripcio-llarga" placeholder="1000 caracters máxim" required>
