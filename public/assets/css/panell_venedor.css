@@ -73,7 +73,10 @@ body {
     border-color: orange;
     box-shadow: 0 4px 8px orange;
 }
-
+.estado-venut {
+    border-color: green;
+    box-shadow: 0 4px 8px green;
+}
 .estado-validat {
     border-color: yellow;
     box-shadow: 0 4px 8px yellow;
