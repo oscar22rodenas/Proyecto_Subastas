@@ -275,7 +275,7 @@ Aquest manual d'usuari descriu les funcions principals de la plataforma Deal Cas
 
 === Accés a la plataforma
 
-- Accediu a la URL del servidor (Màquina de Desplegament de Producció: `http://192.168.50.172`, Màquina de Desplegament de Desenvolupament: `http://192.168.50.171`) per a entrar a l'aplicació.
+- Accediu a la URL del servidor (Màquina de Desplegament de Producció: `http://192.168.50.171`, Màquina de Desplegament de Desenvolupament: `http://192.168.50.172`) per a entrar a l'aplicació.
 
 - Inicieu sessió amb les credencials predefinides per a venedors i subhastadors, segons el rol.
 
